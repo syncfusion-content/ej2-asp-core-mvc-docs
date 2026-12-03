@@ -10,7 +10,7 @@ documentation: ug
 
 # Supported Syncfusion ASP.NET Core A2UI Components
 
-The `Syncfusion.AspNetCore.A2UI` package ships a catalog of **103 Syncfusion ASP.NET Core (EJ2) components** plus the **18 A2UI primitives**, all registered under the catalog ID `syncfusion-a2ui-catalog`. An agent can reference any of them by name in a `createSurface` or `updateComponents` message, and the `<a2ui-surface>` tag helper renders it.
+The `Syncfusion.AspNetCore.A2UI` package ships a catalog of **103 Syncfusion ASP.NET Core (EJ2) components** plus the **18 A2UI primitives**, all registered under the catalog ID `syncfusion-a2ui-catalog`. An agent can reference any of them by name in a `createSurface` or `updateComponents` message, and the `<syncfusion-a2ui-provider>` tag helper renders it.
 
 Use this page to find the exact component ID to put in an A2UI payload. The tutorial is in [Getting Started](./getting-started).
 

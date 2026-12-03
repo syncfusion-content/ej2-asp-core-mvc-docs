@@ -10,40 +10,65 @@ documentation: ug
 
 # AI Integration with Syncfusion ASP.NET Core A2UI
 
-This page shows how to connect an ASP.NET Core Razor Pages application to a remote [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) agent. The agent speaks the [A2A](https://a2a-protocol.org/) protocol over [JSON-RPC 2.0](https://www.jsonrpc.org/specification). A2UI describes the UI messages only; A2A is the transport that carries them.
+This page connects an ASP.NET Core Razor Pages application to a remote [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) agent. The agent speaks the [A2A](https://a2a-protocol.org/) protocol over [JSON-RPC 2.0](https://www.jsonrpc.org/specification). A2UI describes the UI messages; A2A carries them.
 
-The [Getting Started](./getting-started) page rendered a static message list. Here, a user prompt is sent to the agent, and the agent's reply is rendered as a Syncfusion surface.
+The [Getting Started](./getting-started) page renders a static message list. Here, a user prompt is sent to the agent, and the agent's reply is rendered as Syncfusion components.
 
 N> Syncfusion A2UI for ASP.NET Core is in **preview**. The package API may change before the first stable release.
 
 ## Prerequisites
 
-* The application from [Getting Started](./getting-started), with `AddA2UIWithSyncfusionComponents()` registered, the tag helper added, and the Syncfusion stylesheet and script in the layout.
-* A running A2UI v0.9 agent that exposes the A2A `message/send` method over HTTP.
+* The application from [Getting Started](./getting-started), with `AddA2UIWithSyncfusionComponents()`, the tag helper, the stylesheet, the Syncfusion script, and `<a2ui-init>` in the layout.
+* A running A2UI v0.9 agent that accepts the A2A `message/send` method over HTTP.
 
 ## How it works
 
-1. The user submits a prompt from a Razor Page.
-2. The page handler sends a JSON-RPC `message/send` request whose `params.message.parts[0]` is `{ "text": "<prompt>" }` to the agent.
+1. The user submits a prompt from the **Assistant** page.
+2. The page handler sends a JSON-RPC `message/send` request. The prompt is in `params.message.parts`.
 3. The agent replies with a JSON-RPC response. The A2UI messages are in `result.artifacts[0].parts[0].data.a2uiEnvelope`.
-4. The handler parses them with `A2uiJson.ParseMessages(...)` and calls `MessageProcessor.ProcessMessages(...)`. The processor rejects malformed messages with an `A2uiError`.
-5. The handler gets the new `SurfaceModel` with `Processor.Model.GetSurface(surfaceId)`, and the page renders it with `<a2ui-surface>`.
+4. The handler parses the messages with `A2uiJson.ParseMessages`, and processes them with `MessageProcessor.ProcessMessages`. Malformed messages raise an `A2uiError`.
+5. The handler finds the surface created by the agent and renders it with `<syncfusion-a2ui-provider>`.
 
-## Connect to a remote A2UI agent
+## Register the HTTP client
 
-Register an `HttpClient` in **Program.cs**.
+Open **Program.cs** and register an `HttpClient` factory alongside the A2UI services.
 
 {% tabs %}
 {% highlight c# tabtitle="Program.cs" %}
 
+using Syncfusion.AspNetCore.A2UI.Catalog;
+using Syncfusion.AspNetCore.A2UI.SyncfusionComponents;
+
+var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddHttpClient();
 builder.Services.AddA2UIWithSyncfusionComponents();
 
+var app = builder.Build();
+app.UseStaticFiles();
+app.MapRazorPages();
+app.Run();
+
 {% endhighlight %}
 {% endtabs %}
 
-Add a page named **Assistant**. The agent URL is read from configuration, so it is not hard coded.
+## Configure the agent address
+
+Set the agent URL in **appsettings.json**, so it is not hard coded.
+
+{% tabs %}
+{% highlight json tabtitle="appsettings.json" %}
+
+{
+  "A2UIAgentUrl": "http://localhost:10004"
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+## Create the Assistant page
+
+Add a Razor Page named **Assistant**. The page model sends the prompt to the agent, parses the reply, and exposes the surface to render.
 
 {% tabs %}
 {% highlight c# tabtitle="Pages/Assistant.cshtml.cs" %}
@@ -78,7 +103,12 @@ public class AssistantModel : PageModel
 
     public void OnGet() { }
 
-    public async Task<IActionResult> OnPostAsync()
+    // The surface the agent last created. Kept in a hidden field so an action
+    // posted later can name the surface it came from.
+    [BindProperty]
+    public string? SurfaceId { get; set; }
+
+    public async Task<IActionResult> OnPostSendAsync()
     {
         if (string.IsNullOrWhiteSpace(Query))
         {
@@ -86,6 +116,34 @@ public class AssistantModel : PageModel
             return Page();
         }
 
+        await SendAsync(new { kind = "text", text = Query });
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostActionAsync(string actionName, string componentId, string detail)
+    {
+        JsonElement? context = null;
+        if (!string.IsNullOrWhiteSpace(detail))
+        {
+            using var doc = JsonDocument.Parse(detail);
+            context = doc.RootElement.Clone();
+        }
+
+        var data = new
+        {
+            name = actionName,
+            surfaceId = SurfaceId ?? "workspace",
+            sourceComponentId = componentId,
+            context = context
+        };
+
+        await SendAsync(new { data });
+        return Page();
+    }
+
+    // Posts one message part to the agent, then processes the A2UI envelope it returns.
+    private async Task SendAsync(object part)
+    {
         var request = new
         {
             jsonrpc = "2.0",
@@ -98,7 +156,7 @@ public class AssistantModel : PageModel
                     kind = "message",
                     messageId = Guid.NewGuid().ToString("N"),
                     role = "user",
-                    parts = new[] { new { text = Query } }
+                    parts = new[] { part }
                 }
             }
         };
@@ -110,22 +168,25 @@ public class AssistantModel : PageModel
             if (!response.IsSuccessStatusCode)
             {
                 Error = $"The agent returned HTTP {(int)response.StatusCode}.";
-                return Page();
+                return;
             }
 
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-            var envelope = doc.RootElement
-                .GetProperty("result").GetProperty("artifacts")[0]
-                .GetProperty("parts")[0].GetProperty("data").GetProperty("a2uiEnvelope");
+            if (!TryGetEnvelope(doc.RootElement, out var envelope))
+            {
+                // The agent sometimes replies with plain text instead of an A2UI envelope.
+                Error = "The agent did not return a UI for that request. Try rephrasing it.";
+                return;
+            }
 
             var messages = A2uiJson.ParseMessages(envelope);
             _processor.ProcessMessages(messages);
 
-            var surfaceId = messages
+            SurfaceId = messages
                 .Where(m => m.CreateSurface is not null)
                 .Select(m => m.CreateSurface!.SurfaceId)
-                .FirstOrDefault();
-            Surface = surfaceId is null ? null : _processor.Model.GetSurface(surfaceId);
+                .FirstOrDefault() ?? SurfaceId;
+            Surface = SurfaceId is null ? null : _processor.Model.GetSurface(SurfaceId);
             if (Surface is null)
             {
                 Error = "The agent did not create a surface. Try a different request.";
@@ -133,14 +194,27 @@ public class AssistantModel : PageModel
         }
         catch (A2uiError ex)
         {
-            Error = $"A2UI rejected the agent response: {ex.Code} - {ex.Message}";
+            Error = $"A2UI rejected the agent response: {ex.Message}";
         }
         catch (HttpRequestException)
         {
             Error = "Could not connect to the agent. Make sure it is running.";
         }
+    }
 
-        return Page();
+    // Walks result.artifacts[0].parts[0].data.a2uiEnvelope, returning false if any step is missing.
+    private static bool TryGetEnvelope(JsonElement root, out JsonElement envelope)
+    {
+        envelope = default;
+        if (!root.TryGetProperty("result", out var result) ||
+            !result.TryGetProperty("artifacts", out var artifacts) || artifacts.GetArrayLength() == 0 ||
+            !artifacts[0].TryGetProperty("parts", out var parts) || parts.GetArrayLength() == 0 ||
+            !parts[0].TryGetProperty("data", out var data) ||
+            !data.TryGetProperty("a2uiEnvelope", out envelope))
+        {
+            return false;
+        }
+        return true;
     }
 }
 
@@ -150,46 +224,79 @@ public class AssistantModel : PageModel
 @page
 @model AssistantModel
 
-<h3>A2UI Assistant</h3>
-<form method="post">
-    <textarea asp-for="Query" rows="3" placeholder="Try: show me a data grid of orders"></textarea>
-    <button type="submit">Send</button>
-</form>
+<div class="assistant">
+    <h3>A2UI Assistant</h3>
 
-@if (!string.IsNullOrEmpty(Model.Error))
-{
-    <div role="alert">@Model.Error</div>
-}
+    <form id="assistant-form" method="post" asp-page-handler="Send" class="mb-3 d-flex gap-2">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="SurfaceId" />
+        <input type="text" id="assistant-query" asp-for="Query" class="form-control" />
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
 
-@if (Model.Surface is not null)
-{
-    <a2ui-surface surface="@Model.Surface"></a2ui-surface>
-}
+    <div id="assistant-result">
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <div role="alert">@Model.Error</div>
+        }
+
+        @if (Model.Surface is not null)
+        {
+            <syncfusion-a2ui-provider surface="@Model.Surface"></syncfusion-a2ui-provider>
+        }
+    </div>
+</div>
 
 {% endhighlight %}
 {% endtabs %}
 
-Set the agent address in **appsettings.json**:
+## Send component events to the agent
+
+Buttons and other components can send their events back to the agent. A click on a button that declares an `onClick` action is posted to the agent as a `message/send` request, and the agent's reply renders the next surface.
+
+The round trip has three parts:
+
+1. **Browser.** The Syncfusion component raises the event, and the A2UI bridge calls `A2uiEj2.onAction(componentId, actionName, payload)`. The page posts the action to the server.
+2. **Server.** An action handler reads the action's context from the surface and sends it to the agent.
+3. **Agent.** The agent receives the event as a message, and replies with a new A2UI envelope.
+
+The model in **Pages/Assistant.cshtml.cs** handles both the prompt and the action. `OnPostActionAsync` sends the action to the agent through the same `SendAsync` helper as the prompt, so there is one code path for both.
+
+`SendAsync` is the helper that posts a message part to the agent and processes the envelope it returns. It is the same helper that handles the prompt, so a prompt and an event use one code path.
+
+Add the client hook to **Pages/Assistant.cshtml**. The hook posts the action to the handler and reloads the result area. Add the `__RequestVerificationToken` field to the form (`@Html.AntiForgeryToken()` inside the form), and keep the form id in sync with the script:
 
 {% tabs %}
-{% highlight json tabtitle="appsettings.json" %}
+{% highlight cshtml tabtitle="Pages/Assistant.cshtml (script)" %}
 
-{
-  "A2UIAgentUrl": "http://localhost:10004"
+@section Scripts {
+    <script>
+        A2uiEj2.onAction = function (componentId, actionName, payload) {
+            var body = new FormData();
+            body.append('__RequestVerificationToken', document.querySelector('#assistant-form input[name="__RequestVerificationToken"]').value);
+            body.append('actionName', actionName);
+            body.append('componentId', componentId);
+            body.append('detail', JSON.stringify(payload && payload.detail ? payload.detail : {}));
+            fetch('/Assistant?handler=Action', { method: 'POST', body: body })
+                .then(function (res) { return res.text(); })
+                .then(function (html) {
+                    // writeBack returns an empty body; keep the current form instead of replacing it.
+                    if (!html.trim()) return;
+                    A2uiEj2.render(document.getElementById('assistant-result'), html);
+                    A2uiEj2.run();
+                });
+        };
+    </script>
 }
 
 {% endhighlight %}
 {% endtabs %}
 
-## Things to customize
+Once the hook is in place, a button whose agent-side definition includes `onClick` sends its action to the agent when clicked. Input values travel with the action: each bound input registers its current value, and the button resolves its context from those values before posting, so the agent gets the typed data.
 
-* **Agent URL.** Read it from configuration or an environment variable, as shown.
-* **Authentication.** Most production agents need a bearer token or API key. Add it with a `DelegatingHandler` on a named `HttpClient`.
-* **Error handling.** Catch `A2uiError` separately from HTTP errors so malformed agent output is reported distinctly.
-* **Processor lifetime.** `AddA2UI()` registers a scoped `MessageProcessor`, so each request gets its own surfaces. Keep this in mind when you use a shared instance in other hosting setups.
-* **Security.** Treat every agent response as untrusted. Register only the catalogs you intend to expose and do not render agent-supplied HTML directly.
-* **Styling.** Make sure the theme stylesheet covers every component family the agent might generate. A missing stylesheet makes a component look unstyled.
+Typing in an input posts a `writeBack` action so the server keeps the value. The handler returns an empty response for `writeBack`, and the hook above skips the swap, so the form stays on screen. A value is committed when the input loses focus, so a user who types and then clicks the button sends the typed value.
 
+N> This page reloads the result area with `fetch` and `A2uiEj2.render`. A plain form post also works, but the component events then have nowhere to post to, so use the script above.
 ## Run the application
 
 Start the agent, then start the application:
@@ -198,16 +305,26 @@ Start the agent, then start the application:
 dotnet run
 ```
 
-Browse to `/Assistant`, enter a request such as "Show me a data grid of orders", and select **Send**. The agent's reply is rendered as a Syncfusion component.
+Browse to `/Assistant`, enter a request such as "Generate a data grid of orders", and select **Send**. The agent's reply renders as Syncfusion components. Agent replies vary, so if a request returns the "did not return a UI" message, rephrase it and try again.
+
+![A2UI assistant rendering a chart and a grid from the agent](./images/ai-integration.png)
 
 ## Verify the integration
 
-1. The agent is running and reachable at the configured URL.
-2. After you select **Send**, the agent returns `200 OK` and `result.artifacts[0].parts[0].data.a2uiEnvelope` is an array.
-3. The Syncfusion component is displayed with no `A2uiError` message.
-4. Stop the agent and send again. The page shows the connection error message.
+1. The agent is running and reachable at `A2UIAgentUrl`.
+2. After you select **Send**, the agent returns `200 OK`, and `result.artifacts[0].parts[0].data.a2uiEnvelope` is an array.
+3. The Syncfusion component appears, and the page shows no error message.
+4. Stop the agent and send again. The page shows the connection error.
 
-If a step fails, check the agent URL, that the agent is running, that `AddA2UIWithSyncfusionComponents()` is called, and that the theme stylesheet and script are in the layout.
+If a step fails, check the agent URL, that the agent is running, that `AddA2UIWithSyncfusionComponents()` is called, and that the layout includes the stylesheet, the Syncfusion script, and `<a2ui-init>`.
+
+## Things to customize
+
+* **Agent URL.** Read it from configuration or an environment variable, as shown.
+* **Authentication.** Most production agents need a bearer token or API key. Add it with a `DelegatingHandler` on a named `HttpClient`.
+* **Error handling.** Catch `A2uiError` separately from HTTP errors, so malformed agent output is reported distinctly.
+* **Processor lifetime.** `AddA2UIWithSyncfusionComponents()` registers the `MessageProcessor` per request, so each request gets its own surfaces.
+* **Security.** Treat every agent response as untrusted. Register only the catalogs you intend to expose, and do not render agent-supplied HTML directly.
 
 ## See also
 
