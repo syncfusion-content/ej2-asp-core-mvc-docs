@@ -15,7 +15,7 @@ The Syncfusion A2UI for ASP.NET Core package connects the [A2UI v0.9](https://a2
 The runtime is made of two NuGet packages:
 
 * **`Syncfusion.A2UI.Core`**: the framework-agnostic protocol engine (message processing, surface state, data binding, and validation). It is shared with the other Syncfusion A2UI adapters.
-* **`Syncfusion.AspNetCore.A2UI`**: the ASP.NET Core renderer. It provides the `<syncfusion-a2ui-provider>` tag helper, the 18 A2UI primitives as HTML fallbacks, and 103 Syncfusion ASP.NET Core control adapters.
+* **`Syncfusion.AspNetCore.A2UI`**: the ASP.NET Core renderer. It provides the `<syncfusion-a2ui-provider>` tag helper, the 18 A2UI primitives as HTML fallback, and 103 Syncfusion ASP.NET Core control adapters.
 
 N> Syncfusion A2UI for ASP.NET Core is in **preview**. The package API, catalog ID, and validation schemas may change before the first stable release. The A2UI v0.9 wire format is stable.
 
@@ -48,7 +48,7 @@ Invalid agent output is rejected with a clear `A2uiError` instead of failing sil
 
 ## What you get in the package
 
-* **18 A2UI primitives** as HTML fallbacks: `Text`, `Image`, `Icon`, `Video`, `AudioPlayer`, `Card`, `Tabs`, `Modal`, `Row`, `Column`, `List`, `Divider`, `Button`, `TextField`, `CheckBox`, `ChoicePicker`, `Slider`, and `DateTimeInput`.
+* **18 A2UI primitives** as HTML fallback: `Text`, `Image`, `Icon`, `Video`, `AudioPlayer`, `Card`, `Tabs`, `Modal`, `Row`, `Column`, `List`, `Divider`, `Button`, `TextField`, `CheckBox`, `ChoicePicker`, `Slider`, and `DateTimeInput`.
 * **103 Syncfusion ASP.NET Core controls**, including data, charts, scheduling, navigation, inputs, editors, and document controls. See [Supported Controls](./supported-controls).
 * **`AddA2UIWithSyncfusionComponents()`** to register the catalog.
 * **Live input values.** Text boxes, dropdowns, checkboxes, and other bound inputs send the value the user entered with each action, so a Submit or Sign In click carries the typed data.

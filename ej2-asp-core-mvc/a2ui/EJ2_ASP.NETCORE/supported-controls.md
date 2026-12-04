@@ -231,7 +231,7 @@ Conversational and AI-assistant interfaces.
 | `SyncfusionAIAssistView` | AI assistant conversation view with prompts, responses, and suggestions. |
 | `SyncfusionChatUI` | Chat interface with message list, typing indicator, and message input. |
 
-## A2UI primitives (HTML fallbacks)
+## A2UI primitives (HTML fallback)
 
 These 18 controls are registered by the base catalog. They render as plain HTML through tag helpers and are available even when the Syncfusion catalog is not registered.
 
@@ -261,7 +261,7 @@ These 18 controls are registered by the base catalog. They render as plain HTML 
 | Source | Count |
 | --- | --- |
 | Syncfusion ASP.NET Core controls | 103 |
-| A2UI primitives (HTML fallbacks) | 18 |
+| A2UI primitives (HTML fallback) | 18 |
 | Total in the combined catalog | 121 |
 
 ## See also
