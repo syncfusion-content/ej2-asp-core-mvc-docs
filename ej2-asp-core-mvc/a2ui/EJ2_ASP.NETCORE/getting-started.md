@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Getting Started with Syncfusion A2UI for ASP.NET Core | Syncfusion
-description: Step-by-step guide to install the Syncfusion A2UI for ASP.NET Core package and render your first A2UI v0.9 surface as a Syncfusion ASP.NET Core component.
+description: Step-by-step guide to install the Syncfusion A2UI for ASP.NET Core package and render your first A2UI v0.9 surface as a Syncfusion ASP.NET Core control.
 platform: ej2-asp-core-mvc
 control: A2UI Getting Started
 publishingplatform: ##Platform_Name##
@@ -38,7 +38,7 @@ The package restores `Syncfusion.A2UI.Core` and `Syncfusion.EJ2.AspNet.Core` aut
 
 ## Register the services
 
-Open **Program.cs** and register the Syncfusion component catalog.
+Open **Program.cs** and register the Syncfusion control catalog.
 
 {% tabs %}
 {% highlight c# tabtitle="Program.cs" %}
@@ -82,8 +82,7 @@ Open **Pages/Shared/_Layout.cshtml**. Add the Syncfusion theme to `<head>`, and 
     <link rel="stylesheet" href="https://cdn.syncfusion.com/ej2/35.1.43/material.css" />
 </head>
 <body>
-    @RenderBody()
-
+    ...
     <script src="https://cdn.syncfusion.com/ej2/35.1.43/dist/ej2.min.js"></script>
     <a2ui-init></a2ui-init>
 </body>
@@ -91,7 +90,7 @@ Open **Pages/Shared/_Layout.cshtml**. Add the Syncfusion theme to `<head>`, and 
 {% endhighlight %}
 {% endtabs %}
 
-The `<a2ui-init>` tag runs the component initializers that A2UI queues, so the Syncfusion controls appear after the page loads. Place it after the `ej2.min.js` script. Use the same Syncfusion version in both the stylesheet and the script.
+The `<a2ui-init>` tag runs the control initializers that A2UI queues, so the Syncfusion controls appear after the page loads. Place it after the `ej2.min.js` script. Use the same Syncfusion version in both the stylesheet and the script.
 
 ## Create the Grid page
 
@@ -168,7 +167,7 @@ What the message list does:
 3. `updateComponents` adds a `SyncfusionDataGrid` bound to `/orders`, inside a `Column` root.
 4. `<syncfusion-a2ui-provider>` renders the surface.
 
-N> The renderer resolves components in one pass. List child components before the components that reference them, and keep the root component last, as in this example.
+N> The renderer resolves controls in one pass. List child controls before the controls that reference them, and keep the root control last, as in this example.
 
 ## Run the application
 
@@ -188,10 +187,10 @@ If the grid does not appear, check that:
 
 ## Register the Syncfusion license key
 
-Syncfusion ASP.NET Core components require a valid license key. Register it before the components render, or a trial banner is shown. See [Licensing overview](https://ej2.syncfusion.com/aspnetcore/documentation/licensing/overview).
+Syncfusion ASP.NET Core controls require a valid license key. Register it before the controls render, or a trial banner is shown. See [Licensing overview](https://ej2.syncfusion.com/aspnetcore/documentation/licensing/overview).
 
 ## Next steps
 
 * [AI Integration](./ai-integration): replace the static message list with a live A2UI agent.
 * [Overview](./overview)
-* [Supported Components](./supported-components)
+* [Supported Controls](./supported-controls)

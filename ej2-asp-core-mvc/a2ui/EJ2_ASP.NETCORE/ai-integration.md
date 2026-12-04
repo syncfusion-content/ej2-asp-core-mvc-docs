@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AI Integration with Syncfusion A2UI for ASP.NET Core | Syncfusion
-description: Connect an ASP.NET Core app using Syncfusion A2UI to a remote A2UI v0.9 agent over A2A and render Syncfusion ASP.NET Core components.
+description: Connect an ASP.NET Core app using Syncfusion A2UI to a remote A2UI v0.9 agent over A2A and render Syncfusion ASP.NET Core controls.
 platform: ej2-asp-core-mvc
 control: A2UI AI Integration
 publishingplatform: ##Platform_Name##
@@ -12,7 +12,7 @@ documentation: ug
 
 This page connects an ASP.NET Core Razor Pages application to a remote [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) agent. The agent speaks the [A2A](https://a2a-protocol.org/) protocol over [JSON-RPC 2.0](https://www.jsonrpc.org/specification). A2UI describes the UI messages; A2A carries them.
 
-The [Getting Started](./getting-started) page renders a static message list. Here, a user prompt is sent to the agent, and the agent's reply is rendered as Syncfusion components.
+The [Getting Started](./getting-started) page renders a static message list. Here, a user prompt is sent to the agent, and the agent's reply is rendered as Syncfusion controls.
 
 N> Syncfusion A2UI for ASP.NET Core is in **preview**. The package API may change before the first stable release.
 
@@ -250,13 +250,13 @@ public class AssistantModel : PageModel
 {% endhighlight %}
 {% endtabs %}
 
-## Send component events to the agent
+## Send control events to the agent
 
-Buttons and other components can send their events back to the agent. A click on a button that declares an `onClick` action is posted to the agent as a `message/send` request, and the agent's reply renders the next surface.
+Buttons and other controls can send their events back to the agent. A click on a button that declares an `onClick` action is posted to the agent as a `message/send` request, and the agent's reply renders the next surface.
 
 The round trip has three parts:
 
-1. **Browser.** The Syncfusion component raises the event, and the A2UI bridge calls `A2uiEj2.onAction(componentId, actionName, payload)`. The page posts the action to the server.
+1. **Browser.** The Syncfusion control raises the event, and the A2UI bridge calls `A2uiEj2.onAction(componentId, actionName, payload)`. The page posts the action to the server.
 2. **Server.** An action handler reads the action's context from the surface and sends it to the agent.
 3. **Agent.** The agent receives the event as a message, and replies with a new A2UI envelope.
 
@@ -296,7 +296,7 @@ Once the hook is in place, a button whose agent-side definition includes `onClic
 
 Typing in an input posts a `writeBack` action so the server keeps the value. The handler returns an empty response for `writeBack`, and the hook above skips the swap, so the form stays on screen. A value is committed when the input loses focus, so a user who types and then clicks the button sends the typed value.
 
-N> This page reloads the result area with `fetch` and `A2uiEj2.render`. A plain form post also works, but the component events then have nowhere to post to, so use the script above.
+N> This page reloads the result area with `fetch` and `A2uiEj2.render`. A plain form post also works, but the control events then have nowhere to post to, so use the script above.
 ## Run the application
 
 Start the agent, then start the application:
@@ -305,7 +305,7 @@ Start the agent, then start the application:
 dotnet run
 ```
 
-Browse to `/Assistant`, enter a request such as "Generate a data grid of orders", and select **Send**. The agent's reply renders as Syncfusion components. Agent replies vary, so if a request returns the "did not return a UI" message, rephrase it and try again.
+Browse to `/Assistant`, enter a request such as "Generate a data grid of orders", and select **Send**. The agent's reply renders as Syncfusion controls. Agent replies vary, so if a request returns the "did not return a UI" message, rephrase it and try again.
 
 ![A2UI assistant rendering a chart and a grid from the agent](./images/ai-integration.png)
 
@@ -313,7 +313,7 @@ Browse to `/Assistant`, enter a request such as "Generate a data grid of orders"
 
 1. The agent is running and reachable at `A2UIAgentUrl`.
 2. After you select **Send**, the agent returns `200 OK`, and `result.artifacts[0].parts[0].data.a2uiEnvelope` is an array.
-3. The Syncfusion component appears, and the page shows no error message.
+3. The Syncfusion control appears, and the page shows no error message.
 4. Stop the agent and send again. The page shows the connection error.
 
 If a step fails, check the agent URL, that the agent is running, that `AddA2UIWithSyncfusionComponents()` is called, and that the layout includes the stylesheet, the Syncfusion script, and `<a2ui-init>`.
@@ -330,4 +330,4 @@ If a step fails, check the agent URL, that the agent is running, that `AddA2UIWi
 
 * [Overview](./overview)
 * [Getting Started](./getting-started)
-* [Supported Components](./supported-components)
+* [Supported Controls](./supported-controls)
