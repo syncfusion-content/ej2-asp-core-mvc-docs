@@ -27,6 +27,10 @@ N> Syncfusion A2UI for ASP.NET Core is in **preview**. The package API, catalog 
 
 ## How it works
 
+![A2UI message processing workflow](./images/a2ui-flowchart.png)
+
+*Figure: End-to-end A2UI message processing workflow.*
+
 1. The user sends a prompt to an A2UI v0.9-compatible agent.
 2. The agent returns a list of A2UI messages.
 3. The page passes the messages to the `MessageProcessor` resolved from dependency injection. The processor validates each message and builds a `SurfaceModel`.

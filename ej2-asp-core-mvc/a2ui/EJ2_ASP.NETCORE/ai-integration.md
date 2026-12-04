@@ -23,6 +23,10 @@ N> Syncfusion A2UI for ASP.NET Core is in **preview**. The package API may chang
 
 ## How it works
 
+![A2UI message processing workflow](./images/a2ui-flowchart.png)
+
+*Figure: End-to-end A2UI message processing workflow.*
+
 1. The user submits a prompt from the **Assistant** page.
 2. The page handler sends a JSON-RPC `message/send` request. The prompt is in `params.message.parts`.
 3. The agent replies with a JSON-RPC response. The A2UI messages are in `result.artifacts[0].parts[0].data.a2uiEnvelope`.
