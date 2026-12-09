@@ -304,7 +304,7 @@ N> This page reloads the result area with `fetch` and `A2uiEj2.render`. A plain 
 
 ## Run the agent
 
-The example agent is the Contoso Dynamics demo that ships in the `syncfusion-a2ui-agent` repository. To run it locally:
+The example agent is the Dynamics demo that ships in the `syncfusion-a2ui-agent` repository. To run it locally:
 
 ```bash
 # 1. Clone the agent repo
