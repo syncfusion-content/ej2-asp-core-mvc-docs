@@ -301,6 +301,42 @@ Once the hook is in place, a button whose agent-side definition includes `onClic
 Typing in an input posts a `writeBack` action so the server keeps the value. The handler returns an empty response for `writeBack`, and the hook above skips the swap, so the form stays on screen. A value is committed when the input loses focus, so a user who types and then clicks the button sends the typed value.
 
 N> This page reloads the result area with `fetch` and `A2uiEj2.render`. A plain form post also works, but the control events then have nowhere to post to, so use the script above.
+
+## Run the agent
+
+The example agent is the Contoso Dynamics demo that ships in the `syncfusion-a2ui-agent` repository. To run it locally:
+
+```bash
+# 1. Clone the agent repo
+git clone https://github.com/syncfusion/syncfusion-a2ui-agent.git
+cd syncfusion-a2ui-agent
+
+# 2. Install the ADK and the example package
+#    Use `python -m pip` instead of `pip` so the command works on every
+#    platform (Windows, macOS, Linux), even if `pip` is not on PATH.
+#    On Windows, use `py -m pip …` if `python` is not on PATH.
+python -m pip install -e ".[dev]"
+python -m pip install -e examples
+
+# 3. Configure your AI provider credentials
+cp examples/.env.example examples/.env
+# Open examples/.env and fill in AZURE_API_KEY, AZURE_API_BASE, MODEL_NAME, etc.
+
+# 4. Start the agent as an A2A server on http://localhost:10004
+python examples/generic_demo_agent.py --serve
+```
+
+**Which example should I run?** Two ship with the repository:
+
+| Example | Port | Use it for |
+| --- | --- | --- |
+| `python examples/generic_demo_agent.py --serve` | `10004` | Contoso Dynamics enterprise dashboards, grounded on `demo_examples.json` (employees, sales, inventory, calendar events). The default choice for this page. |
+| `python examples/flight_booking_agent.py --serve` | `10006` | SkyWave Airlines three-stage flight booking workflow (search → results → booking & confirmation). |
+
+This page targets port `10004` (Contoso). If you switch to the SkyWave example, set `A2UIAgentUrl` in **appsettings.json** to `http://localhost:10006`.
+
+The agent boots an HTTP server that speaks A2A `message/send` over JSON-RPC 2.0 at `/`. Leave the terminal running and start the ASP.NET Core app in a second terminal.
+
 ## Run the application
 
 Start the agent, then start the application:
