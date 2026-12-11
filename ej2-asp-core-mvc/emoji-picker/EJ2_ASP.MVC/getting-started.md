@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Getting Started with ASP.NET MVC Emoji Picker | Syncfusion
-description: Install the Syncfusion ASP.NET MVC Emoji Picker package, register the script manager, and handle the emoji a user selects.
+description: Install the Syncfusion ASP.NET MVC Emoji Picker package, register the script manager, and render the Emoji Picker control.
 platform: ej2-asp-core-mvc
 control: Emoji Picker
 publishingplatform: ##Platform_Name##
@@ -10,7 +10,7 @@ documentation: ug
 
 # Getting Started with ASP.NET MVC Emoji Picker
 
-This section explains how to add the Syncfusion ASP.NET MVC Emoji Picker control to an ASP.NET MVC application in Visual Studio. The Emoji Picker opens a searchable, categorized emoji palette from a button. Your application decides where the selected emoji goes.
+This section explains how to add the Syncfusion ASP.NET MVC Emoji Picker control to an ASP.NET MVC application in Visual Studio. The Emoji Picker opens a searchable, categorized emoji palette from a button.
 
 ## Prerequisites
 
@@ -84,7 +84,7 @@ Open the **~/Views/Shared/_Layout.cshtml** file and register the script manager 
 
 ## Add ASP.NET MVC Emoji Picker control
 
-Add the ASP.NET MVC Emoji Picker control in the **~/Views/Home/Index.cshtml** file. The example also displays the selected emoji in a paragraph. The `Select` builder method names the client-side function that runs when a user selects an emoji.
+Add the ASP.NET MVC Emoji Picker control in the **~/Views/Home/Index.cshtml** file.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}
@@ -94,8 +94,6 @@ Add the ASP.NET MVC Emoji Picker control in the **~/Views/Home/Index.cshtml** fi
 {% include code-snippet/emoji-picker/getting-started/default/default.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-The function receives an `args` object. Its `args.item` property holds the selected item. Use `args.item.value` for the emoji and `args.item.name` for its name. The Emoji Picker does not insert the emoji into any field. Your handler decides where the emoji goes.
 
 ## Run the application
 

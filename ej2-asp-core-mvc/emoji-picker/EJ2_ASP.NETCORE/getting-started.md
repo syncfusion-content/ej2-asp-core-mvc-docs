@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Getting Started with ASP.NET Core Emoji Picker | Syncfusion
-description: Add the Syncfusion ASP.NET Core Emoji Picker package, register its tag helper and script, and handle the emoji a user selects.
+description: Add the Syncfusion ASP.NET Core Emoji Picker package, register its tag helper and script, and render the Emoji Picker control.
 platform: ej2-asp-core-mvc
 control: Emoji Picker
 publishingplatform: ##Platform_Name##
@@ -10,7 +10,7 @@ documentation: ug
 
 # Getting Started with ASP.NET Core Emoji Picker
 
-This section explains how to add the Syncfusion ASP.NET Core Emoji Picker control to an ASP.NET Core application in Visual Studio. The Emoji Picker opens a searchable, categorized emoji palette from a button. Your application decides where the selected emoji goes.
+This section explains how to add the Syncfusion ASP.NET Core Emoji Picker control to an ASP.NET Core application in Visual Studio. The Emoji Picker opens a searchable, categorized emoji palette from a button.
 
 ## Create an ASP.NET Core Web App with Razor pages
 
@@ -80,15 +80,13 @@ Open the **~/Pages/Shared/_Layout.cshtml** file and register the script manager 
 
 ## Add ASP.NET Core Emoji Picker control
 
-Add the ASP.NET Core Emoji Picker control in the **~/Pages/Index.cshtml** file. The example also displays the selected emoji in a paragraph.
+Add the ASP.NET Core Emoji Picker control in the **~/Pages/Index.cshtml** file.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}
 {% include code-snippet/emoji-picker/getting-started/default/tagHelper %}
 {% endhighlight %}
 {% endtabs %}
-
-The `select` attribute names a client-side function. The Emoji Picker calls this function when a user selects an emoji. The function receives an `args` object. Its `args.item` property holds the selected item. Use `args.item.value` for the emoji and `args.item.name` for its name. The Emoji Picker does not insert the emoji into any field. Your handler decides where the emoji goes.
 
 ## Run the application
 

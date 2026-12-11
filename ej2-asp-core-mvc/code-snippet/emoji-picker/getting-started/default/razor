@@ -1,12 +1,1 @@
-@Html.EJS().EmojiPicker("emojiPicker").Select("onEmojiSelect").Render()
-
-<p id="selected-emoji" aria-live="polite">No emoji selected</p>
-
-<script>
-    function onEmojiSelect(args) {
-        const output = document.getElementById('selected-emoji');
-        if (output) {
-            output.textContent = `${args.item.value} ${args.item.name}`;
-        }
-    }
-</script>
+@Html.EJS().EmojiPicker("emojiPicker").Render()

@@ -1,12 +1,1 @@
-<ejs-emojipicker id="emoji-picker" select="onEmojiSelect"></ejs-emojipicker>
-
-<p id="selected-emoji" aria-live="polite">No emoji selected</p>
-
-<script>
-    function onEmojiSelect(args) {
-        const output = document.getElementById('selected-emoji');
-        if (output) {
-            output.textContent = `${args.item.value} ${args.item.name}`;
-        }
-    }
-</script>
+<ejs-emojipicker id="emoji-picker"></ejs-emojipicker>
