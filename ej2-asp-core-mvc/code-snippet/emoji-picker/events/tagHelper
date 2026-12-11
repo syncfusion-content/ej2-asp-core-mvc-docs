@@ -13,18 +13,41 @@
 </div>
 
 <script>
-    function onCreated() { console.log('created'); }
-    function onBeforeOpen(args) { console.log('beforeOpen', args); }
-    function onOpen(args) { console.log('open', args); }
-    function onBeforeClose(args) { console.log('beforeClose', args); }
-    function onClose(args) { console.log('close', args); }
-    function onSelect(args) { console.log('select', args); }
-    function onSearch(args) { console.log('search', args); }
-    function onDestroyed() { console.log('destroyed'); }
+	function onCreated() {
+		console.log('created');
+	}
 
-    document.getElementById('destroy').addEventListener('click', function () {
-        document.getElementById('element').ej2_instances[0].destroy();
-    });
+	function onBeforeOpen(args) {
+		console.log('beforeOpen', args);
+	}
+
+	function onOpen(args) {
+		console.log('open', args);
+	}
+
+	function onBeforeClose(args) {
+		console.log('beforeClose', args);
+	}
+
+	function onClose(args) {
+		console.log('close', args);
+	}
+
+	function onSelect(args) {
+		console.log('select', args);
+	}
+
+	function onSearch(args) {
+		console.log('search', args);
+	}
+
+	function onDestroyed() {
+		console.log('destroyed');
+	}
+
+	document.getElementById('destroy').addEventListener('click', function () {
+		document.getElementById('element').ej2_instances[0].destroy();
+	});
 </script>
 
 <style>

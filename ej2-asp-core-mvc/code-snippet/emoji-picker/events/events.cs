@@ -1,4 +1,4 @@
 public ActionResult Events()
-    {
-            return View();
-    }
+{
+	return View();
+}
