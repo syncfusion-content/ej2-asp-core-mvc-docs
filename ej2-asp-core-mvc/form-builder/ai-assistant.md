@@ -20,87 +20,39 @@ The assistant can be opened while designing a form or while previewing it. The e
 
 ## Enable the AI Assistant
 
-Inject the `AIAssistance` module before the Form Builder is initialized.
+Inject the `AIAssistance` module before the Form Builder is initialized, then configure the assistant and handle its prompt requests. The following complete example shows the platform-specific component markup and the shared client-side setup.
 
-{% if page.publishingplatform == "aspnet-core" %}
-{% tabs %}
-{% highlight cshtml tabtitle="Default.cshtml" %}
-<script>
-ej.formbuilder.FormBuilder.Inject(ej.formbuilder.AIAssistance);
-</script>
-<ejs-form-builder id="formBuilder"></ejs-form-builder>
-{% endhighlight %}
-{% endtabs %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
+{% if page.publishingplatform == "aspnet-mvc" %}
 {% tabs %}
 {% highlight razor tabtitle="Index.cshtml" %}
-<script>
-ej.formbuilder.FormBuilder.Inject(ej.formbuilder.AIAssistance);
-</script>
-@Html.EJS().FormBuilder("formBuilder").Render()
+{% include code-snippet/form-builder/ai-assistant-cs1/razor %}
+{% endhighlight %}
+
+{% highlight c# tabtitle="HomeController.cs" %}
+{% include code-snippet/form-builder/ai-assistant-cs1/controller.cs %}
+{% endhighlight %}
+{% endtabs %}
+{% elsif page.publishingplatform == "aspnet-core" %}
+{% tabs %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
+{% include code-snippet/form-builder/ai-assistant-cs1/tagHelper %}
 {% endhighlight %}
 {% endtabs %}
 {% endif %}
 
-The AI Assistant button appears in the design toolbar when the module is injected and `aiAssistantSettings.enable` is `true`.
+The AI Assistant button appears in the design toolbar when the module is injected and `aiAssistantSettings.enable` is `true`. The sample's `getAIResponse` function is an application-specific placeholder; connect it to your AI service and return a schema for build requests or form data for preview requests.
 
 ## Configure the assistant
 
-Use `aiAssistantSettings` to customize the prompt placeholder, suggested prompts, and predefined prompt-response pairs.
+Use `aiAssistantSettings` to customize the prompt placeholder, suggested prompts, and predefined prompt-response pairs. The complete sample above configures these options during initialization. To update the suggestions later, assign the settings and call `dataBind`:
 
-{% if page.publishingplatform == "aspnet-core" %}
-{% tabs %}
-{% highlight cshtml tabtitle="Default.cshtml" %}
-<ejs-form-builder id="formBuilder"></ejs-form-builder>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantSettings = {
-        enable: true,
-        placeholder: 'Create a customer feedback form',
-        promptSuggestions: [
-            'Create a registration form',
-            'Add contact details and consent fields'
-        ],
-        prompts: [
-            {
-                prompt: 'Create a login form',
-                response: 'A login form with email, password, and submit fields'
-            }
-        ]
-    };
-    builder.dataBind();
-});
-</script>
+{% highlight js %}
+builder.aiAssistantSettings.promptSuggestions = [
+    'Create a registration form',
+    'Add contact details and consent fields'
+];
+builder.dataBind();
 {% endhighlight %}
-{% endtabs %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-{% tabs %}
-{% highlight razor tabtitle="Index.cshtml" %}
-@Html.EJS().FormBuilder("formBuilder").Render()
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantSettings = {
-        enable: true,
-        placeholder: 'Create a customer feedback form',
-        promptSuggestions: [
-            'Create a registration form',
-            'Add contact details and consent fields'
-        ],
-        prompts: [
-            {
-                prompt: 'Create a login form',
-                response: 'A login form with email, password, and submit fields'
-            }
-        ]
-    };
-    builder.dataBind();
-});
-</script>
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 ### Configuration options
 
@@ -126,120 +78,39 @@ The `aiAssistantPromptRequest` event is raised when an author submits a prompt. 
 
 Use the event's `source` value to load a generated schema in build mode or fill preview form data in preview mode.
 
-{% if page.publishingplatform == "aspnet-core" %}
-{% tabs %}
-{% highlight cshtml tabtitle="Default.cshtml" %}
-<ejs-form-builder id="formBuilder"></ejs-form-builder>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantPromptRequest = function (args) {
-        console.log(args.prompt);
-        console.log(args.source);
-    };
-    builder.dataBind();
-});
-</script>
+The complete sample includes a handler that calls an AI service. To inspect submitted prompts while developing, use a handler such as the following:
+
+{% highlight js %}
+builder.aiAssistantPromptRequest = function (args) {
+    console.log(args.prompt);
+    console.log(args.source);
+};
+builder.dataBind();
 {% endhighlight %}
-{% endtabs %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-{% tabs %}
-{% highlight razor tabtitle="Index.cshtml" %}
-@Html.EJS().FormBuilder("formBuilder").Render()
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantPromptRequest = function (args) {
-        console.log(args.prompt);
-        console.log(args.source);
-    };
-    builder.dataBind();
-});
-</script>
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 ### Connect the assistant to an AI service
 
-The following example shows the application flow. Implement `getAIResponse` to call the AI service used by your application.
+Implement `getAIResponse` in the complete sample to call your chosen AI service. The service response must match the request source: return a Form Builder schema for `build`, or form values for `preview`. The central part of the handler is:
 
-{% if page.publishingplatform == "aspnet-core" %}
-{% tabs %}
-{% highlight cshtml tabtitle="Default.cshtml" %}
-<ejs-form-builder id="formBuilder"></ejs-form-builder>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantPromptRequest = async function (args) {
-        var response = await getAIResponse(args.prompt);
+{% highlight js %}
+builder.aiAssistantPromptRequest = async function (args) {
+    var response = await getAIResponse(args.prompt);
 
-        if (args.source === 'build') {
-            builder.schema = response;
-            builder.addAIPromptResponse('The form is updated.', true, true);
-        } else {
-            builder.setPreviewFormData(response);
-            builder.addAIPromptResponse('The form is filled.', true, true);
-        }
-    };
-    builder.dataBind();
-});
-
-async function getAIResponse(prompt) {
-    throw new Error('Implement this function using your AI service.');
-}
-</script>
+    if (args.source === 'build') {
+        builder.schema = response;
+        builder.addAIPromptResponse('The form is updated.', true, true);
+    } else {
+        builder.setPreviewFormData(response);
+        builder.addAIPromptResponse('The form is filled.', true, true);
+    }
+};
+builder.dataBind();
 {% endhighlight %}
-{% endtabs %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-{% tabs %}
-{% highlight razor tabtitle="Index.cshtml" %}
-@Html.EJS().FormBuilder("formBuilder").Render()
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('formBuilder').ej2_instances[0];
-    builder.aiAssistantPromptRequest = async function (args) {
-        var response = await getAIResponse(args.prompt);
-
-        if (args.source === 'build') {
-            builder.schema = response;
-            builder.addAIPromptResponse('The form is updated.', true, true);
-        } else {
-            builder.setPreviewFormData(response);
-            builder.addAIPromptResponse('The form is filled.', true, true);
-        }
-    };
-    builder.dataBind();
-});
-
-async function getAIResponse(prompt) {
-    throw new Error('Implement this function using your AI service.');
-}
-</script>
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 ## Response behavior
 
-Use `addAIPromptResponse` to return text or an object to the hosted assistant. The optional `isFinalUpdate` argument indicates whether the response is complete. Set `hideDialog` to `true` to close the assistant dialog after the response is added.
+Use `addAIPromptResponse` to return a message or generated content to the assistant. The optional `isFinalUpdate` argument indicates whether the response is complete. Set `hideDialog` to `true` to close the assistant dialog after adding the response:
 
-{% if page.publishingplatform == "aspnet-core" %}
-{% tabs %}
-{% highlight cshtml tabtitle="Default.cshtml" %}
-<script>
-var builder = document.getElementById('formBuilder').ej2_instances[0];
+{% highlight js %}
 builder.addAIPromptResponse('The form is updated.', true, true);
-</script>
 {% endhighlight %}
-{% endtabs %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-{% tabs %}
-{% highlight razor tabtitle="Index.cshtml" %}
-<script>
-var builder = document.getElementById('formBuilder').ej2_instances[0];
-builder.addAIPromptResponse('The form is updated.', true, true);
-</script>
-{% endhighlight %}
-{% endtabs %}
-{% endif %}

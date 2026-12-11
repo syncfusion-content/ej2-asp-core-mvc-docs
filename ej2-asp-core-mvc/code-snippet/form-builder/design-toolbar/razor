@@ -1,0 +1,17 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.FormBuilder
+
+<div class="control-section">
+    @Html.EJS().FormBuilder("form-builder-control").Render()
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var formBuilder = document.getElementById('form-builder-control').ej2_instances[0];
+    formBuilder.designToolbarSettings = {
+        orientation: 'Vertical',
+        position: 'TopRight'
+    };
+    formBuilder.dataBind();
+});
+</script>

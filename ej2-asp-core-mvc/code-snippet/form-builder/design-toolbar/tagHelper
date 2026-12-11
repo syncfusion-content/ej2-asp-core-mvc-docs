@@ -1,0 +1,16 @@
+@page
+@model IndexModel
+@using Syncfusion.EJ2.FormBuilder
+
+<ejs-form-builder id="form-builder-control"></ejs-form-builder>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var formBuilder = document.getElementById('form-builder-control').ej2_instances[0];
+    formBuilder.designToolbarSettings = {
+        orientation: 'Vertical',
+        position: 'TopRight'
+    };
+    formBuilder.dataBind();
+});
+</script>

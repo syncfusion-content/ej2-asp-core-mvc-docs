@@ -1,0 +1,46 @@
+@page
+@using Syncfusion.EJ2.FormBuilder
+
+<script>
+ej.formbuilder.FormBuilder.Inject(ej.formbuilder.AIAssistance);
+</script>
+
+<ejs-form-builder id="form-builder-control"></ejs-form-builder>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var builder = document.getElementById('form-builder-control').ej2_instances[0];
+    builder.aiAssistantSettings = {
+        enable: true,
+        placeholder: 'Create a customer feedback form',
+        promptSuggestions: [
+            'Create a registration form',
+            'Add contact details and consent fields'
+        ],
+        prompts: [
+            {
+                prompt: 'Create a login form',
+                response: 'A login form with email, password, and submit fields'
+            }
+        ]
+    };
+
+    builder.aiAssistantPromptRequest = async function (args) {
+        var response = await getAIResponse(args.prompt);
+
+        if (args.source === 'build') {
+            builder.schema = response;
+            builder.addAIPromptResponse('The form is updated.', true, true);
+        } else {
+            builder.setPreviewFormData(response);
+            builder.addAIPromptResponse('The form is filled.', true, true);
+        }
+    };
+
+    builder.dataBind();
+});
+
+async function getAIResponse(prompt) {
+    throw new Error('Implement this function using your AI service.');
+}
+</script>

@@ -54,13 +54,19 @@ The design toolbar includes undo and redo commands:
 
 The design toolbar can be horizontal or vertical and placed in one of six supported canvas positions. Configure the client-side Form Builder instance after the MVC helper or Core Tag Helper has initialized it:
 
-{% highlight js %}
 {% if page.publishingplatform == "aspnet-core" %}
+{% tabs %}
+{% highlight cshtml tabtitle="Index.cshtml" %}
 {% include code-snippet/form-builder/design-toolbar/tagHelper %}
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-{% include code-snippet/form-builder/design-toolbar/razor %}
-{% endif %}
 {% endhighlight %}
+{% endtabs %}
+{% elsif page.publishingplatform == "aspnet-mvc" %}
+{% tabs %}
+{% highlight razor tabtitle="Index.cshtml" %}
+{% include code-snippet/form-builder/design-toolbar/razor %}
+{% endhighlight %}
+{% endtabs %}
+{% endif %}
 
 The available `position` values are `TopCenter`, `BottomCenter`, `TopLeft`, `TopRight`, `BottomLeft`, and `BottomRight`. The available `orientation` values are `Horizontal` and `Vertical`.
 
