@@ -1,4 +1,4 @@
 public ActionResult Methods()
-    {
-            return View();
-    }
+{
+	return View();
+}

@@ -1,4 +1,4 @@
 public ActionResult Localization()
-    {
-            return View();
-    }
+{
+	return View();
+}

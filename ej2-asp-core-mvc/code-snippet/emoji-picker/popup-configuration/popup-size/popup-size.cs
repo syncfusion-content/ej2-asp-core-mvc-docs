@@ -1,4 +1,4 @@
 public ActionResult PopupSize()
-    {
-            return View();
-    }
+{
+	return View();
+}

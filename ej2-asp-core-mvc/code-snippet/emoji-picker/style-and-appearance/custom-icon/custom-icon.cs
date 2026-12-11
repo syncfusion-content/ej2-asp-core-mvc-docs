@@ -1,4 +1,4 @@
 public ActionResult CustomIcon()
-    {
-            return View();
-    }
+{
+	return View();
+}

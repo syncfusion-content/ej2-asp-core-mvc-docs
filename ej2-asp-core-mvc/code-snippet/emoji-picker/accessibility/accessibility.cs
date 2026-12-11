@@ -1,4 +1,4 @@
 public ActionResult Accessibility()
-    {
-            return View();
-    }
+{
+	return View();
+}

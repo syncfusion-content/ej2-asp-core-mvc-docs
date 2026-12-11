@@ -1,4 +1,4 @@
 public ActionResult Default()
-    {
-            return View();
-    }
+{
+	return View();
+}

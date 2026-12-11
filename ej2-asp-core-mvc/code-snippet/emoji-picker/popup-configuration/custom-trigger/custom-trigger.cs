@@ -1,4 +1,4 @@
 public ActionResult CustomTrigger()
-    {
-            return View();
-    }
+{
+	return View();
+}

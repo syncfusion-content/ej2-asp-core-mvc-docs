@@ -1,4 +1,4 @@
 public ActionResult DisableSearch()
-    {
-            return View();
-    }
+{
+	return View();
+}

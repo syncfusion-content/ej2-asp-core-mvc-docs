@@ -1,4 +1,4 @@
 public ActionResult ItemTemplate()
-    {
-            return View();
-    }
+{
+	return View();
+}

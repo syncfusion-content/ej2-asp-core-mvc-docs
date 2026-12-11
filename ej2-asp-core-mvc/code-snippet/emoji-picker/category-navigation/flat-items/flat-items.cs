@@ -1,4 +1,4 @@
 public ActionResult FlatItems()
-    {
-            return View();
-    }
+{
+	return View();
+}

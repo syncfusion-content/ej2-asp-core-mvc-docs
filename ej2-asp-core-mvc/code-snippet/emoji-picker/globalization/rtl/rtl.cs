@@ -1,4 +1,4 @@
 public ActionResult Rtl()
-    {
-            return View();
-    }
+{
+	return View();
+}

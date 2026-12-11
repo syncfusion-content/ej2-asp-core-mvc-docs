@@ -1,4 +1,4 @@
 public ActionResult RecentEmojis()
-    {
-            return View();
-    }
+{
+	return View();
+}

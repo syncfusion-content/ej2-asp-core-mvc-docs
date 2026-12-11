@@ -1,4 +1,4 @@
 public ActionResult InsertEmoji()
-    {
-            return View();
-    }
+{
+	return View();
+}

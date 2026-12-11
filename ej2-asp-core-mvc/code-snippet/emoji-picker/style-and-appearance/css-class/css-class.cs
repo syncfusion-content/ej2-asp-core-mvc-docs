@@ -1,4 +1,4 @@
 public ActionResult CssClass()
-    {
-            return View();
-    }
+{
+	return View();
+}
