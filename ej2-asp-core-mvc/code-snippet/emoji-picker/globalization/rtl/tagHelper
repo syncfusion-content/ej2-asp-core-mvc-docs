@@ -1,0 +1,12 @@
+<div class='wrap'>
+    <h4>اختر رمزًا تعبيريًا</h4>
+    <ejs-emojipicker id="element" enableRtl="true"></ejs-emojipicker>
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

@@ -1,0 +1,20 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    @Html.EJS().EmojiPicker("element").CssClass("brand-emoji").Render()
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+
+    .brand-emoji.e-emoji-picker {
+        border-radius: 20px;
+    }
+
+    .brand-emoji.e-emoji-picker-popup {
+        border: 2px solid #6264a7;
+    }
+</style>

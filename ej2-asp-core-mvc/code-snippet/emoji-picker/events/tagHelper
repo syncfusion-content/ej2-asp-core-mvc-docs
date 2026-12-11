@@ -1,0 +1,59 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="element"
+        created="onCreated"
+        beforeOpen="onBeforeOpen"
+        open="onOpen"
+        beforeClose="onBeforeClose"
+        close="onClose"
+        select="onSelect"
+        search="onSearch"
+        destroyed="onDestroyed"></ejs-emojipicker>
+    <button id="destroy" class="e-btn">Destroy</button>
+</div>
+
+<script>
+	function onCreated() {
+		console.log('created');
+	}
+
+	function onBeforeOpen(args) {
+		console.log('beforeOpen', args);
+	}
+
+	function onOpen(args) {
+		console.log('open', args);
+	}
+
+	function onBeforeClose(args) {
+		console.log('beforeClose', args);
+	}
+
+	function onClose(args) {
+		console.log('close', args);
+	}
+
+	function onSelect(args) {
+		console.log('select', args);
+	}
+
+	function onSearch(args) {
+		console.log('search', args);
+	}
+
+	function onDestroyed() {
+		console.log('destroyed');
+	}
+
+	document.getElementById('destroy').addEventListener('click', function () {
+		document.getElementById('element').ej2_instances[0].destroy();
+	});
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 320px;
+        text-align: center;
+    }
+</style>

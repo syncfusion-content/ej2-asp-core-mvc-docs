@@ -1,0 +1,25 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="element" itemTemplate="#item-template"></ejs-emojipicker>
+</div>
+
+<script type="text/x-template" id="item-template">
+    <span class="emoji-item">${value}</span>
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+
+    .emoji-item {
+        display: inline-block;
+        transition: transform 0.15s ease-in-out;
+    }
+
+    .emoji-item:hover {
+        transform: scale(1.4);
+    }
+</style>

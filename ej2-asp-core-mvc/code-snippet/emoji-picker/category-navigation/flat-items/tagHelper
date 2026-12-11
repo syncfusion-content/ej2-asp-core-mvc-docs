@@ -1,0 +1,21 @@
+<div class='wrap'>
+    <h4>Quick reactions</h4>
+    <ejs-emojipicker id="element">
+        <e-emojipicker-items>
+            <e-emojipicker-item value="👍" name="Thumbs up"></e-emojipicker-item>
+            <e-emojipicker-item value="👎" name="Thumbs down"></e-emojipicker-item>
+            <e-emojipicker-item value="❤️" name="Red heart"></e-emojipicker-item>
+            <e-emojipicker-item value="😂" name="Face with tears of joy"></e-emojipicker-item>
+            <e-emojipicker-item value="😮" name="Face with open mouth"></e-emojipicker-item>
+            <e-emojipicker-item value="😢" name="Crying face"></e-emojipicker-item>
+        </e-emojipicker-items>
+    </ejs-emojipicker>
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>
