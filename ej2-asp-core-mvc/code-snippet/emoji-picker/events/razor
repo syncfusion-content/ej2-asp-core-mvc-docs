@@ -11,24 +11,17 @@
         .Destroyed("onDestroyed")
         .Render())
     <button id="destroy" class="e-btn">Destroy</button>
-    <ul id="event-log" class="log"></ul>
 </div>
 
 <script>
-    function log(message) {
-        var item = document.createElement('li');
-        item.textContent = message;
-        document.getElementById('event-log').appendChild(item);
-    }
-
-    function onCreated() { log('created'); }
-    function onBeforeOpen() { log('beforeOpen'); }
-    function onOpen() { log('open'); }
-    function onBeforeClose() { log('beforeClose'); }
-    function onClose() { log('close'); }
-    function onSelect(args) { log('select: ' + args.item.name + ' from ' + args.source); }
-    function onSearch(args) { log('search: "' + args.query + '" (' + args.items.length + ' results)'); }
-    function onDestroyed() { log('destroyed'); }
+    function onCreated() { console.log('created'); }
+    function onBeforeOpen(args) { console.log('beforeOpen', args); }
+    function onOpen(args) { console.log('open', args); }
+    function onBeforeClose(args) { console.log('beforeClose', args); }
+    function onClose(args) { console.log('close', args); }
+    function onSelect(args) { console.log('select', args); }
+    function onSearch(args) { console.log('search', args); }
+    function onDestroyed() { console.log('destroyed'); }
 
     document.getElementById('destroy').addEventListener('click', function () {
         document.getElementById('element').ej2_instances[0].destroy();
@@ -40,13 +33,5 @@
         margin: 0 auto;
         width: 320px;
         text-align: center;
-    }
-
-    .log {
-        height: 160px;
-        overflow-y: auto;
-        text-align: left;
-        border: 1px solid #ccc;
-        padding: 8px 24px;
     }
 </style>
