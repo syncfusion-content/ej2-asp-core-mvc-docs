@@ -10,7 +10,7 @@ documentation: ug
 
 # Math equations in ##Platform_Name## AI AssistView
 
-The AI AssistView control renders LaTeX in responses as math equations using KaTeX.
+The ##Platform_Name## AI AssistView control renders LaTeX in responses as math equations using KaTeX.
 
 ## Supported syntax
 

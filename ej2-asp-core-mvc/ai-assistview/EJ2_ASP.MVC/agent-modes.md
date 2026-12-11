@@ -10,7 +10,7 @@ documentation: ug
 
 # Agent modes and permission modes in ##Platform_Name## AI AssistView
 
-The AI AssistView control offers interaction modes (Agent, Ask and Plan), custom agents and permission modes. Use them to decide how the assistant works and when it asks before running tools.
+The ##Platform_Name## AI AssistView control offers interaction modes (Agent, Ask and Plan), custom agents and permission modes. Use them to decide how the assistant works and when it asks before running tools.
 
 ## Agent mode button
 

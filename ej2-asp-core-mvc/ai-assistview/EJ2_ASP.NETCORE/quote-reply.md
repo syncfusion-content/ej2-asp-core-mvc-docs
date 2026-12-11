@@ -10,7 +10,7 @@ documentation: ug
 
 # Quote reply in ##Platform_Name## AI AssistView
 
-Quote reply lets users reply to a specific part of a response.
+In the ##Platform_Name## AI AssistView, quote reply lets users reply to a specific part of a response.
 
 ## Quoting selected text
 

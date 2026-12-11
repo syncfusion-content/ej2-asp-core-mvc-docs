@@ -10,7 +10,7 @@ documentation: ug
 
 # Sources and citations in ##Platform_Name## AI AssistView
 
-The AI AssistView control can show the sources a response is based on and turn numbered references in the response text into citation markers.
+The ##Platform_Name## AI AssistView control can show the sources a response is based on and turn numbered references in the response text into citation markers.
 
 ## Adding sources
 

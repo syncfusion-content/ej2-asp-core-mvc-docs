@@ -10,7 +10,7 @@ documentation: ug
 
 # Human-in-the-loop approval in ##Platform_Name## AI AssistView
 
-Human-in-the-loop approval lets the user stay in control of what the assistant does. The assistant can propose an action, ask a clarifying question or show a card, and the view raises events with the user's decision.
+In the ##Platform_Name## AI AssistView, human-in-the-loop approval lets the user stay in control of what the assistant does. The assistant can propose an action, ask a clarifying question or show a card, and the view raises events with the user's decision.
 
 ## Approve a proposed action
 

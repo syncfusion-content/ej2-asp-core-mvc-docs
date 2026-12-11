@@ -10,7 +10,7 @@ documentation: ug
 
 # Conversation history in ##Platform_Name## AI AssistView
 
-Conversation history keeps earlier conversations in a panel, so users can start, search, reopen, rename, pin, archive and delete them. This page covers the panel, the methods and events, storage and branching.
+In the ##Platform_Name## AI AssistView, conversation history keeps earlier conversations in a panel, so users can start, search, reopen, rename, pin, archive and delete them. This page covers the panel, the methods and events, storage and branching.
 
 ## Show the history panel
 

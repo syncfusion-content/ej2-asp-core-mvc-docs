@@ -10,7 +10,7 @@ documentation: ug
 
 # Split view in ##Platform_Name## AI AssistView
 
-Split view lets users open a second conversation beside the active one, so two chats can be read and continued side by side. It works with the conversation history panel, so it needs `showConversationHistory` and at least two conversations.
+In the ##Platform_Name## AI AssistView, split view lets users open a second conversation beside the active one, so two chats can be read and continued side by side. It works with the conversation history panel, so it needs `showConversationHistory` and at least two conversations.
 
 ## Enable split view
 
