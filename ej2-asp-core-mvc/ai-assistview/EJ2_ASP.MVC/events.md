@@ -252,8 +252,8 @@ The [assistEvent](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.In
 
 The following events belong to the new features and are described on their feature pages. The `mentionSelect` event is already covered above and is not repeated here.
 
-- `viewChange`: [Split view](conversation-history/split-view)
-- `conversationForked`: [Conversation history](conversation-history) and [Split view](conversation-history/split-view)
+- `viewChange`: [Split view](split-view)
+- `conversationForked`: [Conversation history](conversation-history)
 - `conversationChanged`: [Conversation history](conversation-history)
 - `conversationSave`: [Conversation history](conversation-history)
 - `conversationsCleared`: [Conversation history](conversation-history)
