@@ -101,6 +101,6 @@ Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> (Windows) or <kbd>⌘</kbd>+<kbd>F5</kbd> (m
 
 ## See also
 
-* [Items and categories](../category-navigation)
+* [Items and categories](../emoji-items)
 * [Events](../events)
-* [Style and appearance](../style-and-appearance)
+* [Style and appearance](../appearance)

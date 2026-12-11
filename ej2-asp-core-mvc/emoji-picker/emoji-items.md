@@ -99,4 +99,4 @@ The items are not limited to emojis. Any character, such as a currency symbol or
 
 * [Search](./search)
 * [Recently used emojis](./recent-emojis)
-* [Templates](./templates)
+* [Templates](./template)

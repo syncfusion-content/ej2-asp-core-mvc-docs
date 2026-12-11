@@ -52,4 +52,4 @@ To add an item to the recent category from code, call the client-side `recordRec
 ## See also
 
 * [Methods](./methods)
-* [Category navigation](./category-navigation)
+* [Category navigation](./emoji-items)

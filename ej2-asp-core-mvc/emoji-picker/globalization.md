@@ -49,7 +49,7 @@ The following table lists the texts of the Emoji Picker and their default values
 
 {% endif %}
 
-N> The names of the built-in categories and emojis are not localized. To show them in another language, provide your own items with translated `Name`, `Keywords`, and `GroupBy` values. See [Category navigation](./category-navigation).
+N> The names of the built-in categories and emojis are not localized. To show them in another language, provide your own items with translated `Name`, `Keywords`, and `GroupBy` values. See [Category navigation](./emoji-items).
 
 ## Right-to-left
 
@@ -79,4 +79,4 @@ To render the Emoji Picker from right to left, set `EnableRtl` to `true`. The <k
 ## See also
 
 * [Accessibility](./accessibility)
-* [Style and appearance](./style-and-appearance)
+* [Style and appearance](./appearance)

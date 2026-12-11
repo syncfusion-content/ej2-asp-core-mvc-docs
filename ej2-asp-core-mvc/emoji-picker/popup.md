@@ -87,5 +87,5 @@ The `BeforeOpen` and `BeforeClose` events can be canceled to prevent the popup f
 
 ## See also
 
-* [Editor integration](./editor-integration)
+* [Editor integration](./insert-emoji)
 * [Methods](./methods)

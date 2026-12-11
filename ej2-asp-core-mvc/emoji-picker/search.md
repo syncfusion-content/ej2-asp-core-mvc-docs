@@ -64,5 +64,5 @@ The `Search` event is triggered when the search text changes. The event argument
 
 ## See also
 
-* [Category navigation](./category-navigation)
+* [Category navigation](./emoji-items)
 * [Accessibility](./accessibility)
