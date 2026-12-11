@@ -31,7 +31,7 @@ The following example shows each item in a custom element that grows when it is 
 {% include code-snippet/emoji-picker/templates/item-template/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="ItemTemplate.cs" %}
-{% include code-snippet/emoji-picker/templates/item-template/item-template.cs %}
+{% include code-snippet/emoji-picker/templates/item-template/index.cs %}
 {% endhighlight %}
 {% endtabs %}
 

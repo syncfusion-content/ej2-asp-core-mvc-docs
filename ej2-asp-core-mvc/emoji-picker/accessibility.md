@@ -71,7 +71,7 @@ The sample below sets a live region that announces the selected item. The `Selec
 {% include code-snippet/emoji-picker/accessibility/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Accessibility.cs" %}
-{% include code-snippet/emoji-picker/accessibility/accessibility.cs %}
+{% include code-snippet/emoji-picker/accessibility/index.cs %}
 {% endhighlight %}
 {% endtabs %}
 

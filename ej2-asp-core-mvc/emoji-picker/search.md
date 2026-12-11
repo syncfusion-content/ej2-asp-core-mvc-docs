@@ -52,7 +52,7 @@ To hide the search box, set `EnableSearch` to `false`.
 {% include code-snippet/emoji-picker/search/disable-search/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="DisableSearch.cs" %}
-{% include code-snippet/emoji-picker/search/disable-search/disable-search.cs %}
+{% include code-snippet/emoji-picker/search/disable-search/index.cs %}
 {% endhighlight %}
 {% endtabs %}
 

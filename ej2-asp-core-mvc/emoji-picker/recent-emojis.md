@@ -37,7 +37,7 @@ Each Emoji Picker instance keeps its own recent items. By default, they are lost
 {% include code-snippet/emoji-picker/recent-emojis/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="RecentEmojis.cs" %}
-{% include code-snippet/emoji-picker/recent-emojis/recent-emojis.cs %}
+{% include code-snippet/emoji-picker/recent-emojis/index.cs %}
 {% endhighlight %}
 {% endtabs %}
 

@@ -31,7 +31,7 @@ The Emoji Picker does not insert the selected item by itself. Your application d
 {% include code-snippet/emoji-picker/editor-integration/insert-emoji/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="InsertEmoji.cs" %}
-{% include code-snippet/emoji-picker/editor-integration/insert-emoji/insert-emoji.cs %}
+{% include code-snippet/emoji-picker/editor-integration/insert-emoji/index.cs %}
 {% endhighlight %}
 {% endtabs %}
 
