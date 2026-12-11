@@ -10,7 +10,7 @@ documentation: ug
 
 # Plans, checkpoints and tool calls in ##Platform_Name## AI AssistView
 
-The ##Platform_Name## AI AssistView control shows the plan an assistant follows, checkpoints that can be restored, and the tool calls it runs. This page describes the properties, methods and events that control them.
+The AI AssistView control shows the plan an assistant follows, checkpoints that can be restored, and the tool calls it runs. This page describes the properties, methods and events that control them.
 
 ## Plan progress
 

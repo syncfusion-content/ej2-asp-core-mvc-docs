@@ -10,7 +10,7 @@ documentation: ug
 
 # Multi-agent activity in ##Platform_Name## AI AssistView
 
-In the ##Platform_Name## AI AssistView, multi-agent responses can be produced by several agents that take turns. The view shows the name and badge of the agent behind each run, and a handoff note when the conversation moves to another agent.
+Multi-agent responses can be produced by several agents that take turns. The view shows the name and badge of the agent behind each run, and a handoff note when the conversation moves to another agent.
 
 ## Define agents
 

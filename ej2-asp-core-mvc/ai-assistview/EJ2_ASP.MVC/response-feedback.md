@@ -10,7 +10,7 @@ documentation: ug
 
 # Response feedback in ##Platform_Name## AI AssistView
 
-In the ##Platform_Name## AI AssistView, response feedback lets users rate each response. The rating is kept on the prompt item and reported through an event.
+Response feedback lets users rate each response. The rating is kept on the prompt item and reported through an event.
 
 ## Enable feedback
 

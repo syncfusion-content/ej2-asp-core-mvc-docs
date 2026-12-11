@@ -10,7 +10,7 @@ documentation: ug
 
 # Mermaid diagrams in ##Platform_Name## AI AssistView
 
-The ##Platform_Name## AI AssistView control renders Mermaid code in responses as diagrams.
+The AI AssistView control renders Mermaid code in responses as diagrams.
 
 ## Rendering diagrams
 
