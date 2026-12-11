@@ -1,0 +1,14 @@
+<div id="container">
+    @Html.EJS().EmojiPicker("emoji-picker").ItemTemplate("<span class=\"e-custom-emoji\" title=\"${name}\">${value}</span>").Render()
+</div>
+
+<style>
+    .e-custom-emoji {
+        display: inline-block;
+        transition: transform 0.15s ease-in-out;
+    }
+
+    .e-emoji-picker-item:hover .e-custom-emoji {
+        transform: scale(1.3);
+    }
+</style>

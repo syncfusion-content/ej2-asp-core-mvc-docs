@@ -1,0 +1,12 @@
+<div id="container">
+    <button id="emoji-trigger" class="e-btn">Add reaction</button>
+    <ejs-emojipicker id="emoji-picker" showButton="false" relateTo="#emoji-trigger"></ejs-emojipicker>
+</div>
+
+<script>
+    // Opens or closes the popup from the custom trigger.
+    document.getElementById('emoji-trigger').addEventListener('click', function () {
+        var emojiPicker = ej.base.getComponent(document.getElementById('emoji-picker'), 'emoji-picker');
+        emojiPicker.toggle();
+    });
+</script>

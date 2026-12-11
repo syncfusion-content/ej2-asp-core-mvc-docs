@@ -1,0 +1,3 @@
+<div id="container">
+    @Html.EJS().EmojiPicker("emoji-picker").ShowRecent(true).EnablePersistence(true).Render()
+</div>

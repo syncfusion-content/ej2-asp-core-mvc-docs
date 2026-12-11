@@ -1,0 +1,28 @@
+<div id="container">
+    <div class="method-buttons">
+        <button id="show-btn" class="e-btn">Show</button>
+        <button id="hide-btn" class="e-btn">Hide</button>
+        <button id="toggle-btn" class="e-btn">Toggle</button>
+    </div>
+    <ejs-emojipicker id="emoji-picker"></ejs-emojipicker>
+</div>
+
+<script>
+    document.getElementById('show-btn').addEventListener('click', function () {
+        ej.base.getComponent(document.getElementById('emoji-picker'), 'emoji-picker').show();
+    });
+    document.getElementById('hide-btn').addEventListener('click', function () {
+        ej.base.getComponent(document.getElementById('emoji-picker'), 'emoji-picker').hide();
+    });
+    document.getElementById('toggle-btn').addEventListener('click', function () {
+        ej.base.getComponent(document.getElementById('emoji-picker'), 'emoji-picker').toggle();
+    });
+</script>
+
+<style>
+    .method-buttons {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+</style>

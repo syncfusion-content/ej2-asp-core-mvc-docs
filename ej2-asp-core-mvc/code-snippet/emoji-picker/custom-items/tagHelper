@@ -1,0 +1,16 @@
+<div id="container">
+    <ejs-emojipicker id="emoji-picker">
+        <e-emojipicker-items>
+            <e-emojipicker-item value="😀" name="grinning face" keywords="@(new string[] { "smile", "happy" })" groupBy="Smileys &amp; People"></e-emojipicker-item>
+            <e-emojipicker-item value="😂" name="face with tears of joy" keywords="@(new string[] { "laugh", "lol" })" groupBy="Smileys &amp; People"></e-emojipicker-item>
+            <e-emojipicker-item value="😍" name="smiling face with heart-eyes" keywords="@(new string[] { "love" })" groupBy="Smileys &amp; People"></e-emojipicker-item>
+            <e-emojipicker-item value="🤔" name="thinking face" keywords="@(new string[] { "hmm", "think" })" groupBy="Smileys &amp; People"></e-emojipicker-item>
+            <e-emojipicker-item value="🐶" name="dog face" keywords="@(new string[] { "pet", "puppy" })" groupBy="Animals &amp; Nature"></e-emojipicker-item>
+            <e-emojipicker-item value="🐱" name="cat face" keywords="@(new string[] { "pet", "kitten" })" groupBy="Animals &amp; Nature"></e-emojipicker-item>
+            <e-emojipicker-item value="🌵" name="cactus" keywords="@(new string[] { "plant", "desert" })" groupBy="Animals &amp; Nature"></e-emojipicker-item>
+            <e-emojipicker-item value="🍕" name="pizza" keywords="@(new string[] { "food", "slice" })" groupBy="Food &amp; Drink"></e-emojipicker-item>
+            <e-emojipicker-item value="☕" name="hot beverage" keywords="@(new string[] { "coffee", "tea" })" groupBy="Food &amp; Drink"></e-emojipicker-item>
+            <e-emojipicker-item value="🎂" name="birthday cake" keywords="@(new string[] { "birthday", "party" })" groupBy="Food &amp; Drink"></e-emojipicker-item>
+        </e-emojipicker-items>
+    </ejs-emojipicker>
+</div>

@@ -1,0 +1,12 @@
+<div id="container">
+    <ejs-emojipicker id="emoji-picker" enableSearch="false" showRecent="false">
+        <e-emojipicker-items>
+            <e-emojipicker-item value="👍" name="thumbs up" keywords="@(new string[] { "like", "yes" })"></e-emojipicker-item>
+            <e-emojipicker-item value="❤️" name="red heart" keywords="@(new string[] { "love" })"></e-emojipicker-item>
+            <e-emojipicker-item value="😂" name="face with tears of joy" keywords="@(new string[] { "laugh" })"></e-emojipicker-item>
+            <e-emojipicker-item value="😮" name="face with open mouth" keywords="@(new string[] { "wow", "surprise" })"></e-emojipicker-item>
+            <e-emojipicker-item value="😢" name="crying face" keywords="@(new string[] { "sad" })"></e-emojipicker-item>
+            <e-emojipicker-item value="🎉" name="party popper" keywords="@(new string[] { "celebrate", "tada" })"></e-emojipicker-item>
+        </e-emojipicker-items>
+    </ejs-emojipicker>
+</div>

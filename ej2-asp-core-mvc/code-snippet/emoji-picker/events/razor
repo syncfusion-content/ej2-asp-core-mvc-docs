@@ -1,0 +1,30 @@
+<div id="container">
+    @Html.EJS().EmojiPicker("emoji-picker").Created("onCreated").BeforeOpen("onBeforeOpen").Open("onOpen").BeforeClose("onBeforeClose").Close("onClose").Select("onSelect").Search("onSearch").Destroyed("onDestroyed").Render()
+</div>
+
+<script>
+    function onCreated() {
+        // Your required action here.
+    }
+    function onBeforeOpen(args) {
+        // Your required action here.
+    }
+    function onOpen(args) {
+        // Your required action here.
+    }
+    function onBeforeClose(args) {
+        // Your required action here.
+    }
+    function onClose(args) {
+        // Your required action here.
+    }
+    function onSelect(args) {
+        // Your required action here.
+    }
+    function onSearch(args) {
+        // Your required action here.
+    }
+    function onDestroyed() {
+        // Your required action here.
+    }
+</script>

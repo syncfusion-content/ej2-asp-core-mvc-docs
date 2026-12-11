@@ -1,0 +1,30 @@
+<div id="container">
+    <ejs-emojipicker id="emoji-picker" created="onCreated" beforeOpen="onBeforeOpen" open="onOpen" beforeClose="onBeforeClose" close="onClose" select="onSelect" search="onSearch" destroyed="onDestroyed"></ejs-emojipicker>
+</div>
+
+<script>
+    function onCreated() {
+        // Your required action here.
+    }
+    function onBeforeOpen(args) {
+        // Your required action here.
+    }
+    function onOpen(args) {
+        // Your required action here.
+    }
+    function onBeforeClose(args) {
+        // Your required action here.
+    }
+    function onClose(args) {
+        // Your required action here.
+    }
+    function onSelect(args) {
+        // Your required action here.
+    }
+    function onSearch(args) {
+        // Your required action here.
+    }
+    function onDestroyed() {
+        // Your required action here.
+    }
+</script>

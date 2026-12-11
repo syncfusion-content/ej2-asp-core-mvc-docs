@@ -1,0 +1,14 @@
+<div id="container">
+    @Html.EJS().EmojiPicker("emoji-picker").CssClass("e-custom-picker").Render()
+</div>
+
+<style>
+    .e-emoji-picker.e-custom-picker,
+    .e-emoji-picker-popup.e-custom-picker .e-emoji-picker-header {
+        background-color: #e0f2fe;
+    }
+
+    .e-emoji-picker-popup.e-custom-picker .e-emoji-picker-item:hover {
+        background-color: #bae6fd;
+    }
+</style>
