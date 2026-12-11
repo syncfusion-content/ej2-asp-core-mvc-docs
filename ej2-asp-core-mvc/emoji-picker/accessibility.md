@@ -84,7 +84,3 @@ When `EnableRtl` is `true`, the layout is mirrored, and the <kbd>Left Arrow</kbd
 ## Localization
 
 The texts that are announced to screen readers, such as the button label, the search box label, and the result count, can be localized. For more information, see [Globalization](./globalization).
-
-## See also
-
-* [Accessibility in Syncfusion® ASP.NET Core controls](../common/accessibility)
