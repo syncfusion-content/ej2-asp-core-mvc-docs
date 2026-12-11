@@ -43,7 +43,7 @@ The following table lists the texts of the Emoji Picker and their default values
 {% include code-snippet/emoji-picker/globalization/localization/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Localization.cs" %}
-{% include code-snippet/emoji-picker/globalization/localization/index.cs %}
+{% include code-snippet/emoji-picker/globalization/localization/localization.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -70,7 +70,7 @@ To render the Emoji Picker from right to left, set `EnableRtl` to `true`. The <k
 {% include code-snippet/emoji-picker/globalization/rtl/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Rtl.cs" %}
-{% include code-snippet/emoji-picker/globalization/rtl/index.cs %}
+{% include code-snippet/emoji-picker/globalization/rtl/rtl.cs %}
 {% endhighlight %}
 {% endtabs %}
 

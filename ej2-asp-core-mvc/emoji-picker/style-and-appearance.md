@@ -33,7 +33,7 @@ The sample replaces the icon with a smiling face. It sets the glyph in a CSS `::
 {% include code-snippet/emoji-picker/style-and-appearance/custom-icon/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="CustomIcon.cs" %}
-{% include code-snippet/emoji-picker/style-and-appearance/custom-icon/index.cs %}
+{% include code-snippet/emoji-picker/style-and-appearance/custom-icon/custom-icon.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -58,7 +58,7 @@ The `CssClass` setting (`cssClass` in the tag helper) adds one or more CSS class
 {% include code-snippet/emoji-picker/style-and-appearance/css-class/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="CssClass.cs" %}
-{% include code-snippet/emoji-picker/style-and-appearance/css-class/index.cs %}
+{% include code-snippet/emoji-picker/style-and-appearance/css-class/css-class.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -83,7 +83,7 @@ To disable the Emoji Picker, set `Disabled` to `true`. A disabled Emoji Picker c
 {% include code-snippet/emoji-picker/style-and-appearance/disabled/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Disabled.cs" %}
-{% include code-snippet/emoji-picker/style-and-appearance/disabled/index.cs %}
+{% include code-snippet/emoji-picker/style-and-appearance/disabled/disabled.cs %}
 {% endhighlight %}
 {% endtabs %}
 

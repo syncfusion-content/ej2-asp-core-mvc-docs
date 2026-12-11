@@ -73,7 +73,7 @@ The following example logs the events of the Emoji Picker. The Destroy button re
 {% include code-snippet/emoji-picker/events/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Events.cs" %}
-{% include code-snippet/emoji-picker/events/index.cs %}
+{% include code-snippet/emoji-picker/events/events.cs %}
 {% endhighlight %}
 {% endtabs %}
 

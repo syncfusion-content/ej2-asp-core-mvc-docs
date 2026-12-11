@@ -56,7 +56,7 @@ The `Keywords` field is set with the item builder in the HTML helper. The tag he
 {% include code-snippet/emoji-picker/category-navigation/custom-items/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="CustomItems.cs" %}
-{% include code-snippet/emoji-picker/category-navigation/custom-items/index.cs %}
+{% include code-snippet/emoji-picker/category-navigation/custom-items/custom-items.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -83,7 +83,7 @@ When no item has a `GroupBy` value, the items are shown in one flat grid. The ca
 {% include code-snippet/emoji-picker/category-navigation/flat-items/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="FlatItems.cs" %}
-{% include code-snippet/emoji-picker/category-navigation/flat-items/index.cs %}
+{% include code-snippet/emoji-picker/category-navigation/flat-items/flat-items.cs %}
 {% endhighlight %}
 {% endtabs %}
 

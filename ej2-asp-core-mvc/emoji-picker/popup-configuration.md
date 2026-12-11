@@ -31,7 +31,7 @@ The `PopupWidth` and `PopupHeight` settings set the size of the popup. The value
 {% include code-snippet/emoji-picker/popup-configuration/popup-size/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="PopupSize.cs" %}
-{% include code-snippet/emoji-picker/popup-configuration/popup-size/index.cs %}
+{% include code-snippet/emoji-picker/popup-configuration/popup-size/popup-size.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -62,7 +62,7 @@ By default, the Emoji Picker renders a button that opens and closes the popup. T
 {% include code-snippet/emoji-picker/popup-configuration/custom-trigger/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="CustomTrigger.cs" %}
-{% include code-snippet/emoji-picker/popup-configuration/custom-trigger/index.cs %}
+{% include code-snippet/emoji-picker/popup-configuration/custom-trigger/custom-trigger.cs %}
 {% endhighlight %}
 {% endtabs %}
 

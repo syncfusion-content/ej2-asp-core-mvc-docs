@@ -44,7 +44,7 @@ The following example opens and closes the popup with the `show`, `hide`, and `t
 {% include code-snippet/emoji-picker/methods/razor %}
 {% endhighlight %}
 {% highlight c# tabtitle="Methods.cs" %}
-{% include code-snippet/emoji-picker/methods/index.cs %}
+{% include code-snippet/emoji-picker/methods/methods.cs %}
 {% endhighlight %}
 {% endtabs %}
 
