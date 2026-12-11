@@ -1,12 +1,1 @@
-<div class='wrap'>
-    <h4>Choose an emoji</h4>
-    @Html.EJS().EmojiPicker("element").Render()
-</div>
-
-<style>
-    .wrap {
-        margin: 0 auto;
-        width: 300px;
-        text-align: center;
-    }
-</style>
+@Html.EJS().EmojiPicker("element").Render()
