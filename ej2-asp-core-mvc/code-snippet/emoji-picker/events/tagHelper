@@ -1,0 +1,51 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="element"
+        created="onCreated"
+        beforeOpen="onBeforeOpen"
+        open="onOpen"
+        beforeClose="onBeforeClose"
+        close="onClose"
+        select="onSelect"
+        search="onSearch"
+        destroyed="onDestroyed"></ejs-emojipicker>
+    <button id="destroy" class="e-btn">Destroy</button>
+    <ul id="event-log" class="log"></ul>
+</div>
+
+<script>
+    function log(message) {
+        var item = document.createElement('li');
+        item.textContent = message;
+        document.getElementById('event-log').appendChild(item);
+    }
+
+    function onCreated() { log('created'); }
+    function onBeforeOpen() { log('beforeOpen'); }
+    function onOpen() { log('open'); }
+    function onBeforeClose() { log('beforeClose'); }
+    function onClose() { log('close'); }
+    function onSelect(args) { log('select: ' + args.item.name + ' from ' + args.source); }
+    function onSearch(args) { log('search: "' + args.query + '" (' + args.items.length + ' results)'); }
+    function onDestroyed() { log('destroyed'); }
+
+    document.getElementById('destroy').addEventListener('click', function () {
+        document.getElementById('element').ej2_instances[0].destroy();
+    });
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 320px;
+        text-align: center;
+    }
+
+    .log {
+        height: 160px;
+        overflow-y: auto;
+        text-align: left;
+        border: 1px solid #ccc;
+        padding: 8px 24px;
+    }
+</style>

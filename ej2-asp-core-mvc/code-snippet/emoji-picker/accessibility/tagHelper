@@ -1,0 +1,19 @@
+<div class='wrap'>
+    <h4 id="picker-title">Add a reaction</h4>
+    <ejs-emojipicker id="element" select="onEmojiSelect"></ejs-emojipicker>
+    <p id="status" role="status" aria-live="polite">No emoji selected.</p>
+</div>
+
+<script>
+    function onEmojiSelect(args) {
+        document.getElementById('status').textContent = 'Selected ' + args.item.name + '.';
+    }
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>
