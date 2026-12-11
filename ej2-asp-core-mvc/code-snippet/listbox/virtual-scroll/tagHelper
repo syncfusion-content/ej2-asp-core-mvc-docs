@@ -1,0 +1,6 @@
+<div id="container" style="margin:50px auto 0; width:250px;">
+    <h4>Select an employee:</h4>
+    <ejs-listbox id="listbox" dataSource="@ViewBag.data" height="300px" enableVirtualization="true">
+        <e-listbox-fields text="Text" value="Id"></e-listbox-fields>
+    </ejs-listbox>
+</div>
