@@ -12,7 +12,7 @@ documentation: ug
 
 ## Localization
 
-The texts of the Emoji Picker can be translated to any culture. Load the translated texts for the `emojipicker` module with the `ej.base.L10n.load` function. Set the `Locale` setting (`locale` in the tag helper) to the culture. The sample uses the `de-DE` culture.
+The texts of the Emoji Picker can be translated to any culture. Load the translated texts for the emoji picker with the `ej.base.L10n.load` function. Set the `Locale` setting (`locale` in the tag helper) to the culture. The sample uses the `de-DE` culture.
 
 The following table lists the texts of the Emoji Picker and their default values in English.
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Insert an emoji into a text area in ##Platform_Name## Emoji Picker | Syncfusion
+title: Editor integration in ##Platform_Name## Emoji Picker | Syncfusion
 description: Learn how to insert the emoji selected in the Syncfusion ##Platform_Name## Emoji Picker at the caret position of a text area.
 platform: ej2-asp-core-mvc
 control: Editor Integration
@@ -37,4 +37,4 @@ The Emoji Picker does not insert the selected item by itself. Your application d
 
 {% endif %}
 
-N> For a `contenteditable` element, store the selection `Range` instead of the caret position. Then insert a text node that contains the emoji into the range.
+N> For a `content editable` element, store the selection `Range` instead of the caret position. Then insert a text node that contains the emoji into the range.

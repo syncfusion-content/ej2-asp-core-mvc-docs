@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Getting Started with ##Platform_Name## Emoji Picker | Syncfusion
-description: Learn how to get started with the Syncfusion ##Platform_Name## Emoji Picker control. Install the package, add the theme and scripts, and render the Emoji Picker with the HTML helper.
+description: Learn how to add the Syncfusion ##Platform_Name## Emoji Picker to an ASP.NET MVC app. Install the package and render it with the HTML helper.
 platform: ej2-asp-core-mvc
 control: Getting Started
 publishingplatform: ##Platform_Name##
@@ -25,7 +25,7 @@ Create an ASP.NET MVC application in one of the following ways:
 
 ## Install the Emoji Picker package
 
-Open the NuGet package manager in Visual Studio (*Tools → NuGet Package Manager → Manage NuGet Packages for Solution*), search for [Syncfusion.AspNetMvc.EmojiPicker](https://www.nuget.org/packages/Syncfusion.AspNetMvc.EmojiPicker), and install it. The package depends on the Syncfusion base package, which NuGet installs with it.
+Open the NuGet package manager in Visual Studio (*Tools → NuGet Package Manager → Manage NuGet Packages for Solution*), search for Syncfusion.AspNetMvc.EmojiPicker, and install it. The package depends on the Syncfusion base package, which NuGet installs with it.
 
 Alternatively, run the following command in the Package Manager Console.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Category navigation in ##Platform_Name## Emoji Picker | Syncfusion
-description: Learn how to use the built-in emoji categories, provide custom items grouped into categories, and show a flat grid in the Syncfusion ##Platform_Name## Emoji Picker.
+description: Learn how to use built-in emoji categories, add custom items grouped into categories, and show a flat grid in the Syncfusion ##Platform_Name## Emoji Picker.
 platform: ej2-asp-core-mvc
 control: Category Navigation
 publishingplatform: ##Platform_Name##
@@ -16,7 +16,7 @@ The Emoji Picker shows a palette of items in a popup. The palette uses the built
 
 When no items are set, the Emoji Picker uses its built-in emoji set. The built-in items are grouped into the following categories:
 
-* Smileys & People
+* Smiley's & People
 * Animals & Nature
 * Food & Drink
 * Activities
