@@ -133,3 +133,35 @@ You can use the [enableScrollToBottom](https://help.syncfusion.com/cr/aspnetcore
 {% endtabs %}
 
 ![EnableScrollToBottom](images/scroll-to-bottom.png)
+
+## Recall previous prompts
+
+Press Up or Down in the prompt input, without Shift, Alt, Ctrl or Meta, to recall earlier prompts of the conversation, newest first and without duplicates. Up recalls a prompt when the input is empty, or while recalling when the caret is at the start of the input. Down moves to the next prompt when the caret is at the end of a recalled prompt, and going past the newest one restores the draft you were typing. Typing ends recall.
+
+## Auto-scroll and scroll to bottom
+
+The view follows a streaming response and pauses following when the user scrolls up, for example with the mouse wheel, touch, or the Up, Page Up and Home keys. The scroll-to-bottom button is controlled by the [`enableScrollToBottom`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_EnableScrollToBottom) property (default `true`), and the [`scrollToBottom`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ScrollToBottom) method scrolls to the latest message.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/auto-scroll/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
+[Image Placeholder]
+
+## Features
+
+Explore the following pages to learn about the features of the AI AssistView component.
+
+- [Split view](./split-view)
+- [Agent modes and permission modes](./agent-modes)
+- [Plans, checkpoints and tool calls](./plans-checkpoints)
+- [Conversation history](./conversation-history)
+- [Sources and citations](./citations)
+- [Quote reply](./quote-reply)
+- [Math equations](./math-equations)
+- [Mermaid diagrams](./mermaid-diagrams)
+- [Human-in-the-loop approval](./human-in-the-loop)
+- [Multi-agent activity](./multi-agent-activity)
+- [Response feedback](./response-feedback)

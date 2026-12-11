@@ -1,0 +1,25 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.showConversationHistory = true;
+        assistObj.allowConversationBranching = true;
+        assistObj.addEventListener("conversationForked", function (args) {
+            console.log(args.sourceConversationId + " -> " + args.conversationId + " at " + args.messageId);
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response.");
+            if (assistObj.getBranches().length === 0) {
+                assistObj.forkConversation();
+            }
+        }, 1000);
+    }
+</script>

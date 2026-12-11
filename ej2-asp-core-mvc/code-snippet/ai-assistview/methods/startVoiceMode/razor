@@ -1,0 +1,28 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="startVoiceModeBtn" onclick="onStartVoiceMode()">Start Voice Mode</button>
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.voiceSettings = { enable: true };
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onStartVoiceMode() {
+        assistObj.startVoiceMode();
+    }
+</script>
+
+<style>
+    #startVoiceModeBtn {
+        margin-bottom: 10px;
+    }
+</style>

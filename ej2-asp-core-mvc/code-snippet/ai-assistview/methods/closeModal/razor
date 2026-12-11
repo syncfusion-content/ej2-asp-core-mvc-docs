@@ -1,0 +1,28 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="closeModalBtn" onclick="onCloseModal()">Close Modal</button>
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.layout = 'Modal';
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onCloseModal() {
+        assistObj.closeModal();
+    }
+</script>
+
+<style>
+    #closeModalBtn {
+        margin-bottom: 10px;
+    }
+</style>
