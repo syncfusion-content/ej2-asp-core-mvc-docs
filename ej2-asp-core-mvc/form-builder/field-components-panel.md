@@ -62,6 +62,8 @@ The Advanced category contains more specialized input components.
 | Color Picker | `colorPicker` | Hidden |
 | Rich Text Editor | `richTextEditor` | Hidden |
 | Data Grid | `dataGrid` | Hidden |
+| Dynamic Panel | `dynamicPanel` | Visible |
+| Matrix | `matrix` | Hidden |
 
 ### Layout
 
@@ -171,3 +173,5 @@ The form fields in the toolbox can be customized using the [toolboxCategories](h
 ## Drag and drop behavior
 
 To add a component or template to the form, simply drag it from the toolbox onto the canvas. When you drop it onto the canvas, the component or template is added to your form, and you can immediately configure its properties in the property panel. You can also reorder the form fields within a layout component using drag and drop.
+
+![Adding fields to the Form Builder canvas](./images/form-builder-drag-drop.gif)
