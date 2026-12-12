@@ -1,0 +1,21 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.enableFeedback = true;
+        assistObj.addEventListener('responseFeedback', function (args) {
+            console.log(args.payload.messageId, args.payload.value, args.payload.reasons, args.payload.comment);
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('Rate this response with the like or dislike button.');
+        }, 1000);
+    }
+</script>

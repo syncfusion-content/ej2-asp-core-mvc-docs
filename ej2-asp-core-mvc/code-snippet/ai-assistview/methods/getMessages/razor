@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="getMessagesBtn" onclick="onGetMessages()">Get Messages</button>
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onGetMessages() {
+        console.log(assistObj.getMessages());
+    }
+</script>
+
+<style>
+    #getMessagesBtn {
+        margin-bottom: 10px;
+    }
+</style>

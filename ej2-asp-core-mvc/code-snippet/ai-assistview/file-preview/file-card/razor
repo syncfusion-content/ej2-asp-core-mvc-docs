@@ -1,0 +1,19 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addResponseFile({ name: "notes.md", size: 42, mimeType: "text/markdown", url: "data:text/markdown;charset=utf-8," + encodeURIComponent("# Notes\n\nA generated file.") });
+            assistObj.addResponseFile({ name: "data.csv", size: 24, mimeType: "text/csv", url: "data:text/csv;charset=utf-8," + encodeURIComponent("name,qty\nApple,3\nPear,5") });
+            assistObj.addPromptResponse("I created two files for you.");
+        }, 1000);
+    }
+</script>

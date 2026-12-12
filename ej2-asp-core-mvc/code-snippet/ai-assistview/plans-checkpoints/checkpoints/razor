@@ -1,0 +1,30 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.showCheckpoints = true;
+        assistObj.tools = [{
+            name: "update_file",
+            description: "Updates a file.",
+            effect: "write",
+            execute: function (args, context) {
+                context.checkpoint("Before updating " + args.path, "cp-1");
+                return { kind: "text", text: "Updated " + args.path };
+            }
+        }];
+        assistObj.addEventListener("checkpointRestore", function (args) {
+            console.log("Restoring " + args.checkpointId + " (" + args.label + ")");
+        });
+    }
+    function onPromptRequest(args) {
+        assistObj.executeTool("update_file", { path: "readme.md" }).then(function () {
+            assistObj.addPromptResponse("The file was updated. Use Restore on the checkpoint to undo it.");
+        });
+    }
+</script>

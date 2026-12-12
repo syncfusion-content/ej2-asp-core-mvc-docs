@@ -1,0 +1,22 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<span id="steerInfo"></span>
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.steering = true;
+        assistObj.addEventListener('steerRequest', function (args) {
+            document.getElementById('steerInfo').textContent = 'Steer message: ' + args.text;
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('For real-time prompt processing, connect the AI AssistView control to your preferred AI service.');
+        }, 6000);
+    }
+</script>

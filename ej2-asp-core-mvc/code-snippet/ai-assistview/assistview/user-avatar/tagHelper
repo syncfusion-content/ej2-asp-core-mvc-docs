@@ -1,0 +1,18 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.user = { userName: 'Alex Morgan', initials: 'AM', organization: 'Contoso', iconCss: 'e-icons e-assist-user' };
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('For real-time prompt processing, connect the AI AssistView control to your preferred AI service.');
+        }, 1000);
+    }
+</script>

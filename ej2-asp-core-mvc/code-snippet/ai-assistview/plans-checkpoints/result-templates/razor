@@ -1,0 +1,30 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.tools = [{
+            name: "get_weather",
+            description: "Gets the weather of a city.",
+            connector: "weather",
+            execute: function (args) {
+                return { city: args.city, temperature: 21 };
+            }
+        }];
+        assistObj.toolResultTemplates = {
+            "weather.get_weather": function (context) {
+                return "<b>" + context.result.city + "</b>: " + context.result.temperature + "&deg;C";
+            }
+        };
+    }
+    function onPromptRequest(args) {
+        assistObj.executeTool("get_weather", { city: "Paris" }).then(function () {
+            assistObj.addPromptResponse("The weather result is shown in the tool card.");
+        });
+    }
+</script>

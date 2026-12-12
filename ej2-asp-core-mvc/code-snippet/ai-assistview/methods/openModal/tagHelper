@@ -1,0 +1,28 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="openModalBtn" onclick="onOpenModal()">Open Modal</button>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.layout = 'Modal';
+    }
+    function onPromptRequest(args) {
+        setTimeout(() => {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onOpenModal() {
+        assistObj.openModal();
+    }
+</script>
+
+<style>
+    #openModalBtn {
+        margin-bottom: 10px;
+    }
+</style>

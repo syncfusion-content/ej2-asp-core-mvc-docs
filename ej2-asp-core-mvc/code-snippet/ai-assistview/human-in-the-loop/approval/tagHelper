@@ -1,0 +1,31 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.allowToolArgumentEditing = true;
+        assistObj.addEventListener('toolApproval', function (args) {
+            console.log(args.eventName, args.payload.toolName, args.payload.decision, args.payload.args);
+        });
+        assistObj.addEventListener('questionAnswered', function (args) {
+            console.log(args.payload.questionId, args.payload.labels, args.payload.skipped);
+        });
+        assistObj.addEventListener('diffDecision', function (args) {
+            console.log(args.payload.diffId, args.payload.accepted, args.payload.path);
+        });
+        assistObj.addEventListener('uiAction', function (args) {
+            console.log(args.uiId, args.actionId, args.values);
+        });
+    }
+    function onPromptRequest(args) {
+        var writer = args.responseWriter;
+        writer.requestToolApproval({ server: 'files', tool: 'delete_file', args: { path: 'reports/old.csv' } }).then(function (result) {
+            writer.addPromptResponse(result.decision === 'deny' ? 'The action was not approved.' : 'The action was approved.');
+        });
+    }
+</script>
