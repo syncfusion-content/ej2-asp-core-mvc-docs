@@ -1,0 +1,10 @@
+<div id="container">
+    <ejs-emojipicker id="emoji-picker" iconCss="e-custom-icon"></ejs-emojipicker>
+</div>
+
+<style>
+    .e-custom-icon::before {
+        content: '\1F60A';
+        font-size: 18px;
+    }
+</style>

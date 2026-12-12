@@ -1,0 +1,43 @@
+<div id="container">
+    <div class="editor-row">
+        <textarea id="message" placeholder="Type a message"></textarea>
+        <ejs-emojipicker id="emoji-picker" select="onSelect" close="onClose" focusOnClose="false"></ejs-emojipicker>
+    </div>
+</div>
+
+<script>
+    var textarea = document.getElementById('message');
+    var start = 0;
+    var end = 0;
+
+    // Stores the caret position before the focus moves to the popup.
+    textarea.addEventListener('blur', function () {
+        start = textarea.selectionStart;
+        end = textarea.selectionEnd;
+    });
+
+    // Inserts the selected emoji at the stored caret position.
+    function onSelect(args) {
+        textarea.setRangeText(args.item.value, start, end, 'end');
+        start = end = textarea.selectionStart;
+    }
+
+    // Moves the focus back to the text area.
+    function onClose() {
+        textarea.focus();
+    }
+</script>
+
+<style>
+    #message {
+        width: 320px;
+        height: 100px;
+        resize: none;
+    }
+
+    .editor-row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+    }
+</style>

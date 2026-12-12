@@ -1,0 +1,12 @@
+<div id="container">
+    <button id="emoji-trigger" class="e-btn">Add reaction</button>
+    @Html.EJS().EmojiPicker("emoji-picker").ShowButton(false).RelateTo("#emoji-trigger").Render()
+</div>
+
+<script>
+    // Opens or closes the popup from the custom trigger.
+    document.getElementById('emoji-trigger').addEventListener('click', function () {
+        var emojiPicker = ej.base.getComponent(document.getElementById('emoji-picker'), 'emoji-picker');
+        emojiPicker.toggle();
+    });
+</script>

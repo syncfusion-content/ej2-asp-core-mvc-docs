@@ -1,0 +1,10 @@
+<div id="container">
+    @Html.EJS().EmojiPicker("emoji-picker").IconCss("e-custom-icon").Render()
+</div>
+
+<style>
+    .e-custom-icon::before {
+        content: '\1F60A';
+        font-size: 18px;
+    }
+</style>

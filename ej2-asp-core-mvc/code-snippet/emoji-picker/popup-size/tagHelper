@@ -1,0 +1,3 @@
+<div id="container">
+    <ejs-emojipicker id="emoji-picker" popupWidth="300px" popupHeight="320px"></ejs-emojipicker>
+</div>
