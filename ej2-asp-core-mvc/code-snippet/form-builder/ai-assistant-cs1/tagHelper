@@ -35,6 +35,7 @@
     }
 
     async function getAIResponse(prompt) {
+        // Implement this function using your AI service or API.
         throw new Error('Implement this function using your AI service.');
     }
 </script>
