@@ -28,7 +28,6 @@ If Mermaid cannot be loaded, the diagram source is shown with a notice.
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Supported diagram types
 

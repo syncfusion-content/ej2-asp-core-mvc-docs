@@ -26,7 +26,6 @@ Set [`agentModeSettings.enable`](https://help.syncfusion.com/cr/aspnetcore-js2/S
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Selecting a mode
 
@@ -52,7 +51,6 @@ Set [`enablePermissionMode`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncf
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## See also
 

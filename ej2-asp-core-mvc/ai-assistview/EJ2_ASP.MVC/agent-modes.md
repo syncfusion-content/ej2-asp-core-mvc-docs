@@ -26,7 +26,7 @@ Set [`AgentModeSettings.Enable`](https://help.syncfusion.com/cr/aspnetmvc-js2/Sy
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## Selecting a mode
 
@@ -52,7 +52,7 @@ Set [`EnablePermissionMode`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfu
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## See also
 

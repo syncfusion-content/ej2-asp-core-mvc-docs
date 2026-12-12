@@ -254,7 +254,6 @@ The [startVoiceMode](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## stopVoiceMode
 
@@ -269,7 +268,6 @@ The [stopVoiceMode](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## openModal
 
@@ -284,7 +282,7 @@ The [openModal](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Inte
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## closeModal
 
@@ -299,7 +297,6 @@ The [closeModal](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Int
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Methods of the new features
 

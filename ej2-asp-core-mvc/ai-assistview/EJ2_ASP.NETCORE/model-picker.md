@@ -27,7 +27,7 @@ The model picker lets users choose the model that answers their prompts, and the
 {% endtabs %}
 
 
-[Image Placeholder]
+![Model Picker](images/ai-assistview-Model-Picker.webp)
 
 ## Tracking model changes
 
@@ -51,7 +51,7 @@ The size of the context window comes from the `contextWindow` field of the selec
 {% endtabs %}
 
 
-[Image Placeholder]
+![Message Queue](images/ai-assistview-context-window.webp)
 
 ## Model capabilities
 

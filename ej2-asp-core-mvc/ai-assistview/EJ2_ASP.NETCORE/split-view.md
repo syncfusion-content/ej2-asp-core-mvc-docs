@@ -22,7 +22,7 @@ Set [`showConversationHistory`](https://help.syncfusion.com/cr/aspnetcore-js2/Sy
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Split View](images/ai-assistview-split-view.webp)
 
 ## Panes
 

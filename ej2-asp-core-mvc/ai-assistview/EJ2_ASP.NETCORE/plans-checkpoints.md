@@ -28,7 +28,7 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![CheckPoints](images/ai-assistview-Checkpoints.webp)
 
 ## Tool calls
 
@@ -42,7 +42,6 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Tool UI and result templates
 
@@ -54,7 +53,6 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Reviewing proposed changes
 

@@ -30,7 +30,6 @@ The [`agentActivity`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.E
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## See also
 

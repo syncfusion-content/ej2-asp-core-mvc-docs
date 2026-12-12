@@ -178,7 +178,7 @@ The view follows a streaming response and pauses following when the user scrolls
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Auto-Scroll](images/ai-assistview-smart-scroll.webp)
 
 ## Message queue
 
@@ -190,7 +190,8 @@ The [`AllowMessageQueue`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusio
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Message Queue](images/ai-assistview-message-queue.webp)
+
 
 ## Steering a running response
 
@@ -202,7 +203,6 @@ Messages sent while a response runs can join it at the next model turn. This beh
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Limiting prompt length
 
@@ -214,7 +214,7 @@ The [`PromptMaxLength`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## Customizing user avatar
 
@@ -226,7 +226,6 @@ The [`User`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Interac
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Adding assistant icon
 
@@ -238,4 +237,3 @@ The [`AssistantIcon`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]

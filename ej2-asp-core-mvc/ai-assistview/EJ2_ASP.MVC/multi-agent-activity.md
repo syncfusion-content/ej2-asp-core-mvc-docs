@@ -30,8 +30,6 @@ The [`AgentActivity`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
-
 ## See also
 
 - [Agent modes](./agent-modes)

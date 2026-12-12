@@ -30,7 +30,8 @@ The quote is sent with the prompt. The `quote` field of the `promptRequest` even
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Quoted Text](images/ai-assistview-Qutoted-Text.webp)
+
 
 ## Using quote reply with plans
 

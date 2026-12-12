@@ -23,8 +23,6 @@ The file card shows the file name and its kind, for example `Markdown · MD`. Yo
 {% endtabs %}
 
 
-[Image Placeholder]
-
 ## Supported file types
 
 A type is matched by its MIME type and extension.
@@ -51,7 +49,6 @@ To show a file you created yourself, call [addResponseFile](https://help.syncfus
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## See also
 

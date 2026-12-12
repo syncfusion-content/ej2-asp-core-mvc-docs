@@ -30,7 +30,8 @@ The [`responseFeedback`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusio
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Answer Feedback](images/ai-assistview-answer-feedback.webp)
+
 
 ## See also
 

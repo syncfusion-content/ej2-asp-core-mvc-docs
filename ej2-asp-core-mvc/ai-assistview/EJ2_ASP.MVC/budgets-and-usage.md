@@ -38,7 +38,7 @@ The [`BudgetExceeded`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.E
 {% endtabs %}
 
 
-[Image Placeholder]
+
 
 ## Reading conversation usage
 
@@ -58,8 +58,6 @@ When your own backend answers, pass `usage` and `timing` in the `details` argume
 {% endhighlight %}
 {% endtabs %}
 
-
-[Image Placeholder]
 
 ## See also
 
