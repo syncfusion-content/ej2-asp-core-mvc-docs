@@ -1,0 +1,30 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.connectors = [
+            {
+                id: "docs", name: "Docs", description: "Search company documents.", status: "connected", enabled: true,
+                tools: [
+                    { id: "search_docs", description: "Searches documents.", effect: "read", permission: "allow" },
+                    { id: "delete_doc", description: "Deletes a document.", effect: "destructive", permission: "ask" }
+                ]
+            }
+        ];
+        assistObj.allowCustomConnectors = true;
+        assistObj.addEventListener("customConnectorAdd", function (args) {
+            console.log(args.connectorName + " " + args.url);
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>

@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<button id="clearBtn" class="e-btn" onclick="onClearClick()">Clear queue</button>
+<span id="queueInfo"></span>
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.allowMessageQueue = true;
+        assistObj.addEventListener('messageQueued', function (args) {
+            document.getElementById('queueInfo').textContent = 'Queued: ' + args.payload.text + ' (position ' + args.payload.position + ')';
+        });
+    }
+    function onClearClick() {
+        assistObj.clearQueue();
+        document.getElementById('queueInfo').textContent = 'Queue cleared';
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('For real-time prompt processing, connect the AI AssistView control to your preferred AI service.');
+        }, 4000);
+    }
+</script>

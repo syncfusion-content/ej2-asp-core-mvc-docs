@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.models = [
+            { id: "fast", name: "Fast model", contextWindow: 8000 }
+        ];
+        assistObj.selectedModel = "fast";
+        assistObj.contextWindowSettings = {
+            enable: true,
+            warningThreshold: 0.5,
+            nearFullThreshold: 0.8,
+            defaultContextWindow: 16000
+        };
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>
