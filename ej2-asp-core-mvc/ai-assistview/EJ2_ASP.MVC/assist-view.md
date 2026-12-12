@@ -179,19 +179,3 @@ The view follows a streaming response and pauses following when the user scrolls
 {% endtabs %}
 
 [Image Placeholder]
-
-## Features
-
-Explore the following pages to learn about the features of the AI AssistView component.
-
-- [Split view](./split-view)
-- [Agent modes and permission modes](./agent-modes)
-- [Plans, checkpoints and tool calls](./plans-checkpoints)
-- [Conversation history](./conversation-history)
-- [Sources and citations](./citations)
-- [Quote reply](./quote-reply)
-- [Math equations](./math-equations)
-- [Mermaid diagrams](./mermaid-diagrams)
-- [Human-in-the-loop approval](./human-in-the-loop)
-- [Multi-agent activity](./multi-agent-activity)
-- [Response feedback](./response-feedback)
