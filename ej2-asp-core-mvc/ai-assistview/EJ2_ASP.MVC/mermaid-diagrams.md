@@ -30,6 +30,23 @@ If Mermaid cannot be loaded, the diagram source is shown with a notice.
 
 [Image Placeholder]
 
+## Supported diagram types
+
+The AI AssistView control does not restrict the diagram type. The source of a `mermaid` code block is passed to the loaded Mermaid library, so the diagram types that the loaded version of Mermaid supports, for example flowcharts and sequence diagrams, are rendered. A type that version does not support fails to render and is handled as described in [Rendering diagrams](#rendering-diagrams).
+
+## Diagram cards
+
+A Mermaid block in a response is shown as a diagram card. The card header has the following actions:
+
+| Action | Description |
+|---|---|
+| Diagram | Shows the rendered diagram. |
+| Code | Shows the Mermaid source. |
+| Copy diagram source | Copies the Mermaid source. |
+| Open diagram in canvas | Opens the diagram in the canvas. |
+
+While the response is being written, the card shows a progress message instead of the actions. When Mermaid cannot render the diagram or cannot be loaded, the card shows the source with a notice.
+
 ## See also
 
 - [Math equations](math-equations)

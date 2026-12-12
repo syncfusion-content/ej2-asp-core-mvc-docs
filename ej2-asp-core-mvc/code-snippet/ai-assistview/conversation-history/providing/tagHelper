@@ -1,0 +1,29 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.showConversationHistory = true;
+        assistObj.allowConversationExport = true;
+        assistObj.allowTemporaryChat = true;
+        assistObj.conversationHistory = [
+            { id: "c1", title: "Trip planning", time: "Today", isPinned: true, prompts: [{ prompt: "Suggest a weekend trip.", response: "Try a coastal town with a short train ride." }] },
+            { id: "c2", title: "Release notes", time: "Yesterday", prompts: [{ prompt: "Summarize the release.", response: "The release adds split view and checkpoints." }] },
+            { id: "c3", title: "Old budget", time: "Last month", isArchived: true, prompts: [{ prompt: "Draft a budget.", response: "Here is a simple monthly budget." }] }
+        ];
+        assistObj.activeConversationId = "c1";
+        assistObj.addEventListener("conversationChanged", function (args) {
+            console.log(args.action + ": " + args.conversationId);
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>

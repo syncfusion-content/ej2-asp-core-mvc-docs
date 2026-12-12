@@ -32,6 +32,10 @@ The quote is sent with the prompt. The `Quote` field of the `PromptRequest` even
 
 [Image Placeholder]
 
+## Using quote reply with plans
+
+Quote reply works on the text of an assistant response, so a plan the assistant describes can be discussed by quoting the part of the response you want to change. The quote is sent with the next prompt, and the assistant can answer with a revised plan that you approve, edit or reject. Interface elements such as buttons, tool cards and reasoning are left out of the quote, and the Alt+Q shortcut quotes the selected text. The plan card itself is not response text, so its steps are not quoted. See [Human in the loop](human-in-the-loop) for approving, editing and rejecting plans.
+
 ## See also
 
 - [Events](events)

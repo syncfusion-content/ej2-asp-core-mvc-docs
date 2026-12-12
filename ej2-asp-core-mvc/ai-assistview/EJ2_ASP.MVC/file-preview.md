@@ -39,6 +39,20 @@ A type is matched by its MIME type and extension.
 | New browser tab | `.docx`, `.xlsx`, `.pptx`, `.zip`, `.bin` | Opened in a new tab instead of the pane. |
 | Download only | Any other type | The pane says the file type cannot be previewed; use the download action. |
 
+## File types the assistant can create
+
+The built-in `create_file` tool creates files in these formats: `md`, `txt`, `csv`, `json`, `xml`, `html` and `svg`. The tool writes text content only, up to 512 KB; PDF, DOCX, XLSX and image files are not generated. Each created file is added to the response as a file card with the MIME type of its format, so it is previewed as described in [Supported file types](#supported-file-types).
+
+To show a file you created yourself, call [AddResponseFile](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AddResponseFile) with the `name`, `size`, `mimeType` and `url` of the file. The sample adds HTML, JSON and SVG files from a button click.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/file-preview/create-files/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+[Image Placeholder]
+
 ## See also
 
 - [File attachments](file-attachments)

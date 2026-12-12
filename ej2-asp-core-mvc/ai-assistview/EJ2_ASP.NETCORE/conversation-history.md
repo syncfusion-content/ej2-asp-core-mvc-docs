@@ -66,6 +66,44 @@ Set [`showConversationHistory`](https://help.syncfusion.com/cr/aspnetcore-js2/Sy
 
 [Image Placeholder]
 
+## Providing conversations
+
+Set [`conversationHistory`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConversationHistory) to the earlier conversations. Each item has the following fields:
+
+| Field | Description |
+|---|---|
+| `id` | Identifies the conversation. |
+| `title` | The title shown in the list. |
+| `time` | The time label of the conversation. |
+| `isPinned` | Shows the conversation in the pinned group when `true`. |
+| `isArchived` | Moves the conversation to the archived group when `true`. |
+| `prompts` | The prompts and responses of the conversation. |
+
+Set [`activeConversationId`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ActiveConversationId) to the `id` of the conversation to open. The sample seeds three conversations, one pinned and one archived, in the `created` event.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/conversation-history/providing/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
+[Image Placeholder]
+
+## Managing conversations
+
+Users manage conversations from the history panel and the conversation menu:
+
+- Search chats finds conversations in the list.
+- Rename edits the title of a conversation.
+- Pin keeps a conversation in the pinned group; Unpin reverses it.
+- Archive moves a conversation to the archived group, which can be expanded; Unarchive reverses it. A toast offers **Undo** after archiving.
+- Delete removes a conversation. A toast offers **Undo** after deleting.
+- Delete all chats removes every conversation after confirmation.
+
+These actions raise the [`conversationChanged`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConversationChanged) event with `args.action` set to `renamed`, `pinned`, `archived` or `deleted`. Deleting all conversations raises [`conversationsCleared`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConversationsCleared).
+
+Set [`allowConversationExport`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowConversationExport) to `true` to show an export menu that copies the open conversation as Markdown or JSON. The [`exportConversation`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ExportConversation) method returns the same content as text for `md` or `json`. Set [`allowTemporaryChat`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowTemporaryChat) to `true` to let users start a temporary chat that is not saved to the history. The sample enables both options.
+
 ## See also
 
 - [Split view](split-view)

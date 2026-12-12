@@ -56,6 +56,18 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 
 [Image Placeholder]
 
+## Reviewing proposed changes
+
+When the assistant proposes a change to a file, the response shows a diff card with the file path, the number of added and removed lines and the status of the change. The card can be switched between **Unified** and **Split** views, long runs of unchanged lines are collapsed and can be expanded, and a button copies the new version. A change that needs a decision shows **Accept** and **Reject** buttons; afterwards the card shows the status **Accepted** or **Rejected**.
+
+The [`diffDecision`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_DiffDecision) event is raised when the user accepts or rejects a change. The `args.payload` object contains `messageId`, `diffId`, `accepted` and `path`. Apply or discard the change in your application in this event. For other approvals, see [Human in the loop](human-in-the-loop).
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/plans-checkpoints/diff-review/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
 ## See also
 
 - [Agent modes and permission modes](agent-modes)

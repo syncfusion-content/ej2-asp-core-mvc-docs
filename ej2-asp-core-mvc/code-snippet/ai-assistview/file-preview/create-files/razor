@@ -1,0 +1,25 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+<button id="addFiles" class="e-btn" style="margin-top: 10px;">Add generated files</button>
+
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        document.getElementById("addFiles").addEventListener("click", function () {
+            assistObj.addResponseFile({ name: "report.html", size: 60, mimeType: "text/html", url: "data:text/html;charset=utf-8," + encodeURIComponent("<h1>Report</h1><p>Generated file.</p>") });
+            assistObj.addResponseFile({ name: "config.json", size: 20, mimeType: "application/json", url: "data:application/json;charset=utf-8," + encodeURIComponent("{\"enabled\": true}") });
+            assistObj.addResponseFile({ name: "logo.svg", size: 90, mimeType: "image/svg+xml", url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><circle cx='30' cy='30' r='25' fill='teal'/></svg>") });
+            assistObj.addPromptResponse("I created three files for you.");
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>

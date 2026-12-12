@@ -32,6 +32,12 @@ The [showCitations](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 
 [Image Placeholder]
 
+## Opening sources
+
+Clicking a citation chip opens the sources panel, which lists every source of the response and highlights the one you clicked. Hovering over a chip shows a source card with the domain, title, snippet and a **Copy link** button. A title is a link only when the `url` of the source is a safe URL, and it opens in a new tab.
+
+When a link in the sources panel is opened, the [confirmExternalLinks](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConfirmExternalLinks) property decides whether the user is asked to confirm before the site opens in a new tab. The default value is `true`. A link whose domain is listed in the [trustedLinkDomains](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_TrustedLinkDomains) property opens without the confirmation.
+
 ## See also
 
 - [Events](events)
