@@ -1,33 +1,24 @@
 @using Syncfusion.EJ2
 @using Syncfusion.EJ2.FormBuilder
 
+@Html.EJS().FormBuilder("ai-form-builder-control").AiAssistantSettings(ai => ai
+        .Enable(true)
+        .Placeholder("Create a customer feedback form")
+        .PromptSuggestions(new[]
+        {
+            "Create a registration form",
+            "Add contact details and consent fields"
+        })).AiAssistantPromptRequest("onAIAssistantPromptRequest").Render()
 <script>
-ej.formbuilder.FormBuilder.Inject(ej.formbuilder.AIAssistance);
-</script>
+    async function onAIAssistantPromptRequest(args) {
+        var element = document.getElementById('ai-form-builder-control');
+        var builder = element && element.ej2_instances[0];
 
-<div class="control-section">
-    @Html.EJS().FormBuilder("form-builder-control").Render()
-</div>
+        if (!builder) {
+            console.error('The Form Builder instance is not available.');
+            return;
+        }
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var builder = document.getElementById('form-builder-control').ej2_instances[0];
-    builder.aiAssistantSettings = {
-        enable: true,
-        placeholder: 'Create a customer feedback form',
-        promptSuggestions: [
-            'Create a registration form',
-            'Add contact details and consent fields'
-        ],
-        prompts: [
-            {
-                prompt: 'Create a login form',
-                response: 'A login form with email, password, and submit fields'
-            }
-        ]
-    };
-
-    builder.aiAssistantPromptRequest = async function (args) {
         var response = await getAIResponse(args.prompt);
 
         if (args.source === 'build') {
@@ -37,12 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
             builder.setPreviewFormData(response);
             builder.addAIPromptResponse('The form is filled.', true, true);
         }
-    };
+    }
 
-    builder.dataBind();
-});
-
-async function getAIResponse(prompt) {
-    throw new Error('Implement this function using your AI service.');
-}
+    async function getAIResponse(prompt) {
+        throw new Error('Implement this function using your AI service.');
+    }
 </script>
