@@ -22,7 +22,8 @@ Set [`ShowConversationHistory`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syn
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Conversation History](images/ai-assistview-conversation-history.webp)
+
 
 ## Conversation methods
 
@@ -64,7 +65,6 @@ Set [`ShowConversationHistory`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syn
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Providing conversations
 
@@ -87,7 +87,7 @@ Set [`ActiveConversationId`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfu
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## Managing conversations
 

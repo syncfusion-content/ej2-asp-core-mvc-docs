@@ -38,7 +38,6 @@ The [`uiTemplates`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## See also
 

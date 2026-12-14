@@ -30,7 +30,7 @@ The [`ResponseFeedback`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Answer Feedback](images/ai-assistview-answer-feedback.webp)
 
 ## See also
 

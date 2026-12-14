@@ -28,7 +28,7 @@ If KaTeX cannot be loaded, the TeX stays readable as code and a note explains th
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Math Equation](images/ai-assistview-math-equation.webp)
 
 ## See also
 

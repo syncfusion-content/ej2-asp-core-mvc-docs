@@ -30,7 +30,7 @@ The [showCitations](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![Citation](images/ai-assistview-Citations.webp)
 
 ## Opening sources
 

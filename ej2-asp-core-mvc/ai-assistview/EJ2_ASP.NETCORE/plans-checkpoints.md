@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Plans, checkpoints and tool calls in ##Platform_Name## AI AssistView | Syncfusion®
+title: Plans & checkpoints in ##Platform_Name## AI AssistView | Syncfusion®
 description: Checkout and learn about Plans, checkpoints and tool calls in Syncfusion ##Platform_Name## AI AssistView control of Syncfusion Essential JS 2 and more.
 platform: ej2-asp-core-mvc
 control: AI AssistView
@@ -28,7 +28,7 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+![CheckPoints](images/ai-assistview-Checkpoints.webp)
 
 ## Tool calls
 
@@ -42,7 +42,6 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Tool UI and result templates
 
@@ -54,7 +53,6 @@ Set [`showCheckpoints`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## Reviewing proposed changes
 

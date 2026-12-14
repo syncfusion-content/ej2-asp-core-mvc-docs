@@ -25,7 +25,6 @@ Each tool has an `id`, a `description`, an `effect`, a `permission` (`allow`, `a
 {% endtabs %}
 
 
-[Image Placeholder]
 
 ## Configuring skills
 
@@ -42,7 +41,7 @@ Typing `@` opens the list of connectors and typing `/` opens the list of skills.
 {% endtabs %}
 
 
-[Image Placeholder]
+![Connectors Skills](images/ai-assistview-Connectors-Skills.webp)
 
 ## Composer tools
 

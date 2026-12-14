@@ -23,7 +23,6 @@ The file card shows the file name and its kind, for example `Markdown · MD`. Yo
 {% endtabs %}
 
 
-[Image Placeholder]
 
 ## Supported file types
 
@@ -51,7 +50,7 @@ To show a file you created yourself, call [AddResponseFile](https://help.syncfus
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
+
 
 ## See also
 

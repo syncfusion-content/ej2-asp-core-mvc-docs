@@ -10,7 +10,7 @@ documentation: ug
 
 # Multi-agent activity in ##Platform_Name## AI AssistView
 
-Multi-agent responses can be produced by several agents that take turns. The view shows the name and badge of the agent behind each run, and a handoff note when the conversation moves to another agent.
+Multi-agent responses can be produced by several agents that take turns. The view shows the name and badge of the agent behind each run, and a transfer note when the conversation moves to another agent.
 
 ## Define agents
 
@@ -18,11 +18,11 @@ The [`agents`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Inte
 
 ## Hand off between agents
 
-In the `promptRequest` handler, `args.responseWriter` exposes `setResponseAgent` to set the agent shown for the response, and `handoffTo` to hand the response to another agent with an optional reason, which shows a handoff note.
+In the `promptRequest` handler, `args.responseWriter` exposes `setResponseAgent` to set the agent shown for the response. It can also pass the response to another agent with an optional reason, which appears in a transfer note.
 
 ## Track agent activity
 
-The [`agentActivity`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AgentActivity) event fires when an agent run starts or completes, or when the conversation is handed off. `args.eventName` is `agentStarted`, `agentCompleted` or `agentHandoff`, and `args.payload` carries the details, such as `from`, `to` and `reason` for a handoff.
+The [`agentActivity`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AgentActivity) event fires when an agent run starts or completes, or when control passes to another agent. `args.eventName` identifies the event, and `args.payload` carries details such as `from`, `to` and `reason`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -30,7 +30,6 @@ The [`agentActivity`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.E
 {% endhighlight %}
 {% endtabs %}
 
-[Image Placeholder]
 
 ## See also
 
