@@ -10,7 +10,7 @@ documentation: ug
 
 # Budgets and usage in ##Platform_Name## AI AssistView
 
-Budgets set limits on the tokens and cost the assistant can use, and usage shows how many tokens and how much cost a conversation has used so far.
+Budgets set limits on the tokens and cost the assistant can use. They protect your application from long or expensive responses, and users see a warning before a limit is reached. Usage shows how many tokens and how much cost a conversation has used so far.
 
 ## Setting limits
 
@@ -18,7 +18,7 @@ Budgets set limits on the tokens and cost the assistant can use, and usage shows
 
 | Option | Default | Description |
 |---|---|---|
-| [`budgetSettings.maxResponseTokens`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.BudgetSettings.html#Syncfusion_EJ2_InteractiveChat_BudgetSettings_MaxResponseTokens) | `0` | Output tokens of one response. The response stops when it reaches this value. |
+| [`budgetSettings.maxResponseTokens`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.BudgetSettings.html#Syncfusion_EJ2_InteractiveChat_BudgetSettings_MaxResponseTokens) | `0` | Output plus reasoning tokens of one response. The response stops when it reaches this value. |
 | [`budgetSettings.maxResponseCost`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.BudgetSettings.html#Syncfusion_EJ2_InteractiveChat_BudgetSettings_MaxResponseCost) | `0` | Cost of one response. The response stops when it reaches this value. |
 | [`budgetSettings.maxConversationTokens`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.BudgetSettings.html#Syncfusion_EJ2_InteractiveChat_BudgetSettings_MaxConversationTokens) | `0` | Tokens of a conversation. Sending is blocked when it reaches this value. |
 | [`budgetSettings.maxConversationCost`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.BudgetSettings.html#Syncfusion_EJ2_InteractiveChat_BudgetSettings_MaxConversationCost) | `0` | Cost of a conversation. Sending is blocked when it reaches this value. |

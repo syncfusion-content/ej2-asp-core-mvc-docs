@@ -20,7 +20,7 @@ A fenced code block with the `mermaid` language in a response is rendered as a d
 
 The [LibraryLoaders](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_LibraryLoaders) property specifies how Mermaid is loaded. Set `LibraryLoaders.mermaid` to a function that returns a promise resolving to Mermaid. The default value is `null`, in which case Mermaid is loaded by AMD `require` or taken from the global. The sample loads Mermaid from a CDN in the loader.
 
-If Mermaid cannot be loaded, the diagram source is shown with a notice.
+Mermaid is loaded when the first diagram is shown and runs in Mermaid's strict security level. If Mermaid cannot be loaded, the diagram source is shown with a notice and the `renderError` runtime event is reported through the [assistEvent](events#assistevent) event with the library name.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -31,7 +31,29 @@ If Mermaid cannot be loaded, the diagram source is shown with a notice.
 
 ## Supported diagram types
 
-The AI AssistView control does not restrict the diagram type. The source of a `mermaid` code block is passed to the loaded Mermaid library, so the diagram types that the loaded version of Mermaid supports, for example flowcharts and sequence diagrams, are rendered. A type that version does not support fails to render and is handled as described in [Rendering diagrams](#rendering-diagrams).
+A diagram is written as a fenced code block in the response, with `mermaid` as the language. A `%%` comment line may appear before the diagram keyword. The AI AssistView control does not restrict the diagram type. The source is passed to the loaded Mermaid library, so the diagram types supported by that Mermaid version are rendered.
+
+The following table lists common diagram types and the source keyword that starts each one.
+
+| Diagram type | Source keyword |
+|---|---|
+| Flowchart | `flowchart` or `graph` |
+| Sequence diagram | `sequenceDiagram` |
+| Class diagram | `classDiagram` |
+| State diagram | `stateDiagram-v2` |
+| Entity-relationship diagram | `erDiagram` |
+| XY chart | `xychart-beta` |
+| Gantt chart | `gantt` |
+| Pie chart | `pie` |
+| User journey | `journey` |
+| Mind map | `mindmap` |
+| Timeline | `timeline` |
+| Git graph | `gitGraph` |
+| Quadrant chart | `quadrantChart` |
+| Sankey diagram | `sankey-beta` |
+| Block diagram | `block-beta` |
+
+A diagram type that is not supported by the loaded Mermaid version fails to render and is handled as described in [Rendering diagrams](#rendering-diagrams).
 
 ## Diagram cards
 

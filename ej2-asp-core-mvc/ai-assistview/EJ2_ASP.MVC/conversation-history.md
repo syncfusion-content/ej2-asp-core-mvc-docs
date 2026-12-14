@@ -47,7 +47,7 @@ Set [`ShowConversationHistory`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syn
 
 ## Storage
 
-[`ConversationStorage`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConversationStorage) sets where conversations are kept: `Memory` (cleared on reload), `LocalStorage` (kept in this browser) or `Auto` (same as `LocalStorage`, the default). [`PersistenceAdapter`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PersistenceAdapter) sets your own storage for conversations, drafts and preferences with the methods `loadThreads`, `saveThread`, `deleteThread`, `deleteAll`, `loadPreferences`, `savePreferences`, `loadDraft` and `saveDraft`. When it is set, `ConversationStorage` is ignored.
+[`ConversationStorage`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ConversationStorage) sets where conversations are kept: `Memory` (cleared on reload), `LocalStorage` (kept in this browser) or `Auto` (same as `LocalStorage`, the default). [`PersistenceAdapter`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PersistenceAdapter) sets your own storage for conversations, drafts and preferences with the methods `loadThreads`, `saveThread`, `deleteThread`, `deleteAll`, `loadPreferences`, `savePreferences`, `loadDraft` and `saveDraft`. When it is set, `ConversationStorage` is ignored. Temporary chats are never passed to the adapter.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

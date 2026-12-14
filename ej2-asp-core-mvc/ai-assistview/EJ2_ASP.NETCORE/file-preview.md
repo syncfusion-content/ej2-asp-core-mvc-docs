@@ -31,11 +31,13 @@ A type is matched by its MIME type and extension.
 |---|---|---|
 | Preview: PDF | `.pdf`, `application/pdf` | Shown in the pane. |
 | Preview: image | `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.svg`, any `image/*` type | Shown in the pane. |
-| Preview: Markdown | `.md`, `.markdown`, `text/markdown` | Shown as rendered Markdown, with a **Code** tab for the source. |
-| Preview: HTML | `.html`, `.htm`, `text/html` | Shown as a rendered page, with a **Code** tab for the source. |
+| Preview: Markdown | `.md`, `.markdown`, `text/markdown` | Shown as rendered Markdown, with a **Code** tab for the source and a **Preview** tab that returns to the rendered view. |
+| Preview: HTML | `.html`, `.htm`, `text/html` | Shown as a rendered page, with a **Code** tab for the source and a **Preview** tab that returns to the rendered view. |
 | Preview: text | `.txt`, `.csv`, `.json`, `.log`, `.xml`, any `text/*`, JSON or XML type | Shown as text. |
 | New browser tab | `.docx`, `.xlsx`, `.pptx`, `.zip`, `.bin` | Opened in a new tab instead of the pane. |
 | Download only | Any other type | The pane says the file type cannot be previewed; use the download action. |
+
+If a file's link has expired or cannot be loaded, the preview shows a message and the file can still be downloaded.
 
 ## File types the assistant can create
 

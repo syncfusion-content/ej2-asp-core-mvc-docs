@@ -12,6 +12,10 @@ documentation: ug
 
 The AI AssistView control shows the plan an assistant follows, checkpoints that can be restored, and the tool calls it runs. This page describes the properties, methods and events that control them.
 
+## Enabling plans
+
+For multi-step work, the model keeps a plan. The `Planning` property turns on the plan function, and the model then keeps a plan through the built-in `update_plan` function. Set `Approval` to `true` to make the assistant wait until the user approves the first plan. When `Planning` is `null`, the provider's `Planning` option is used.
+
 ## Plan progress
 
 [`ShowPlanProgress`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ShowPlanProgress) (default `true`) keeps the progress of the current plan visible above the prompt input. The [`PlanChanged`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PlanChanged) event is raised when a plan is created, updated, approved, edited or rejected (`eventName` is `planUpdated` or `planDecision`). The host has no public method to add a plan to a response; plans come from the assistant.

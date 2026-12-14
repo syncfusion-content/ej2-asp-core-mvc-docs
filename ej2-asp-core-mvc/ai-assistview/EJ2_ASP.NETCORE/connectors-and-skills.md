@@ -32,7 +32,7 @@ Each tool has an `id`, a `description`, an `effect`, a `permission` (`allow`, `a
 
 ## Mentioning connectors and skills
 
-Typing `@` opens the list of connectors and typing `/` opens the list of skills. The [`mentionSelect`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MentionSelect) event is raised when a mention is selected; set `cancel` to `true` to stop the selection. The `{promptRequest}` event passes the ids of the mentioned items in the `mentions` field of its arguments. [`promptPlaceholder`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PromptPlaceholder) sets the text shown in an empty prompt input.
+Typing `@` opens the list of connectors and typing `/` opens the list of skills. The [`mentionSelect`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MentionSelect) event is raised when a mention is selected; set `cancel` to `true` to stop the selection. The `{promptRequest}` event passes the ids of the mentioned items in the `mentions` field of its arguments. [`promptPlaceholder`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PromptPlaceholder) sets the text shown in an empty prompt input. Use the mention ids from `promptRequest` to add context for the mentioned connectors or skills when you send the prompt to your AI service.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

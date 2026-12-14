@@ -14,7 +14,7 @@ The AI AssistView control can show the sources a response is based on and turn n
 
 ## Adding sources
 
-Pass `Sources` in the details object of the `AddPromptResponse` method, or set it on a prompt item. Each source has `Title`, `Url`, `Domain`, and optionally `Snippet` and `Index`.
+Pass `Sources` in the details object of the `AddPromptResponse` method, or set it on a prompt item. Each source has `Title`, `Url`, `Domain`, and optionally `Snippet` and `Index`. The sources of a response hold the references that the response cites.
 
 ## Citation markers
 

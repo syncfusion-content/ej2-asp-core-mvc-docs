@@ -18,7 +18,7 @@ Inline math is written as `\(...\)` or `$...$`; the `$...$` form follows a curre
 
 ## Loading KaTeX
 
-The [LibraryLoaders](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_LibraryLoaders) property specifies how KaTeX is loaded. Set `LibraryLoaders.katex` to a function that returns a promise resolving to KaTeX. The default value is `null`, in which case KaTeX is loaded by AMD `require` or taken from the global. The sample loads KaTeX from a CDN in the loader.
+The [LibraryLoaders](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_LibraryLoaders) property specifies how KaTeX is loaded. Set `LibraryLoaders.katex` to a function that returns a promise resolving to KaTeX. The default value is `null`, in which case KaTeX is loaded by AMD `require` or taken from the global. The sample loads KaTeX from a CDN in the loader. If the library fails to load, the `AssistEvent` event reports a `renderError` with the library name.
 
 If KaTeX cannot be loaded, the TeX stays readable as code and a note explains that it is not typeset.
 

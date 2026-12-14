@@ -18,7 +18,7 @@ The model picker lets users choose the model that answers their prompts, and the
 
 ## Selecting the model
 
-[`SelectedModel`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_SelectedModel) holds the `id` of the selected model. It is updated when the user picks another model. Set it to choose the model that is selected when the control loads.
+[`SelectedModel`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_SelectedModel) holds the `id` of the selected model. It is updated when the user picks another model. Set it to choose the model that is selected when the control loads. The model selected when a prompt is sent answers that prompt.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -61,10 +61,10 @@ These properties change what the model can do. Each one overrides the same-named
 |---|---|---|
 | [`ReasoningEffort`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ReasoningEffort) | `null` | Reasoning effort of reasoning models: `minimal`, `low`, `medium` or `high`. |
 | [`ShowReasoning`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ShowReasoning) | `true` | Shows the reasoning summary of the model above the answer. |
-| [`WebSearch`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_WebSearch) | `null` | Lets the model search the web. |
-| [`ImageGeneration`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ImageGeneration) | `null` | Lets the model create images. |
+| [`WebSearch`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_WebSearch) | `null` | Lets the model search the web. Answers cite their sources. |
+| [`ImageGeneration`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ImageGeneration) | `null` | Lets the model create images. An object is sent as the tool's own settings. |
 | [`MaxTokens`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MaxTokens) | `null` | Maximum number of output tokens sent to the model. |
-| [`MaxToolRounds`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MaxToolRounds) | `null` | Maximum number of tool-call rounds per answer. |
+| [`MaxToolRounds`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MaxToolRounds) | `null` | Maximum number of tool-call rounds per answer. The provider's value is used when it is `null` (default 6). |
 | [`TopK`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_TopK) | `null` | Top-K sampling value, used by the Chrome AI provider only. |
 
 ## See also

@@ -14,11 +14,11 @@ The AI AssistView control offers interaction modes (Agent, Ask and Plan), custom
 
 ## Agent mode button
 
-Set [`agentModeSettings.enable`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AgentModeSettings.html#Syncfusion_EJ2_InteractiveChat_AgentModeSettings_Enable) (default `false`) to show the mode button. When it is `false`, the button is hidden and the assistant keeps the default agent behavior; the plan function stays available in Agent and Plan.
+Set [`agentModeSettings.enable`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AgentModeSettings.html#Syncfusion_EJ2_InteractiveChat_AgentModeSettings_Enable) (default `false`) to show the mode button. When it is `false`, the button is hidden and the assistant keeps the default agent behavior; the plan function stays available in Agent and Plan. The mode button lists the built-in modes and any custom agents.
 
 ## Custom agents
 
-[`agentModeSettings.customAgents`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AgentModeSettings.html#Syncfusion_EJ2_InteractiveChat_AgentModeSettings_CustomAgents) fills the mode menu. Each item has `id`, `name`, `description`, `iconCss`, `tools` and `instructions`. An agent named `Agent`, `Ask` or `Plan` replaces that built-in item.
+[`agentModeSettings.customAgents`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AgentModeSettings.html#Syncfusion_EJ2_InteractiveChat_AgentModeSettings_CustomAgents) fills the mode menu. Each item has `id`, `name`, `description`, `iconCss`, `tools` and `instructions`. The Agent mode icon is used when `iconCss` is empty, and an empty `tools` list means the agent has no tools. An agent named `Agent`, `Ask` or `Plan` replaces that built-in item.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
