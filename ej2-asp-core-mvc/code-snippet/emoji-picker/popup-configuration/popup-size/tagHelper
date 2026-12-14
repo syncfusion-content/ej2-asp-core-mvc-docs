@@ -1,0 +1,12 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="element" popupWidth="320px" popupHeight="360px"></ejs-emojipicker>
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

@@ -1,0 +1,51 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    @Html.EJS().EmojiPicker("element").Render()
+    <div class="buttons">
+        <button id="show" class="e-btn">Show</button>
+        <button id="hide" class="e-btn">Hide</button>
+        <button id="toggle" class="e-btn">Toggle</button>
+        <button id="focus" class="e-btn">Focus</button>
+    </div>
+    <p>Popup open: <span id="status">false</span></p>
+</div>
+
+<script>
+    function getPicker() {
+        return document.getElementById('element').ej2_instances[0];
+    }
+
+    function updateStatus() {
+        document.getElementById('status').textContent = getPicker().isOpen();
+    }
+
+    document.getElementById('show').addEventListener('click', function () {
+        getPicker().show();
+        updateStatus();
+    });
+    document.getElementById('hide').addEventListener('click', function () {
+        getPicker().hide();
+        updateStatus();
+    });
+    document.getElementById('toggle').addEventListener('click', function () {
+        getPicker().toggle();
+        updateStatus();
+    });
+    document.getElementById('focus').addEventListener('click', function () {
+        getPicker().focusIn();
+    });
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+</style>
