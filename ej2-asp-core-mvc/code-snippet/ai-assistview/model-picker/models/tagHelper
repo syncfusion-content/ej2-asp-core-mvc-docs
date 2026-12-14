@@ -1,7 +1,7 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" selectedModel="deep" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
@@ -12,7 +12,6 @@
             { id: "fast", name: "Fast model", description: "Quick answers.", contextWindow: 32000 },
             { id: "deep", name: "Deep model", description: "Step-by-step reasoning.", reasoning: true, contextWindow: 128000, pricing: { input: 2, output: 8 } }
         ];
-        assistObj.selectedModel = "deep";
         assistObj.addEventListener("modelChange", function (args) {
             console.log(args.payload.modelId);
         });

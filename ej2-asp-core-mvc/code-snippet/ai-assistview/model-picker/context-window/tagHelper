@@ -1,7 +1,9 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" selectedModel="fast" promptRequest="onPromptRequest" created="onCreated">
+        <e-aiassistview-contextwindowsettings enable="true" warningThreshold="0.5" nearFullThreshold="0.8" defaultContextWindow="16000"></e-aiassistview-contextwindowsettings>
+    </ejs-aiassistview>
 </div>
 
 <script>
@@ -11,13 +13,6 @@
         assistObj.models = [
             { id: "fast", name: "Fast model", contextWindow: 8000 }
         ];
-        assistObj.selectedModel = "fast";
-        assistObj.contextWindowSettings = {
-            enable: true,
-            warningThreshold: 0.5,
-            nearFullThreshold: 0.8,
-            defaultContextWindow: 16000
-        };
     }
     function onPromptRequest(args) {
         setTimeout(function () {

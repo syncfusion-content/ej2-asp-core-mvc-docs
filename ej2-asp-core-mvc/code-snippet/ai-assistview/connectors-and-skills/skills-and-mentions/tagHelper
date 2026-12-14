@@ -1,7 +1,7 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptPlaceholder="Type @ for connectors or / for skills" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
@@ -14,7 +14,6 @@
         assistObj.skills = [
             { id: "summarize", name: "Summarize", description: "Summarizes text.", instructions: "Summarize the content in three sentences." }
         ];
-        assistObj.promptPlaceholder = "Type @ for connectors or / for skills";
     }
     function onPromptRequest(args) {
         console.log(args.mentions);

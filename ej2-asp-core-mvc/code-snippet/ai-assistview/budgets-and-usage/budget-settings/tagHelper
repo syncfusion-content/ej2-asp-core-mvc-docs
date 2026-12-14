@@ -1,7 +1,9 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" selectedModel="deep" promptRequest="onPromptRequest" created="onCreated">
+        <e-aiassistview-budgetsettings maxResponseTokens="2000" maxConversationTokens="20000" maxConversationCost="0.5" warnAt="0.8" currency="$"></e-aiassistview-budgetsettings>
+    </ejs-aiassistview>
 </div>
 
 <script>
@@ -11,14 +13,6 @@
         assistObj.models = [
             { id: "deep", name: "Deep model", contextWindow: 128000, pricing: { input: 2, output: 8 } }
         ];
-        assistObj.selectedModel = "deep";
-        assistObj.budgetSettings = {
-            maxResponseTokens: 2000,
-            maxConversationTokens: 20000,
-            maxConversationCost: 0.5,
-            warnAt: 0.8,
-            currency: "$"
-        };
         assistObj.addEventListener("budgetExceeded", function (args) {
             console.log(args.payload.scope + " " + args.payload.kind + ": " + args.payload.used + " / " + args.payload.limit);
         });
