@@ -1,15 +1,13 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").ShowConversationHistory(true).ConversationStorage("Memory").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.showConversationHistory = true;
-        assistObj.conversationStorage = "Memory";
     }
     function onPromptRequest(args) {
         setTimeout(function () {

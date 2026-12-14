@@ -2,14 +2,13 @@
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <button id="stopVoiceModeBtn" onclick="onStopVoiceMode()">Stop Voice Mode</button>
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").VoiceSettings(new AIAssistViewVoiceSettings() { Enable = true }).Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.voiceSettings = { enable: true };
     }
     function onPromptRequest(args) {
         setTimeout(function () {

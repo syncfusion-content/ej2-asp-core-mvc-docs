@@ -3,17 +3,16 @@
 <button id="clearBtn" class="e-btn" onclick="onClearClick()">Clear queue</button>
 <span id="queueInfo"></span>
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").AllowMessageQueue(true).MessageQueued("onMessageQueued").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.allowMessageQueue = true;
-        assistObj.addEventListener('messageQueued', function (args) {
-            document.getElementById('queueInfo').textContent = 'Queued: ' + args.payload.text + ' (position ' + args.payload.position + ')';
-        });
+    }
+    function onMessageQueued(args) {
+        document.getElementById('queueInfo').textContent = 'Queued: ' + args.payload.text + ' (position ' + args.payload.position + ')';
     }
     function onClearClick() {
         assistObj.clearQueue();

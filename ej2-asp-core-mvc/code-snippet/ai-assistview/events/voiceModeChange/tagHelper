@@ -1,7 +1,9 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated" voiceModeChange="onVoiceModeChange">
+        <e-aiassistview-voicesettings enable="true"></e-aiassistview-voicesettings>
+    </ejs-aiassistview>
 </div>
 <div id="status"></div>
 
@@ -9,10 +11,9 @@
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.voiceSettings = { enable: true };
-        assistObj.addEventListener('voiceModeChange', function (args) {
-            document.getElementById('status').innerText = 'voiceModeChange: ' + args.payload.active;
-        });
+    }
+    function onVoiceModeChange(args) {
+        document.getElementById('status').innerText = 'voiceModeChange: ' + args.payload.active;
     }
     function onPromptRequest(args) {
         setTimeout(() => {

@@ -1,7 +1,7 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").AllowCustomConnectors(true).CustomConnectorAdd("onCustomConnectorAdd").Render()
 </div>
 <div id="status"></div>
 
@@ -9,10 +9,9 @@
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.allowCustomConnectors = true;
-        assistObj.addEventListener('customConnectorAdd', function (args) {
-            document.getElementById('status').innerText = 'customConnectorAdd: ' + args.connectorName;
-        });
+    }
+    function onCustomConnectorAdd(args) {
+        document.getElementById('status').innerText = 'customConnectorAdd: ' + args.connectorName;
     }
     function onPromptRequest(args) {
         setTimeout(function () {

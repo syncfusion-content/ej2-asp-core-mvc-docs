@@ -2,14 +2,13 @@
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <button id="closeModalBtn" onclick="onCloseModal()">Close Modal</button>
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated" layout="Modal"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.layout = 'Modal';
     }
     function onPromptRequest(args) {
         setTimeout(() => {

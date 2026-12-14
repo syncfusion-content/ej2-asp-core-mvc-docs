@@ -1,17 +1,16 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").AgentModeSettings(new AIAssistViewAgentModeSettings() { Enable = true, SelectedMode = "Ask" }).AgentModeChange("onAgentModeChange").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.agentModeSettings = { enable: true, selectedMode: "Ask" };
-        assistObj.addEventListener("agentModeChange", function (args) {
-            console.log(args.payload.agentMode + " / " + args.payload.agentId);
-        });
+    }
+    function onAgentModeChange(args) {
+        console.log(args.payload.agentMode + " / " + args.payload.agentId);
     }
     function onPromptRequest(args) {
         setTimeout(function () {

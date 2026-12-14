@@ -1,7 +1,7 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").ModelChange("onModelChange").Render()
 </div>
 <div id="status"></div>
 
@@ -9,9 +9,9 @@
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.addEventListener('modelChange', function (args) {
-            document.getElementById('status').innerText = 'modelChange: ' + args.eventName;
-        });
+    }
+    function onModelChange(args) {
+        document.getElementById('status').innerText = 'modelChange: ' + args.eventName;
     }
     function onPromptRequest(args) {
         setTimeout(function () {

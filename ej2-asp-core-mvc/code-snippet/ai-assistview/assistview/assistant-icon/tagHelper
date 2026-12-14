@@ -1,15 +1,13 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" assistantName="Helper" assistantIcon="e-icons e-assist-ai-chat" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.assistantName = 'Helper';
-        assistObj.assistantIcon = 'e-icons e-assist-ai-chat';
     }
     function onPromptRequest(args) {
         setTimeout(function () {

@@ -1,15 +1,13 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").ShowToolCalls(true).AllowToolArgumentEditing(true).ToolApproval("onToolApproval").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.showToolCalls = true;
-        assistObj.allowToolArgumentEditing = true;
         assistObj.tools = [{
             name: "get_weather",
             description: "Gets the weather of a city.",
@@ -20,9 +18,9 @@
                 return { kind: "text", text: "Sunny in " + args.city };
             }
         }];
-        assistObj.addEventListener("toolApproval", function (args) {
-            console.log(args.eventName, args.payload);
-        });
+    }
+    function onToolApproval(args) {
+        console.log(args.eventName, args.payload);
     }
     function onPromptRequest(args) {
         assistObj.executeTool("get_weather", { city: "Paris" }).then(function (result) {

@@ -1,27 +1,23 @@
 @using Syncfusion.EJ2.InteractiveChat
 
+@{
+    var models = new List<object>
+    {
+        new { id = "deep", name = "Deep model", contextWindow = 128000, pricing = new { input = 2, output = 8 } }
+    };
+}
+
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").Models(models).SelectedModel("deep").BudgetSettings(new AIAssistViewBudgetSettings() { MaxResponseTokens = 2000, MaxConversationTokens = 20000, MaxConversationCost = 0.5, WarnAt = 0.8, Currency = "$" }).BudgetExceeded("onBudgetExceeded").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.models = [
-            { id: "deep", name: "Deep model", contextWindow: 128000, pricing: { input: 2, output: 8 } }
-        ];
-        assistObj.selectedModel = "deep";
-        assistObj.budgetSettings = {
-            maxResponseTokens: 2000,
-            maxConversationTokens: 20000,
-            maxConversationCost: 0.5,
-            warnAt: 0.8,
-            currency: "$"
-        };
-        assistObj.addEventListener("budgetExceeded", function (args) {
-            console.log(args.payload.scope + " " + args.payload.kind + ": " + args.payload.used + " / " + args.payload.limit);
-        });
+    }
+    function onBudgetExceeded(args) {
+        console.log(args.payload.scope + " " + args.payload.kind + ": " + args.payload.used + " / " + args.payload.limit);
     }
     function onPromptRequest(args) {
         setTimeout(function () {

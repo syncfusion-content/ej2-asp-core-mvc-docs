@@ -1,20 +1,24 @@
 @using Syncfusion.EJ2.InteractiveChat
 
+@{
+    var connectors = new List<object>
+    {
+        new { id = "docs", name = "Docs", description = "Search company documents.", tools = new List<object> { new { id = "search_docs" } } }
+    };
+    var skills = new List<object>
+    {
+        new { id = "summarize", name = "Summarize", description = "Summarizes text.", instructions = "Summarize the content in three sentences." }
+    };
+}
+
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").Connectors(connectors).Skills(skills).PromptPlaceholder("Type @ for connectors or / for skills").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-        assistObj.connectors = [
-            { id: "docs", name: "Docs", description: "Search company documents.", tools: [{ id: "search_docs" }] }
-        ];
-        assistObj.skills = [
-            { id: "summarize", name: "Summarize", description: "Summarizes text.", instructions: "Summarize the content in three sentences." }
-        ];
-        assistObj.promptPlaceholder = "Type @ for connectors or / for skills";
     }
     function onPromptRequest(args) {
         console.log(args.mentions);
