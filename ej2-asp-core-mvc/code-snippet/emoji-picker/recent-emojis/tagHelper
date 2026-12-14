@@ -1,0 +1,19 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="recent-emoji-picker" enablePersistence="true" showRecent="true"></ejs-emojipicker>
+    <button id="record-recent" class="e-btn">Add a grinning face to recent</button>
+</div>
+
+<script>
+    document.getElementById('record-recent').addEventListener('click', function () {
+        document.getElementById('recent-emoji-picker').ej2_instances[0].recordRecent({ value: '😀', name: 'Grinning face' });
+    });
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

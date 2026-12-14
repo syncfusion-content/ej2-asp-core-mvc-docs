@@ -1,0 +1,17 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    <ejs-emojipicker id="element" iconCss="e-icons custom-smile"></ejs-emojipicker>
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+
+    .e-icons.custom-smile::before {
+        content: "\1F642";
+        font-size: 22px;
+    }
+</style>

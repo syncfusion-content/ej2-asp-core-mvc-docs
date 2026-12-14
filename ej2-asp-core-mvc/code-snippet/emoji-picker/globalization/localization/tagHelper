@@ -1,0 +1,30 @@
+<div class='wrap'>
+    <h4>Emoji auswählen</h4>
+    <ejs-emojipicker id="element" locale="de-DE"></ejs-emojipicker>
+</div>
+
+<script>
+    ej.base.L10n.load({
+        'de-DE': {
+            'emojipicker': {
+                'emojiPicker': 'Emoji-Auswahl',
+                'searchEmoji': 'Emoji suchen',
+                'noResultsFound': 'Keine Ergebnisse gefunden',
+                'recentlyUsed': 'Zuletzt verwendet',
+                'searchResults': 'Suchergebnisse',
+                'resultsFound': '{0} Ergebnisse gefunden',
+                'emojiCategories': 'Emoji-Kategorien',
+                'escToClose': 'Esc zum Schließen',
+                'other': 'Andere'
+            }
+        }
+    });
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>
