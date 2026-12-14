@@ -1,17 +1,17 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").DiffDecision("onDiffDecision").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onDiffDecision(args) {
-        var info = args.payload;
-        console.log((info.accepted ? "Accepted " : "Rejected ") + info.path + " (" + info.diffId + ")");
+        assistObj.addEventListener("diffDecision", function (args) {
+            var info = args.payload;
+            console.log((info.accepted ? "Accepted " : "Rejected ") + info.path + " (" + info.diffId + ")");
+        });
     }
     function onPromptRequest(args) {
         setTimeout(function () {

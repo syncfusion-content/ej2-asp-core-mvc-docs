@@ -1,13 +1,14 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" showCheckpoints="true" checkpointRestore="onCheckpointRestore" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
+        assistObj.showCheckpoints = true;
         assistObj.tools = [{
             name: "update_file",
             description: "Updates a file.",
@@ -17,9 +18,9 @@
                 return { kind: "text", text: "Updated " + args.path };
             }
         }];
-    }
-    function onCheckpointRestore(args) {
-        console.log("Restoring " + args.checkpointId + " (" + args.label + ")");
+        assistObj.addEventListener("checkpointRestore", function (args) {
+            console.log("Restoring " + args.checkpointId + " (" + args.label + ")");
+        });
     }
     function onPromptRequest(args) {
         assistObj.executeTool("update_file", { path: "readme.md" }).then(function () {

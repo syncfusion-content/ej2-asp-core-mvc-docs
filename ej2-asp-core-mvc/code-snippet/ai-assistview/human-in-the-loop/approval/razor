@@ -1,25 +1,26 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").AllowToolArgumentEditing(true).ToolApproval("onToolApproval").QuestionAnswered("onQuestionAnswered").DiffDecision("onDiffDecision").UiAction("onUiAction").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onToolApproval(args) {
-        console.log(args.eventName, args.payload.toolName, args.payload.decision, args.payload.args);
-    }
-    function onQuestionAnswered(args) {
-        console.log(args.payload.questionId, args.payload.labels, args.payload.skipped);
-    }
-    function onDiffDecision(args) {
-        console.log(args.payload.diffId, args.payload.accepted, args.payload.path);
-    }
-    function onUiAction(args) {
-        console.log(args.uiId, args.actionId, args.values);
+        assistObj.allowToolArgumentEditing = true;
+        assistObj.addEventListener('toolApproval', function (args) {
+            console.log(args.eventName, args.payload.toolName, args.payload.decision, args.payload.args);
+        });
+        assistObj.addEventListener('questionAnswered', function (args) {
+            console.log(args.payload.questionId, args.payload.labels, args.payload.skipped);
+        });
+        assistObj.addEventListener('diffDecision', function (args) {
+            console.log(args.payload.diffId, args.payload.accepted, args.payload.path);
+        });
+        assistObj.addEventListener('uiAction', function (args) {
+            console.log(args.uiId, args.actionId, args.values);
+        });
     }
     function onPromptRequest(args) {
         var writer = args.responseWriter;

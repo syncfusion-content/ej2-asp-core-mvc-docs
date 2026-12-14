@@ -1,24 +1,20 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
-@{
-    var agents = new List<object>
-    {
-        new { id = "planner", name = "Planner", description = "Breaks the request into steps", glyph = "PL", color = "#6750a4" },
-        new { id = "writer", name = "Writer", description = "Writes the answer" }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" agents="@agents" agentActivity="onAgentActivity" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onAgentActivity(args) {
-        console.log(args.eventName, args.payload);
+        assistObj.agents = [
+            { id: 'planner', name: 'Planner', description: 'Breaks the request into steps', glyph: 'PL', color: '#6750a4' },
+            { id: 'writer', name: 'Writer', description: 'Writes the answer' }
+        ];
+        assistObj.addEventListener('agentActivity', function (args) {
+            console.log(args.eventName, args.payload);
+        });
     }
     function onPromptRequest(args) {
         var writer = args.responseWriter;

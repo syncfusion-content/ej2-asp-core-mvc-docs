@@ -1,25 +1,25 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
-@{
-    var history = new List<object>
-    {
-        new { id = "c1", title = "Trip planning", time = "Today", isPinned = true, prompts = new List<object> { new { prompt = "Suggest a weekend trip.", response = "Try a coastal town with a short train ride." } } },
-        new { id = "c2", title = "Release notes", time = "Yesterday", prompts = new List<object> { new { prompt = "Summarize the release.", response = "The release adds split view and checkpoints." } } },
-        new { id = "c3", title = "Old budget", time = "Last month", isArchived = true, prompts = new List<object> { new { prompt = "Draft a budget.", response = "Here is a simple monthly budget." } } }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" showConversationHistory="true" allowConversationExport="true" allowTemporaryChat="true" conversationHistory="@history" activeConversationId="c1" conversationChanged="onConversationChanged" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onConversationChanged(args) {
-        console.log(args.action + ": " + args.conversationId);
+        assistObj.showConversationHistory = true;
+        assistObj.allowConversationExport = true;
+        assistObj.allowTemporaryChat = true;
+        assistObj.conversationHistory = [
+            { id: "c1", title: "Trip planning", time: "Today", isPinned: true, prompts: [{ prompt: "Suggest a weekend trip.", response: "Try a coastal town with a short train ride." }] },
+            { id: "c2", title: "Release notes", time: "Yesterday", prompts: [{ prompt: "Summarize the release.", response: "The release adds split view and checkpoints." }] },
+            { id: "c3", title: "Old budget", time: "Last month", isArchived: true, prompts: [{ prompt: "Draft a budget.", response: "Here is a simple monthly budget." }] }
+        ];
+        assistObj.activeConversationId = "c1";
+        assistObj.addEventListener("conversationChanged", function (args) {
+            console.log(args.action + ": " + args.conversationId);
+        });
     }
     function onPromptRequest(args) {
         setTimeout(function () {
