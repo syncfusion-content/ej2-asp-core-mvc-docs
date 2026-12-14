@@ -1,0 +1,25 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.connectors = [
+            { id: "docs", name: "Docs", description: "Search company documents.", tools: [{ id: "search_docs" }] }
+        ];
+        assistObj.skills = [
+            { id: "summarize", name: "Summarize", description: "Summarizes text.", instructions: "Summarize the content in three sentences." }
+        ];
+        assistObj.promptPlaceholder = "Type @ for connectors or / for skills";
+    }
+    function onPromptRequest(args) {
+        console.log(args.mentions);
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>

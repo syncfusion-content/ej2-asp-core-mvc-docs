@@ -1,0 +1,29 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="stopVoiceModeBtn" onclick="onStopVoiceMode()">Stop Voice Mode</button>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated">
+        <e-aiassistview-voicesettings enable="true"></e-aiassistview-voicesettings>
+    </ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(() => {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onStopVoiceMode() {
+        assistObj.stopVoiceMode();
+    }
+</script>
+
+<style>
+    #stopVoiceModeBtn {
+        margin-bottom: 10px;
+    }
+</style>

@@ -163,3 +163,77 @@ You can use the [EnableScrollToBottom](https://help.syncfusion.com/cr/aspnetmvc-
 {% endtabs %}
 
 ![EnableScrollToBottom](images/scroll-to-bottom.png)
+
+## Recall previous prompts
+
+Press Up or Down in the prompt input, without Shift, Alt, Ctrl or Meta, to recall earlier prompts of the conversation, newest first and without duplicates. Up recalls a prompt when the input is empty, or while recalling when the caret is at the start of the input. Down moves to the next prompt when the caret is at the end of a recalled prompt, and going past the newest one restores the draft you were typing. Typing ends recall.
+
+## Auto-scroll and scroll to bottom
+
+The view follows a streaming response and pauses following when the user scrolls up, for example with the mouse wheel, touch, or the Up, Page Up and Home keys. The scroll-to-bottom button is controlled by the [`EnableScrollToBottom`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_EnableScrollToBottom) property (default `true`), and the [`ScrollToBottom`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ScrollToBottom) method scrolls to the latest message.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/auto-scroll/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+![Auto-Scroll](images/ai-assistview-smart-scroll.webp)
+
+## Message queue
+
+The [`AllowMessageQueue`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowMessageQueue) property (default `true`) lets users send messages while a response is running. The messages wait in a queue and are sent when the response completes. When it is `false`, sending waits until the response finishes. The [`MessageQueued`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_MessageQueued) event fires when a message is queued, and `args.payload` holds `queueId`, `text` and `position`. The [`ClearQueue`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ClearQueue) method removes the queued messages of the open conversation.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/message-queue/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+![Message Queue](images/ai-assistview-message-queue.webp)
+
+
+## Steering a running response
+
+Messages sent while a response runs can join it at the next model turn. This behavior is controlled by the [`Steering`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_Steering) property. It is a null-by-default override of the `steering` provider option, which is on by default. When you handle the [`SteerRequest`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_SteerRequest) event with your own backend, a message sent to the running response raises the event instead of being queued, and `args.text` is the message and `args.messageId` is the running assistant message. Without a handler, such messages are queued as described in [Message queue](#message-queue).
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/steering/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+
+## Limiting prompt length
+
+The [`PromptMaxLength`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_PromptMaxLength) property sets the longest prompt, in characters, that can be sent. Longer text shows a message and the Send button stays disabled. The default `0` uses the server limit, or 32000 characters when none is set.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/prompt-max-length/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+
+
+## Customizing user avatar
+
+The [`User`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_User) property describes the signed-in user. Its `UserName` is shown in the greeting and user menu, `Initials` are shown in the avatar, `Organization` is the subtitle under the name, and `IconCss` is an image URL or icon CSS classes that replace the initials.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/user-avatar/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+
+## Adding assistant icon
+
+The [`AssistantIcon`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AssistantIcon) property sets the assistant icon shown in the sidebar, popup header and response avatars, as an image URL or icon CSS classes. The [`AssistantName`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AssistantName) property (default `Assistant`) sets the assistant name. When the icon is empty, the default icon is shown.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/assistview/assistant-icon/razor %}
+{% endhighlight %}
+{% endtabs %}
+
