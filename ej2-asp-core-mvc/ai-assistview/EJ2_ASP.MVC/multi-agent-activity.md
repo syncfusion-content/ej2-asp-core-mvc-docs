@@ -18,7 +18,7 @@ The [`Agents`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Inter
 
 ## Hand off between agents
 
-In the `PromptRequest` handler, `args.responseWriter` exposes `setResponseAgent` to set the agent shown for the response, and `handoffTo` to hand the response to another agent with an optional reason, which shows a handoff note.
+In the `PromptRequest` handler, `args.responseWriter` exposes `setResponseAgent` to set the agent shown for the response, and `handoff` to hand the response to another agent with an optional reason, which shows a handoff note.
 
 ## Track agent activity
 

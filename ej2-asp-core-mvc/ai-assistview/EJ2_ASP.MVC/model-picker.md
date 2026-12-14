@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Model picker and context window in ##Platform_Name## AI AssistView | Syncfusion®
+title: Models and context in ##Platform_Name## AI AssistView | Syncfusion®
 description: Checkout and learn about Model picker and context window in Syncfusion ##Platform_Name## AI AssistView control of Syncfusion Essential JS 2 and more.
 platform: ej2-asp-core-mvc
 control: AI AssistView
