@@ -28,6 +28,7 @@ Mermaid is loaded when the first diagram is shown and runs in Mermaid's strict s
 {% endhighlight %}
 {% endtabs %}
 
+![Mermaid Diagram](images/ai-assistview-mermaid.webp)
 
 ## Supported diagram types
 
