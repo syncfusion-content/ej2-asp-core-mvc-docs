@@ -1,20 +1,23 @@
 @using Syncfusion.EJ2.InteractiveChat
 
-@{
-    var models = new List<object>
-    {
-        new { id = "fast", name = "Fast model", contextWindow = 8000 }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").Models(models).SelectedModel("fast").ContextWindowSettings(new AIAssistViewContextWindowSettings() { Enable = true, WarningThreshold = 0.5, NearFullThreshold = 0.8, DefaultContextWindow = 16000 }).PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
+        assistObj.models = [
+            { id: "fast", name: "Fast model", contextWindow: 8000 }
+        ];
+        assistObj.selectedModel = "fast";
+        assistObj.contextWindowSettings = {
+            enable: true,
+            warningThreshold: 0.5,
+            nearFullThreshold: 0.8,
+            defaultContextWindow: 16000
+        };
     }
     function onPromptRequest(args) {
         setTimeout(function () {

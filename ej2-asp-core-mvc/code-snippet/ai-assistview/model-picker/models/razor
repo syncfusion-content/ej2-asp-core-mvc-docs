@@ -1,24 +1,21 @@
 @using Syncfusion.EJ2.InteractiveChat
 
-@{
-    var models = new List<object>
-    {
-        new { id = "fast", name = "Fast model", description = "Quick answers.", contextWindow = 32000 },
-        new { id = "deep", name = "Deep model", description = "Step-by-step reasoning.", reasoning = true, contextWindow = 128000, pricing = new { input = 2, output = 8 } }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").Models(models).SelectedModel("deep").ModelChange("onModelChange").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onModelChange(args) {
-        console.log(args.payload.modelId);
+        assistObj.models = [
+            { id: "fast", name: "Fast model", description: "Quick answers.", contextWindow: 32000 },
+            { id: "deep", name: "Deep model", description: "Step-by-step reasoning.", reasoning: true, contextWindow: 128000, pricing: { input: 2, output: 8 } }
+        ];
+        assistObj.selectedModel = "deep";
+        assistObj.addEventListener("modelChange", function (args) {
+            console.log(args.payload.modelId);
+        });
     }
     function onPromptRequest(args) {
         setTimeout(function () {

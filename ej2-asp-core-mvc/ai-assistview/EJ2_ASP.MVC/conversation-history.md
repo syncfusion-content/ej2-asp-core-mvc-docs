@@ -79,7 +79,7 @@ Set [`ConversationHistory`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfus
 | `isArchived` | Moves the conversation to the archived group when `true`. |
 | `prompts` | The prompts and responses of the conversation. |
 
-Set [`ActiveConversationId`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ActiveConversationId) to the `id` of the conversation to open. The sample seeds three conversations, one pinned and one archived, through the `ConversationHistory` property.
+Set [`ActiveConversationId`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ActiveConversationId) to the `id` of the conversation to open. The sample seeds three conversations, one pinned and one archived, in the `Created` event.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

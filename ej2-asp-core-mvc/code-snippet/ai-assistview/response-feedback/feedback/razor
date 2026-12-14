@@ -1,16 +1,17 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").EnableFeedback(true).ResponseFeedback("onResponseFeedback").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onResponseFeedback(args) {
-        console.log(args.payload.messageId, args.payload.value, args.payload.reasons, args.payload.comment);
+        assistObj.enableFeedback = true;
+        assistObj.addEventListener('responseFeedback', function (args) {
+            console.log(args.payload.messageId, args.payload.value, args.payload.reasons, args.payload.comment);
+        });
     }
     function onPromptRequest(args) {
         setTimeout(function () {

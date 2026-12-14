@@ -1,21 +1,21 @@
 @using Syncfusion.EJ2.InteractiveChat
 
-@{
-    var agents = new List<object>
-    {
-        new { id = "reviewer", name = "Reviewer", description = "Reviews code and suggests fixes.", iconCss = "e-icons e-search", tools = new List<string>(), instructions = "Review the code and list issues first." },
-        new { id = "writer", name = "Writer", description = "Drafts documentation.", tools = new List<string>(), instructions = "Write clear, short documentation." }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").AgentModeSettings(new AIAssistViewAgentModeSettings() { Enable = true, SelectedMode = "Reviewer", CustomAgents = agents }).PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
+        assistObj.agentModeSettings = {
+            enable: true,
+            selectedMode: "Reviewer",
+            customAgents: [
+                { id: "reviewer", name: "Reviewer", description: "Reviews code and suggests fixes.", iconCss: "e-icons e-search", tools: [], instructions: "Review the code and list issues first." },
+                { id: "writer", name: "Writer", description: "Drafts documentation.", tools: [], instructions: "Write clear, short documentation." }
+            ]
+        };
     }
     function onPromptRequest(args) {
         setTimeout(function () {

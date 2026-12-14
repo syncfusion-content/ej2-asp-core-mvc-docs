@@ -1,7 +1,7 @@
 @using Syncfusion.EJ2.InteractiveChat;
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated" assistEvent="onAssistEvent"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 <div id="status"></div>
 
@@ -9,9 +9,9 @@
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onAssistEvent(args) {
-        document.getElementById('status').innerText = 'assistEvent: ' + args.eventName;
+        assistObj.addEventListener('assistEvent', function (args) {
+            document.getElementById('status').innerText = 'assistEvent: ' + args.eventName;
+        });
     }
     function onPromptRequest(args) {
         setTimeout(() => {

@@ -1,21 +1,18 @@
 @using Syncfusion.EJ2.InteractiveChat
 
-@{
-    var history = new List<object>
-    {
-        new { id = "c1", title = "Trip planning", time = "Today", prompts = new List<object> { new { prompt = "Suggest a weekend trip.", response = "Try a coastal town with a short train ride." } } },
-        new { id = "c2", title = "Release notes", time = "Yesterday", prompts = new List<object> { new { prompt = "Summarize the release.", response = "The release adds split view and checkpoints." } } }
-    };
-}
-
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").ShowConversationHistory(true).ConversationHistory(history).PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
+        assistObj.showConversationHistory = true;
+        assistObj.conversationHistory = [
+            { id: "c1", title: "Trip planning", time: "Today", prompts: [{ prompt: "Suggest a weekend trip.", response: "Try a coastal town with a short train ride." }] },
+            { id: "c2", title: "Release notes", time: "Yesterday", prompts: [{ prompt: "Summarize the release.", response: "The release adds split view and checkpoints." }] }
+        ];
         var newId = assistObj.createConversation();
         console.log("Created: " + newId);
         assistObj.selectConversation("c1");

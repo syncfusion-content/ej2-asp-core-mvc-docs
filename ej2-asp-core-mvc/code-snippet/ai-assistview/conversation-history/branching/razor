@@ -1,16 +1,18 @@
 @using Syncfusion.EJ2.InteractiveChat
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    @Html.EJS().AIAssistView("aiAssistView").ShowConversationHistory(true).AllowConversationBranching(true).ConversationForked("onConversationForked").PromptRequest("onPromptRequest").Created("onCreated").Render()
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
 </div>
 
 <script>
     var assistObj;
     function onCreated() {
         assistObj = this;
-    }
-    function onConversationForked(args) {
-        console.log(args.sourceConversationId + " -> " + args.conversationId + " at " + args.messageId);
+        assistObj.showConversationHistory = true;
+        assistObj.allowConversationBranching = true;
+        assistObj.addEventListener("conversationForked", function (args) {
+            console.log(args.sourceConversationId + " -> " + args.conversationId + " at " + args.messageId);
+        });
     }
     function onPromptRequest(args) {
         setTimeout(function () {
