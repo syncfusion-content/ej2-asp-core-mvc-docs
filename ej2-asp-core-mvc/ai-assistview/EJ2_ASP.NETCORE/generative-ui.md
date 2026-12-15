@@ -153,4 +153,4 @@ The [`uiTemplates`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 
 ## See Also
 
-* [About response blocks](./chain-of-thoughts.md)
+* [Chain of Thoughts](./chain-of-thoughts)
