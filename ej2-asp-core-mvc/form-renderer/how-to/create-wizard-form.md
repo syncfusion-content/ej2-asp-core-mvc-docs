@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Create a form in wizard mode in ##Platform_Name## Form Renderer | Syncfusion
+title: Create a wizard form in ##Platform_Name## Form Renderer | Syncfusion
 description: Learn how to create a multi-page wizard form with page navigation, progress, a thank-you page, and restart behavior in ##Platform_Name## Form Renderer.
 platform: ej2-asp-core-mvc
 control: Form Renderer
@@ -8,7 +8,7 @@ publishingplatform: ##Platform_Name##
 documentation: ug
 ---
 
-# Create a form in wizard mode in ##Platform_Name## Form Renderer
+# Create a wizard form in ##Platform_Name## Form Renderer
 
 A wizard form divides a form into multiple pages. It is useful when a form contains many fields or when the process should guide users through a sequence of steps.
 

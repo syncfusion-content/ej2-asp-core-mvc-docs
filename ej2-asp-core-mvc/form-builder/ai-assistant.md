@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AI Assistant in ##Platform_Name## Form Builder control | Syncfusion
-description: Learn how to enable and configure the AI Assistant in the ##Platform_Name## Form Builder control.
+description: Learn how to configure the AI Assistant in the ##Platform_Name## Form Builder control.
 platform: ej2-asp-core-mvc
 control: AI Assistant
 publishingplatform: ##Platform_Name##
