@@ -121,7 +121,7 @@ The size of the context window comes from the `contextWindow` field of the selec
 {% endtabs %}
 
 
-![Context Window](images/ai-assistview-context-window.webp)
+![Message Queue](images/ai-assistview-context-window.webp)
 
 ## Model capabilities
 
