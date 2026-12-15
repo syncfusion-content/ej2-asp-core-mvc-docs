@@ -293,6 +293,7 @@ The [closeModal](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.In
 The following methods belong to the new features and are described on their feature pages.
 
 - `createConversation`, `selectConversation`, `deleteConversation`, `deleteAllConversations`, `forkConversation`, `getBranches`, `openBranchList`: [Conversation history](conversation-history)
-- `restoreCheckpoint`, `executeTool`, `registerToolUI`: [Plans and checkpoints](plans-checkpoints)
+- `restoreCheckpoint`: [Checkpoints](checkpoints)
+- `executeTool`, `registerToolUI`: [Chain of thoughts](chain-of-thoughts)
 - `setQuotedText`: [Quote reply](quote-reply)
 - `scrollToBottom`: [AI AssistView](assist-view)

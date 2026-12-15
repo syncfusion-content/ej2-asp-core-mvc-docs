@@ -8,7 +8,7 @@ publishingplatform: ##Platform_Name##
 documentation: ug
 ---
 
-# Conversation history in ##Platform_Name## AI AssistView
+# Conversation history and Split view in ##Platform_Name## AI AssistView
 
 Conversation history keeps earlier conversations in a panel, so users can start, search, reopen, rename, pin, archive and delete them. This page covers the panel, the methods and events, storage and branching.
 
@@ -104,8 +104,31 @@ These actions raise the [`ConversationChanged`](https://help.syncfusion.com/cr/a
 
 Set [`AllowConversationExport`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowConversationExport) to `true` to show an export menu that copies the open conversation as Markdown or JSON. The [`ExportConversation`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ExportConversation) method returns the same content as text for `md` or `json`. Set [`AllowTemporaryChat`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowTemporaryChat) to `true` to let users start a temporary chat that is not saved to the history. The sample enables both options.
 
+## Split view
+
+Split view lets users open a second conversation beside the active one, so two chats can be read and continued side by side. It needs `ShowConversationHistory` and at least two conversations.
+
+### Opening conversations side by side
+
+Set [`ShowConversationHistory`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ShowConversationHistory) (default `false`) to show the conversation history panel. In the panel, the options menu of a conversation lists **Open in split view** when another conversation exists, the conversation is not already open in a pane and the pane limit is not reached. A conversation can also be dragged from the panel onto the chat area to open it beside an existing pane. When the limit is reached, the control shows the message "Split view is full".
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/split-view/split-view/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+![Split View](images/ai-assistview-split-view.webp)
+
+### Pane limit
+
+With a single pane, the chat keeps its plain layout. Opening a second conversation builds the split layout. At most 6 panes can be open at once; this limit is fixed and is not a property.
+
+### Tracking view changes
+
+Use [`CreateConversation`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_CreateConversation), [`SelectConversation`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_SelectConversation) and [`ActiveConversationId`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ActiveConversationId) to work with the conversations that are shown. The [`ViewChange`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ViewChange) event is raised when another view is shown (the conversation, Skills & connectors or a custom view), with `activeView` and `previousView` in its arguments.
+
 ## See also
 
-- [Split view](split-view)
 - [Events](events)
 - [Methods](methods)

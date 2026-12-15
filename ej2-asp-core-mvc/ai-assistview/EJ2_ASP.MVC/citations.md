@@ -42,4 +42,4 @@ When a link in the sources panel is opened, the [ConfirmExternalLinks](https://h
 
 - [Events](events)
 - [Methods](methods)
-- [Human in the loop](human-in-the-loop)
+- [Permission modes](permission-modes)

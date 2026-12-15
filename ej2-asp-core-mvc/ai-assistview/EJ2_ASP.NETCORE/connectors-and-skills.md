@@ -57,6 +57,6 @@ When [`allowCustomConnectors`](https://help.syncfusion.com/cr/aspnetcore-js2/Syn
 
 ## See also
 
-- [Agent modes and permission modes](agent-modes)
+- [Agent and model settings](agent-and-model-settings)
 - [Mention](mention)
-- [Human in the loop](human-in-the-loop)
+- [Permission modes](permission-modes)

@@ -61,6 +61,6 @@ When your own backend answers, pass `usage` and `timing` in the `details` argume
 
 ## See also
 
-- [Model picker and context window](model-picker)
+- [Agent and model settings](agent-and-model-settings)
 - [Methods](methods)
 - [Events](events)
