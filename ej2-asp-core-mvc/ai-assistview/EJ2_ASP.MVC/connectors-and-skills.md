@@ -56,6 +56,6 @@ When [`AllowCustomConnectors`](https://help.syncfusion.com/cr/aspnetmvc-js2/Sync
 
 ## See also
 
-- [Agent modes and permission modes](agent-modes)
+- [Agent and model settings](agent-and-model-settings)
 - [Mention](mention)
-- [Human in the loop](human-in-the-loop)
+- [Permission modes](permission-modes)

@@ -362,6 +362,30 @@ The [ItemClicked](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.In
 {% endhighlight %}
 {% endtabs %}
 
+### Response feedback
+
+Response feedback lets users rate each response. The rating is kept on the prompt item and reported through an event.
+
+#### Enabling feedback
+
+The [`EnableFeedback`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_EnableFeedback) property (default `true`) shows like and dislike buttons on responses. A dislike lets the user pick reasons and add a comment.
+
+#### Stored feedback
+
+The rating is stored on the prompt item as `isResponseHelpful` (`true` for like, `false` for dislike), `feedbackReasons` (dislike only) and `feedbackComment`.
+
+#### Responding to feedback
+
+The [`ResponseFeedback`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ResponseFeedback) event fires when the user rates a response. `args.eventName` is `feedback`, and `args.payload` carries `messageId`, `threadId`, `value` (`positive`, `negative` or `null` when cleared), `reasons`, `reasonLabels` and `comment`.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/response-feedback/feedback/razor %}
+{% endhighlight %}
+{% endtabs %}
+
+![Answer Feedback](images/ai-assistview-answer-feedback.webp)
+
 ### Regenerate responses
 
 The AI AssistView allows users to `regenerate` responses to request a new response for the same prompt. The navigation buttons with `previous` and `next` buttons are rendered along with a response index indicator (e.g., `1 / 3`) allowing users to navigate between all regenerated responses for the prompt.
