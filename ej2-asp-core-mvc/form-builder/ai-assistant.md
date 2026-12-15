@@ -50,7 +50,7 @@ Use `aiAssistantSettings` to customize the AI Assistant interface. These setting
 
 The following example demonstrates how to configure suggested prompts to help users get started with common form creation requests:
 
-{% highlight c# %}
+{% highlight cshtml %}
 <ejs-form-builder id="form-builder-control" aiAssistantSettings="@(new AIAssistantSettings
 {
     Enable = true,
