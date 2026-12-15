@@ -1,0 +1,41 @@
+<div class='wrap'>
+    <textarea id="message" rows="5" placeholder="Type a message"></textarea>
+    @Html.EJS().EmojiPicker("element").FocusOnClose(false).Select("onEmojiSelect").Close("onEmojiClose").Render()
+</div>
+
+<script>
+    var caret = { start: 0, end: 0 };
+    var message = document.getElementById('message');
+
+    message.addEventListener('blur', function () {
+        caret.start = message.selectionStart;
+        caret.end = message.selectionEnd;
+    });
+
+    function onEmojiSelect(args) {
+        message.setRangeText(args.item.value, caret.start, caret.end, 'end');
+        caret.start = message.selectionEnd;
+        caret.end = message.selectionEnd;
+    }
+
+    function onEmojiClose() {
+        message.focus();
+    }
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+    }
+
+    #message {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+    }
+</style>

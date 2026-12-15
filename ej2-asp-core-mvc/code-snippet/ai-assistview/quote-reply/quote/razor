@@ -1,0 +1,21 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.setQuotedText('Select text in any response to quote it in your next prompt.');
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            var response = args.quote
+                ? 'You replied to: "' + args.quote + '"'
+                : 'Select a part of this response and choose the quote option to reply to it.';
+            assistObj.addPromptResponse(response);
+        }, 1000);
+    }
+</script>

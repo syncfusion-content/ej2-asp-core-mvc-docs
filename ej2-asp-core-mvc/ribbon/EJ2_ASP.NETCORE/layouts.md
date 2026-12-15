@@ -146,6 +146,63 @@ You can use the [enableGroupOverflow](https://help.syncfusion.com/cr/aspnetcore-
 
 ![ASP.NET Core Ribbon Control with group overflow popup](./images/ribbon-groupOverflow.jpg)
 
+### Defining overflow priority for items
+
+The [overflowPriority](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ribbon.RibbonItem.html#Syncfusion_EJ2_Ribbon_RibbonItem_OverflowPriority) property determines the order in which eligible Ribbon items move from the line into overflow as the available width decreases. It applies only in the Simplified layout when at least one group in the tab has `enableGroupOverflow` enabled. In this case, group-level `priority` does not determine item overflow order. If no group enables group overflow, `overflowPriority` is ignored and group-level `priority` determines the order in which groups move into overflow in the Simplified layout.
+
+Only items whose `displayOptions` is set to `Auto` or `Simplified | Overflow` can move into overflow. Items from groups with `enableGroupOverflow` move to that group's popup; items from other groups move to the tab's common overflow popup. See [Enabling group overflow popup](#enabling-group-overflow-popup) for details.
+
+The [RibbonOverflowPriority](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ribbon.RibbonOverflowPriority.html) enum defines five priority levels. Higher numeric values leave the Ribbon line first:
+
+| Priority | Numeric value | Overflow behavior |
+| --- | --- | --- |
+| `OverflowFirst` | `5` (default) | Moves into overflow first when space is limited. |
+| `Low` | `4` | Moves into overflow after all `OverflowFirst` items. |
+| `Medium` | `3` | Moves into overflow after all `Low` priority items. |
+| `High` | `2` | Moves into overflow after all `Medium` priority items. |
+| `Critical` | `1` | Stays on the Ribbon line as long as any non-critical item remains. |
+
+For items with the same priority value, the rightmost item moves into overflow first.
+
+If an invalid value (a non-integer or a number outside `1` to `5`) is assigned to `overflowPriority`, it is treated as `RibbonOverflowPriority.OverflowFirst`.
+
+Set `overflowPriority` on a Ribbon item inside a group's `collections`:
+
+```cshtml
+<e-ribbon-item type="Button" overflowPriority="High">
+    <e-ribbon-buttonsettings content="Undo" iconCss="e-icons e-undo"></e-ribbon-buttonsettings>
+</e-ribbon-item>
+```
+
+The `overflowPriority` property is defined on a Ribbon item and applies to every Ribbon item type.
+
+The following example configures a Simplified Ribbon with `enableGroupOverflow` enabled on its groups and assigns different `RibbonOverflowPriority` values (`Critical`, `High`, `Medium`, `Low`, and `OverflowFirst`) to items. As the Ribbon width decreases, `OverflowFirst` items move into overflow first, followed by `Low`, `Medium`, `High`, and finally `Critical` items.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/ribbon/layouts/overflowPriority/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
+#### How items move as the Ribbon narrows and widens
+
+As the Ribbon narrows, eligible items move into overflow in the order shown in the **Priority levels** table. `Critical` items remain on the line until all non-critical items have moved into overflow.
+
+After all non-critical items have moved to overflow and the Ribbon continues to shrink, it switches to the common overflow popup. The items in the group overflow popups move to the tab's common overflow popup, and `Critical` items begin moving into it.
+
+When the Ribbon widens after switching to the common overflow popup, `Critical` items return first. When the Ribbon reaches the width at which it switched, the group overflow popups are rebuilt before the remaining items return. The remaining items are then restored in reverse priority order: `High`, `Medium`, `Low`, and `OverflowFirst`. Items return only when there is enough space; among items with the same priority value, the leftmost returns first.
+
+#### Groups that do not set overflow priority
+
+When no item in a group has a non-default `overflowPriority` (all items are `OverflowFirst`), the group is treated as a default priority group. If `enableGroupOverflow` is enabled and no item from the group remains on the line, the group overflow button is removed. The last item and the items already in the group overflow popup move into the tab's common overflow popup.
+
+#### Overflow priority and group priority
+
+The `overflowPriority` property and the Ribbon Group `priority` property control different behaviors:
+
+- [RibbonItem.overflowPriority](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ribbon.RibbonItem.html#Syncfusion_EJ2_Ribbon_RibbonItem_OverflowPriority) is an item-level property that controls item overflow order in the Simplified layout when at least one group in the tab has group overflow enabled.
+- [RibbonGroup.priority](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Ribbon.RibbonGroup.html#Syncfusion_EJ2_Ribbon_RibbonGroup_Priority) is a group-level property that controls group collapse and expand order in the Classic layout and group overflow order in the Simplified layout when no group in the tab enables group overflow. `overflowPriority` takes over only when at least one group in the tab enables group overflow.
+
 ## Minimized state
 
 You can hide the Ribbon contents and display only the tab headers by double-clicking on the tab header. In minimized state, the Ribbon control expands to its normal state when click on the tab header.

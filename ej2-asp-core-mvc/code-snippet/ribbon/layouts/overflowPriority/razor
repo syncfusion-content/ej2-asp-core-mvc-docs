@@ -1,0 +1,179 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Ribbon
+@using Syncfusion.EJ2.Navigations
+
+@{
+    List<MenuItem> pasteOptions = new List<MenuItem>()
+    {
+        new MenuItem { Text = "Keep Source Formatting" },
+        new MenuItem { Text = "Merge Formatting" },
+        new MenuItem { Text = "Keep Text Only" }
+    };
+
+    var undoTooltip = new RibbonTooltipSettings { Title = "Undo", Content = "overflowPriority: Critical" };
+    var redoTooltip = new RibbonTooltipSettings { Title = "Redo", Content = "overflowPriority: High" };
+    var pasteTooltip = new RibbonTooltipSettings { Title = "Paste", Content = "overflowPriority: High" };
+    var cutTooltip = new RibbonTooltipSettings { Title = "Cut", Content = "overflowPriority: Low" };
+    var copyTooltip = new RibbonTooltipSettings { Title = "Copy", Content = "overflowPriority: OverflowFirst" };
+    var boldTooltip = new RibbonTooltipSettings { Title = "Bold", Content = "overflowPriority: Critical" };
+    var italicTooltip = new RibbonTooltipSettings { Title = "Italic", Content = "overflowPriority: Critical" };
+    var underlineTooltip = new RibbonTooltipSettings { Title = "Underline", Content = "overflowPriority: Medium" };
+    var decreaseIndentTooltip = new RibbonTooltipSettings { Title = "Decrease Indent", Content = "overflowPriority: Low" };
+    var increaseIndentTooltip = new RibbonTooltipSettings { Title = "Increase Indent", Content = "overflowPriority: OverflowFirst" };
+    var paragraphTooltip = new RibbonTooltipSettings { Title = "Paragraph", Content = "overflowPriority: Medium" };
+    var alignLeftTooltip = new RibbonTooltipSettings { Title = "Align Left", Content = "overflowPriority: High" };
+    var alignCenterTooltip = new RibbonTooltipSettings { Title = "Align Center", Content = "overflowPriority: Critical" };
+    var readModeTooltip = new RibbonTooltipSettings { Title = "Read Mode", Content = "overflowPriority: Low" };
+    var printLayoutTooltip = new RibbonTooltipSettings { Title = "Print Layout", Content = "overflowPriority: Medium" };
+    var zoomInTooltip = new RibbonTooltipSettings { Title = "Zoom In", Content = "overflowPriority: High" };
+    var zoomOutTooltip = new RibbonTooltipSettings { Title = "Zoom Out", Content = "overflowPriority: Critical" };
+    var findTooltip = new RibbonTooltipSettings { Title = "Find", Content = "overflowPriority: High" };
+    var replaceTooltip = new RibbonTooltipSettings { Title = "Replace", Content = "overflowPriority: Medium" };
+    var selectTooltip = new RibbonTooltipSettings { Title = "Select", Content = "overflowPriority: Low" };
+    var tableTooltip = new RibbonTooltipSettings { Title = "Table", Content = "overflowPriority: OverflowFirst" };
+    var newCommentTooltip = new RibbonTooltipSettings { Title = "New Comment", Content = "overflowPriority: Critical" };
+    var linkTooltip = new RibbonTooltipSettings { Title = "Link", Content = "overflowPriority: Medium" };
+}
+
+<div style="width: 800px;">
+    @Html.EJS().Ribbon("ribbon").ActiveLayout(RibbonLayout.Simplified).Tabs(tab =>
+    {
+        tab.Header("Home").Groups(group =>
+        {
+            group.Id("undo_group").Header("Undo").GroupIconCss("e-icons e-undo").Collections(collection =>
+            {
+                collection.Id("undo_col").Items(items =>
+                {
+                    items.Id("undo_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("Undo").IconCss("e-icons e-undo");
+                    }).RibbonTooltipSettings(undoTooltip).Add();
+                    items.Id("redo_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.High).ButtonSettings(button =>
+                    {
+                        button.Content("Redo").IconCss("e-icons e-redo");
+                    }).RibbonTooltipSettings(redoTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("clipboard_group").Header("Clipboard").EnableGroupOverflow(true).GroupIconCss("e-icons e-paste").Collections(collection =>
+            {
+                collection.Id("clipboard_col").Items(items =>
+                {
+                    items.Id("paste_btn").Type(RibbonItemType.SplitButton).OverflowPriority(RibbonOverflowPriority.High).SplitButtonSettings(button =>
+                    {
+                        button.Content("Paste").IconCss("e-icons e-paste").Items(pasteOptions);
+                    }).RibbonTooltipSettings(pasteTooltip).Add();
+                    items.Id("cut_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Low).ButtonSettings(button =>
+                    {
+                        button.Content("Cut").IconCss("e-icons e-cut");
+                    }).RibbonTooltipSettings(cutTooltip).Add();
+                    items.Id("copy_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.OverflowFirst).ButtonSettings(button =>
+                    {
+                        button.Content("Copy").IconCss("e-icons e-copy");
+                    }).RibbonTooltipSettings(copyTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("font_group").Header("Font").EnableGroupOverflow(true).GroupIconCss("e-icons e-bold").Collections(collection =>
+            {
+                collection.Id("font_col").Items(items =>
+                {
+                    items.Id("bold_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("Bold").IconCss("e-icons e-bold");
+                    }).RibbonTooltipSettings(boldTooltip).Add();
+                    items.Id("italic_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("Italic").IconCss("e-icons e-italic");
+                    }).RibbonTooltipSettings(italicTooltip).Add();
+                    items.Id("underline_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Medium).ButtonSettings(button =>
+                    {
+                        button.Content("Underline").IconCss("e-icons e-underline");
+                    }).RibbonTooltipSettings(underlineTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("paragraph_group").Header("Paragraph").GroupIconCss("e-icons e-align-center").Collections(collection =>
+            {
+                collection.Id("paragraph_col").Items(items =>
+                {
+                    items.Id("decrease_indent_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Low).ButtonSettings(button =>
+                    {
+                        button.Content("Decrease Indent").IconCss("e-icons e-decrease-indent");
+                    }).RibbonTooltipSettings(decreaseIndentTooltip).Add();
+                    items.Id("increase_indent_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.OverflowFirst).ButtonSettings(button =>
+                    {
+                        button.Content("Increase Indent").IconCss("e-icons e-increase-indent");
+                    }).RibbonTooltipSettings(increaseIndentTooltip).Add();
+                    items.Id("paragraph_mark_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Medium).ButtonSettings(button =>
+                    {
+                        button.Content("Paragraph").IconCss("e-icons e-paragraph");
+                    }).RibbonTooltipSettings(paragraphTooltip).Add();
+                    items.Id("align_left_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.High).ButtonSettings(button =>
+                    {
+                        button.Content("Align Left").IconCss("e-icons e-align-left");
+                    }).RibbonTooltipSettings(alignLeftTooltip).Add();
+                    items.Id("align_center_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("Align Center").IconCss("e-icons e-align-center");
+                    }).RibbonTooltipSettings(alignCenterTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("view_group").Header("View").GroupIconCss("e-icons e-print").Collections(collection =>
+            {
+                collection.Id("view_col").Items(items =>
+                {
+                    items.Id("read_mode_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Low).ButtonSettings(button =>
+                    {
+                        button.Content("Read Mode").IconCss("e-icons e-reading-view");
+                    }).RibbonTooltipSettings(readModeTooltip).Add();
+                    items.Id("print_layout_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Medium).ButtonSettings(button =>
+                    {
+                        button.Content("Print Layout").IconCss("e-icons e-print");
+                    }).RibbonTooltipSettings(printLayoutTooltip).Add();
+                    items.Id("zoom_in_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.High).ButtonSettings(button =>
+                    {
+                        button.Content("Zoom In").IconCss("e-icons e-zoom-in");
+                    }).RibbonTooltipSettings(zoomInTooltip).Add();
+                    items.Id("zoom_out_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("Zoom Out").IconCss("e-icons e-zoom-out");
+                    }).RibbonTooltipSettings(zoomOutTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("editing_overflow_group").Header("Editing").GroupIconCss("e-icons e-edit").Collections(collection =>
+            {
+                collection.Id("editing_overflow_col").Items(items =>
+                {
+                    items.Id("find_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.High).ButtonSettings(button =>
+                    {
+                        button.Content("Find").IconCss("e-icons e-search");
+                    }).RibbonTooltipSettings(findTooltip).Add();
+                    items.Id("replace_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Medium).ButtonSettings(button =>
+                    {
+                        button.Content("Replace").IconCss("e-icons e-replace");
+                    }).RibbonTooltipSettings(replaceTooltip).Add();
+                    items.Id("select_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Low).ButtonSettings(button =>
+                    {
+                        button.Content("Select").IconCss("e-icons e-mouse-pointer");
+                    }).RibbonTooltipSettings(selectTooltip).Add();
+                }).Add();
+            }).Add();
+            group.Id("insert_overflow_group").Header("Insert").GroupIconCss("e-icons e-table").Collections(collection =>
+            {
+                collection.Id("insert_overflow_col").Items(items =>
+                {
+                    items.Id("table_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.OverflowFirst).ButtonSettings(button =>
+                    {
+                        button.Content("Table").IconCss("e-icons e-table");
+                    }).RibbonTooltipSettings(tableTooltip).Add();
+                    items.Id("new_comment_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Critical).ButtonSettings(button =>
+                    {
+                        button.Content("New Comment").IconCss("e-icons e-comment-add");
+                    }).RibbonTooltipSettings(newCommentTooltip).Add();
+                    items.Id("link_btn").Type(RibbonItemType.Button).OverflowPriority(RibbonOverflowPriority.Medium).ButtonSettings(button =>
+                    {
+                        button.Content("Link").IconCss("e-icons e-link");
+                    }).RibbonTooltipSettings(linkTooltip).Add();
+                }).Add();
+            }).Add();
+        }).Add();
+    }).Render()
+</div>

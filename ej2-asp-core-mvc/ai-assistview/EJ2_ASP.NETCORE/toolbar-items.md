@@ -31,7 +31,7 @@ In the following example, AI AssistView component rendered with footer toolbar i
 
 ### Toolbar positioning
 
-You can use the `ToolbarPosition` property to customize footer toolbar position. It has two modes such as `Inline`, and `Bottom`. By default, the toolbarPosition is `Inline`.
+You can use the `ToolbarPosition` property to customize footer toolbar position. It has two modes such as `Inline`, and `Bottom`. By default, the toolbarPosition is `Bottom`.
 
 By settings toolbarPosition as `Bottom`, footer items will be rendered at the bottom with a dedicated footer area .
 
@@ -344,6 +344,30 @@ The [itemClicked](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.I
 {% include code-snippet/ai-assistview/toolbar-items/responseItemClick/tagHelper %}
 {% endhighlight %}
 {% endtabs %}
+
+### Response feedback
+
+Response feedback lets users rate each response. The rating is kept on the prompt item and reported through an event.
+
+#### Enabling feedback
+
+The [`enableFeedback`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_EnableFeedback) property (default `true`) shows like and dislike buttons on responses. A dislike lets the user pick reasons and add a comment.
+
+#### Stored feedback
+
+The rating is stored on the prompt item as `isResponseHelpful` (`true` for like, `false` for dislike), `feedbackReasons` (dislike only) and `feedbackComment`.
+
+#### Responding to feedback
+
+The [`responseFeedback`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ResponseFeedback) event fires when the user rates a response. `args.eventName` is `feedback`, and `args.payload` carries `messageId`, `threadId`, `value` (`positive`, `negative` or `null` when cleared), `reasons`, `reasonLabels` and `comment`.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/response-feedback/feedback/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
+![Answer Feedback](images/ai-assistview-answer-feedback.webp)
 
 ### Regenerate responses
 
