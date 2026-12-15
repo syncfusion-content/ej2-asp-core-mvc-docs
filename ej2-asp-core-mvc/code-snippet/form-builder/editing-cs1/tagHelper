@@ -1,0 +1,6 @@
+@page
+@model IndexModel
+@using Syncfusion.EJ2.FormBuilder
+
+<ejs-form-builder id="ai-form-builder-control" enableInlineEditing="true">
+</ejs-form-builder>
