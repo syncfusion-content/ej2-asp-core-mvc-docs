@@ -42,7 +42,7 @@ The [`budgetExceeded`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.
 
 ## Reading conversation usage
 
-The `getConversationUsage` method returns the usage of the open conversation as `inputTokens`, `outputTokens`, `totalTokens`, `cost` and `responses`. `cost` is `null` when a model of the conversation has no pricing.
+The `{getConversationUsage}` method returns the usage of the open conversation as `inputTokens`, `outputTokens`, `totalTokens`, `cost` and `responses`. `cost` is `null` when a model of the conversation has no pricing.
 
 ## Showing response metrics
 
@@ -50,7 +50,7 @@ The `getConversationUsage` method returns the usage of the open conversation as 
 
 ## Reporting usage and timing
 
-When your own backend answers, pass `usage` and `timing` in the `details` argument of `addPromptResponse` so the control can show metrics and count them in the conversation usage. `usage` has `inputTokens`, `cachedInputTokens`, `outputTokens` and `reasoningTokens`, and optionally `toolCalls` and `estimated`. `timing` has `durationMs`, `ttftMs` and `streamMs`, and optionally `waitMs`.
+When your own backend answers, pass `usage` and `timing` in the `details` argument of `{addPromptResponse}` so the control can show metrics and count them in the conversation usage. `usage` has `inputTokens`, `cachedInputTokens`, `outputTokens` and `reasoningTokens`, and optionally `toolCalls` and `estimated`. `timing` has `durationMs`, `ttftMs` and `streamMs`, and optionally `waitMs`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
