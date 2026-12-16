@@ -1,0 +1,37 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.FormBuilder
+
+@Html.EJS().FormBuilder("ai-form-builder-control").AiAssistantSettings(ai => ai
+        .Enable(true)
+        .Placeholder("Create a customer feedback form")
+        .PromptSuggestions(new[]
+        {
+            "Create a registration form",
+            "Add contact details and consent fields"
+        })).AiAssistantPromptRequest("onAIAssistantPromptRequest").Render()
+<script>
+    async function onAIAssistantPromptRequest(args) {
+        var element = document.getElementById('ai-form-builder-control');
+        var builder = element && element.ej2_instances[0];
+
+        if (!builder) {
+            console.error('The Form Builder instance is not available.');
+            return;
+        }
+
+        var response = await getAIResponse(args.prompt);
+
+        if (args.source === 'build') {
+            builder.schema = response;
+            builder.addAIPromptResponse('The form is updated.', true, true);
+        } else {
+            builder.setPreviewFormData(response);
+            builder.addAIPromptResponse('The form is filled.', true, true);
+        }
+    }
+
+    async function getAIResponse(prompt) {
+        // Implement this function using your AI service or API.
+        throw new Error('Implement this function using your AI service.');
+    }
+</script>

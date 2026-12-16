@@ -1,0 +1,6 @@
+@page
+@model IndexModel
+@using Syncfusion.EJ2.FormBuilder
+
+<ejs-form-builder id="ai-form-builder-control" designToolbarSettings="@(new DesignToolbarSettings { Orientation = ToolbarOrientation.Vertical, Position = ToolbarPosition.TopRight })">
+</ejs-form-builder>

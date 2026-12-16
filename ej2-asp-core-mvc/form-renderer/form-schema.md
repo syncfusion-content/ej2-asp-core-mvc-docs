@@ -16,9 +16,15 @@ The Form Renderer is a schema-driven component. Everything the form renders — 
 The Form Renderer is a schema-driven component. Everything the form renders — fields, layout, validation, conditional logic, and expression values — is declared in a single JSON object called the **form schema**, and that schema is passed to the component through the [schema](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.FormRenderer.FormRenderer.html#Syncfusion_EJ2_FormRenderer_FormRenderer_Schema) property.
 {% endif %}
 
-```html
-<ejs-form-renderer id="form-renderer-control" :schema="formSchema"></ejs-form-renderer>
-```
+{% if page.publishingplatform == "aspnet-core" %}
+{% highlight cshtml %}
+<ejs-formrenderer id="form-renderer-control" schema="Model.FormSchema"></ejs-formrenderer>
+{% endhighlight %}
+{% elsif page.publishingplatform == "aspnet-mvc" %}
+{% highlight cshtml %}
+@Html.EJS().FormRenderer("form-renderer-control").Schema(ViewData["formSchema"]).Render()
+{% endhighlight %}
+{% endif %}
 
 ## Creating the Form Schema Visually
 
@@ -141,6 +147,7 @@ Every entry in `properties` must declare a `widget` from the following table. Th
 | `signature` | `sign` | Hand-drawn signature pad. Stored as a base64 data URL. |
 | `imageEditor` | `image` | Image with crop / draw / annotate. Stored as a data URL. |
 | `fileUpload` | `file` | Single or multi file uploader. |
+| `matrix` | `matrix` | A table-like field that combines rows and columns of choices. The `matrixRows` array defines the questions and `matrixOptions` defines the answer columns. |
 | `staticHtml` | `string` | Renders an arbitrary HTML snippet from `defaultValue`. Does not produce a submission value. |
 | `richTextEditor` | `string` | Rich text editor. |
 | `dataGrid` | `grid` | Editable grid. Column definitions live under the field's `columns` array. |
@@ -155,6 +162,14 @@ Layout containers are **not** placed inside `properties`; they are placed inside
 | `table` | A grid of rows and columns. Each cell can contains own list of fields. |
 | `tabs` | A tab strip. Each tab holds its own list of fields. |
 | `card` | A boxed content area with title and subtitle. |
+| `dynamicPanel` | A repeatable group of fields. The `children` array defines the field template that is duplicated for each panel instance. |
+| `page` | A page node that contains fields and layout components for a wizard-style form. |
+
+## Create a form in wizard mode
+
+A wizard form is a page-based form that guides users through multiple steps. Set `settings.formType` to `wizard` and place page nodes in the schema's `layout` array.
+
+For a complete example that includes page titles, navigation buttons, a progress bar, a thank-you page, and restart behavior, see [Create a form in wizard mode](./how-to/create-wizard-form).
 
 ## Validations
 
