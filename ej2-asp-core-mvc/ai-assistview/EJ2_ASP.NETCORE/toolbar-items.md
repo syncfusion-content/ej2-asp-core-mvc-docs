@@ -18,12 +18,10 @@ By default, the footer toolbar renders the `send`, if attachment is enabled the 
 
 In the following example, AI AssistView component rendered with footer toolbar items such as `send` and `attachment` icons.
 
+
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/enable-attachments/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="FooterToolbar.cs" %}
-{% include code-snippet/ai-assistview/file-attachments/enable-attachments/enable-attachments.cs %}
+{% include code-snippet/ai-assistview/file-attachments/enable-attachments/tagHelper %}
 {% endhighlight %}
 {% endtabs %}
 
