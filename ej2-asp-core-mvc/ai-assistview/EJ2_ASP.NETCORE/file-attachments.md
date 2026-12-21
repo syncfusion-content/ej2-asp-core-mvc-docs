@@ -18,7 +18,7 @@ You can enable the attachment by using the `enableAttachments` property. By defa
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/enable-attachments/razor %}
+{% include code-snippet/ai-assistview/file-attachments/enable-attachments/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/enable-attachments/enable-attachments.cs %}
@@ -37,7 +37,7 @@ You can use the `saveUrl` and `removeUrl` property to add the save and remove th
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/save-remove-url/razor %}
+{% include code-snippet/ai-assistview/file-attachments/save-remove-url/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/save-remove-url/save-remove-url.cs %}
@@ -52,7 +52,7 @@ You can use the `allowedFileTypes` property to upload the specific file types in
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/file-type/razor %}
+{% include code-snippet/ai-assistview/file-attachments/file-type/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/file-type/file-type.cs %}
@@ -67,7 +67,7 @@ You can use the  `maxFileSize` property to allowed a maximum file size of the u
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/file-size/razor %}
+{% include code-snippet/ai-assistview/file-attachments/file-size/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/file-size/file-size.cs %}
@@ -81,7 +81,7 @@ Restrict how many files can be attached at once using `maximumCount` property. T
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/maximumCount/razor %}
+{% include code-snippet/ai-assistview/file-attachments/maximumCount/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="MaximumCount.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/maximumCount/maximumCount.cs %}

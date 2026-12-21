@@ -14,8 +14,11 @@
         }
     };
     var promptsJson = JsonSerializer.Serialize(promptsData);
-    var defaultSuggestions = new string[] { "What tools or apps can help me prioritize tasks?", "How do I manage multiple projects effectively?" };
-}
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new() { Label = "Prioritize tasks", Prompt = "What tools or apps can help me prioritize tasks?" },
+        new() { Label = "Manage projects", Prompt = "How do I manage multiple projects effectively?" }
+    };
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <ejs-aiassistview id="aiAssistView" prompts="@promptsData" promptSuggestions="@defaultSuggestions" promptRequest="onPromptRequest" created="onCreated">
