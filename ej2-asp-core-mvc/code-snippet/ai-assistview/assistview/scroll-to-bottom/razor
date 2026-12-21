@@ -13,7 +13,11 @@
             response = "<div>Here are best practices for managing multiple projects:<ul><li><strong>Use a centralized dashboard:</strong> Track all projects in one place.</li><li><strong>Set clear milestones:</strong> Break down each project into manageable phases.</li><li><strong>Prioritize tasks:</strong> Focus on high-impact items first.</li><li><strong>Delegate effectively:</strong> Assign tasks to team members based on skills.</li><li><strong>Regular reviews:</strong> Conduct weekly or bi-weekly project status meetings.</li></ul></div>"
         }
     };
-    var defaultSuggestions = new string[] { "What tools or apps can help me prioritize tasks?", "How do I manage multiple projects effectively?" };
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new() { Label = "Prioritize tasks", Prompt = "What tools or apps can help me prioritize tasks?" },
+        new() { Label = "Manage projects", Prompt = "How do I manage multiple projects effectively?" }
+    };
     var promptsJson = @Html.Raw(JsonConvert.SerializeObject(promptsData));
 }
 
