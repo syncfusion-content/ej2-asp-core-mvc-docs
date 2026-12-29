@@ -1,0 +1,19 @@
+<div class='wrap'>
+    <h4>Add an emoji</h4>
+    <button id="trigger" class="e-btn">Open emoji list</button>
+    @Html.EJS().EmojiPicker("element").ShowButton(false).RelateTo("#trigger").Render()
+</div>
+
+<script>
+    document.getElementById('trigger').addEventListener('click', function () {
+        document.getElementById('element').ej2_instances[0].toggle();
+    });
+</script>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

@@ -1,0 +1,21 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<button id="scrollBtn" class="e-btn" onclick="onScrollClick()">Scroll to bottom</button>
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onScrollClick() {
+        assistObj.scrollToBottom();
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('For real-time prompt processing, connect the AI AssistView control to your preferred AI service.');
+        }, 1000);
+    }
+</script>

@@ -1,0 +1,19 @@
+<div class='wrap'>
+    <h4>Choose an item</h4>
+    @Html.EJS().EmojiPicker("element").Items(items =>
+    {
+        items.Value("🍕").Name("Pizza").Keywords(new string[] { "food", "slice" }).GroupBy("Food & Drink").Add();
+        items.Value("🍣").Name("Sushi").Keywords(new string[] { "fish", "rice" }).GroupBy("Food & Drink").Add();
+        items.Value("🚀").Name("Rocket").Keywords(new string[] { "launch", "space" }).GroupBy("Travel & Places").Add();
+        items.Value("💼").Name("Briefcase").Keywords(new string[] { "work", "office" }).GroupBy("Work").Add();
+        items.Value("☕").Name("Coffee").Keywords(new string[] { "drink", "cup" }).GroupBy("Work").Add();
+    }).Render()
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

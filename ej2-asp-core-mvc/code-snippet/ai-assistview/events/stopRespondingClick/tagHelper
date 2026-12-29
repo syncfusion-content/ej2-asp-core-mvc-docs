@@ -1,0 +1,21 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated" stopRespondingClick="onStopResponding"></ejs-aiassistview>
+</div>
+<div id="status"></div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(() => {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onStopResponding(args) {
+        document.getElementById('status').innerText = 'stopRespondingClick: ' + args.prompt;
+    }
+</script>

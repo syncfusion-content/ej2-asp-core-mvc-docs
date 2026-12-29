@@ -66,6 +66,17 @@ The following keyboard shortcuts are supported by the AI AssistView control.
 | <kbd>Enter / Space</kbd> | Select the focused item or activate the selected option. |
 | <kbd>Home</kbd> | Moves focus to the first toolbar element. |
 | <kbd>End</kbd> | Moves focus to the last toolbar element. |
+<b>AI AssistView Prompt input</b>||
+| <kbd>Enter</kbd> | Sends the prompt. |
+| <kbd>Shift + Enter</kbd> | Inserts a new line. |
+| <kbd>Up Arrow</kbd> | Recalls the previous prompt when the input is empty, or when the caret is at the start of a recalled prompt. |
+| <kbd>Down Arrow</kbd> | Moves to the next recalled prompt when the caret is at the end of a recalled prompt. Going past the newest prompt restores the draft. |
+| <kbd>Escape</kbd> | Cancels the running response. |
+<b>AI AssistView Suggestion popup and menus</b>||
+| <kbd>Up Arrow</kbd> / <kbd>Down Arrow</kbd> | Moves the selection through the items. |
+| <kbd>Enter</kbd> / <kbd>Tab</kbd> | Picks the highlighted item in the prompt input popup. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves focus to the first or last menu item. |
+| <kbd>Escape</kbd> | Closes the popup or menu and returns focus to its anchor. |
 
 ## Ensuring accessibility
 

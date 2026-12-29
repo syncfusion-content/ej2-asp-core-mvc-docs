@@ -1,0 +1,20 @@
+<div class='wrap'>
+    <h4>Quick reactions</h4>
+    @Html.EJS().EmojiPicker("element").Items(items =>
+    {
+        items.Value("👍").Name("Thumbs up").Add();
+        items.Value("👎").Name("Thumbs down").Add();
+        items.Value("❤️").Name("Red heart").Add();
+        items.Value("😂").Name("Face with tears of joy").Add();
+        items.Value("😮").Name("Face with open mouth").Add();
+        items.Value("😢").Name("Crying face").Add();
+    }).Render()
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>

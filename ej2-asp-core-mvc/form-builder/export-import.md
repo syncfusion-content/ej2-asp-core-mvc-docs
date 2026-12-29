@@ -18,7 +18,7 @@ You can export the generated form schema by clicking the **Export** button in th
 
 You can use the exported schema in the Form Renderer control to render the same form at runtime.
 
-## Disabling the export
+### Disabling the export
 
 {% if page.publishingplatform == "aspnet-mvc" %}
 
@@ -60,6 +60,50 @@ The output will appear as follows:
 ![Disabling the export](./images/form-builder-export.png)
 
 ## Import form schema
+
+A form schema can be imported into the Form Builder component using the **Import** button in the top toolbar. This feature allows users to load a complete form schema, reuse previously exported schemas, and modify them as needed.
+
+![Import schema dialog](./images/form-builder-import-schema.png)
+
+The import process validates the schema before applying it to the Form Builder. If the JSON is invalid or the schema is unsupported, the import is rejected, and the existing form remains unchanged.
+
+{% if page.publishingplatform == "aspnet-mvc" %}
+File upload is disabled by default. Set `EnableFileUploadImport` to `true` to enable the upload option.
+{% elsif page.publishingplatform == "aspnet-core" %}
+File upload is disabled by default. Set `enableFileUploadImport` to `true` to enable the upload option.
+{% endif %}
+
+{% if page.publishingplatform == "aspnet-mvc" %}
+
+{% tabs %}
+
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/form-builder/import-cs1/razor %}
+{% endhighlight %}
+
+{% highlight c# tabtitle="FormBuilderController.cs" %}
+{% include code-snippet/form-builder/import-cs1/controller.cs %}
+{% endhighlight %}
+
+{% endtabs %}
+
+{% elsif page.publishingplatform == "aspnet-core" %}
+
+{% tabs %}
+
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/form-builder/import-cs1/tagHelper %}
+{% endhighlight %}
+
+{% highlight c# tabtitle="ExportImport.cs" %}
+{% include code-snippet/form-builder/import-cs1/controller.cs %}
+{% endhighlight %}
+
+{% endtabs %}
+
+{% endif %}
+
+### Setting form schema programmatically
 
 {% if page.publishingplatform == "aspnet-mvc" %}
 
@@ -103,4 +147,4 @@ The following example shows how to import a schema object to the Form Builder.
 
 {% endif %}
 
-![Import from schema](./images/form-builder-import-schema.png)
+![Import schema property](./images/form-builder-schema-import.png)

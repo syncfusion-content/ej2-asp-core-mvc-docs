@@ -2,7 +2,11 @@
 @using Newtonsoft.Json
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new() { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new() { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
 
     var prompts = new[]
     {
@@ -10,7 +14,8 @@
         new { prompt = "How can I improve my time management skills?", response = "To improve time management skills, try setting clear goals, using a planner or digital tools, prioritizing tasks, breaking tasks into smaller steps, and minimizing distractions. Regularly review and adjust your approach for better efficiency.", suggestionData = new List<string>  { } }
     };
 
-    var promptsJson = @Html.Raw(JsonConvert.SerializeObject(prompts));
+    var promptsJson = JsonSerializer.Serialize(prompts);
+
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">

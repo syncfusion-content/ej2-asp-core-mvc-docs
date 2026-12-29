@@ -14,11 +14,11 @@ The `Attachment` support in AI AssistView specifies user to include file attachm
 
 ## Enable attachment
 
-You can enable the attachment by using the `enableAttachments` property. By default, it is set to `false`.
+You can enable the attachment by using the `enableAttachments` property. By default, it is set to `true`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/enable-attachments/razor %}
+{% include code-snippet/ai-assistview/file-attachments/enable-attachments/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/enable-attachments/enable-attachments.cs %}
@@ -37,7 +37,7 @@ You can use the `saveUrl` and `removeUrl` property to add the save and remove th
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/save-remove-url/razor %}
+{% include code-snippet/ai-assistview/file-attachments/save-remove-url/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/save-remove-url/save-remove-url.cs %}
@@ -48,11 +48,11 @@ You can use the `saveUrl` and `removeUrl` property to add the save and remove th
 
 ### Setting file type
 
-You can use the `allowedFileType` property to upload the specific file types in the attachment.
+You can use the `allowedFileTypes` property to upload the specific file types in the attachment.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/file-type/razor %}
+{% include code-snippet/ai-assistview/file-attachments/file-type/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/file-type/file-type.cs %}
@@ -63,11 +63,11 @@ You can use the `allowedFileType` property to upload the specific file types in 
 
 ### Setting file size
 
-You can use the  `maxFileSize` property to allowed a maximum file size of the upload file in the AI AssistView. By default, it is set to `2000000` bytes.
+You can use the  `maxFileSize` property to allowed a maximum file size of the upload file in the AI AssistView. By default, it is set to `20971520` bytes.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/file-size/razor %}
+{% include code-snippet/ai-assistview/file-attachments/file-size/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="BannerTemplate.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/file-size/file-size.cs %}
@@ -77,11 +77,11 @@ You can use the  `maxFileSize` property to allowed a maximum file size of the u
 ![FileSize](images/file-size.png)
 
 ### Setting maximum count
-Restrict how many files can be attached at once using `maximumCount` property. The default value is `10`. If users select more than the allowed count, the maximum count reached error will be displayed.
+Restrict how many files can be attached at once using `maximumCount` property. The default value is `5`. If users select more than the allowed count, the maximum count reached error will be displayed.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/ai-assistview/file-attachments/maximumCount/razor %}
+{% include code-snippet/ai-assistview/file-attachments/maximumCount/tagHelper %}
 {% endhighlight %}
 {% highlight c# tabtitle="MaximumCount.cs" %}
 {% include code-snippet/ai-assistview/file-attachments/maximumCount/maximumCount.cs %}

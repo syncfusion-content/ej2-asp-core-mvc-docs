@@ -3,7 +3,7 @@
 
 @{
     var markdownData = new[]
-    {
+     {
         new {
             prompt = "What is Markdown?",
             response = "# Markdown Guide\n\nMarkdown is a lightweight markup language:\n\n- **Headers:** Use `#`, `##`, `###`\n- **Bold:** `**text**` for bold\n- **Italic:** `*text*` for italic\n- **Code:** Triple backticks for code blocks\n- **Lists:** Use `-` for bullet points\n\nIt\'s simple and perfect for documentation.",
@@ -15,9 +15,13 @@
             suggestions = new string[] {"What is Markdown?", "Show code block example"}
         }
     };
+    var promptsJson = JsonSerializer.Serialize(markdownData);
+    var markdownSuggestionTexts = new[] { "What is Markdown?", "How do I use bold?", "Show code block example" };
+    var markdownSuggestions = markdownSuggestionTexts
+        .Select(suggestion => new StarterPrompt { Label = suggestion, Prompt = suggestion })
+        .ToList();
+    var markdownSuggestionsJson = JsonSerializer.Serialize(markdownSuggestionTexts);
 
-    var markdownSuggestions = new string[] { "What is Markdown?", "How do I use bold?", "Show code block example" };
-    var promptsJson = @Html.Raw(JsonConvert.SerializeObject(markdownData));
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
@@ -26,6 +30,7 @@
 
 <script>
     var assistObj;
+     var markdownSuggestions = @Html.Raw(markdownSuggestionsJson);
     var prompts = @Html.Raw(promptsJson);
     function onCreated() {
         assistObj = this;

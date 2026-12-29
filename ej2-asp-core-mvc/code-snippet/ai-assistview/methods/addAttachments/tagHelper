@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="addAttachmentsBtn" onclick="onAddAttachments()">Add Attachments</button>
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated" enableAttachments="true"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(() => {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onAddAttachments() {
+        assistObj.addAttachments([new File(['Sample content'], 'sample.txt', { type: 'text/plain' })]);
+    }
+</script>
+
+<style>
+    #addAttachmentsBtn {
+        margin-bottom: 10px;
+    }
+</style>

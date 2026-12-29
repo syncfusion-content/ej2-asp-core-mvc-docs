@@ -2,7 +2,7 @@
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
     <ejs-aiassistview id="aiAssistView" enableAttachments="true" promptRequest="onPromptRequest" created="onCreated">
-        <e-aiassistview-attachmentsettings saveUrl=@Url.Content("https://services.syncfusion.com/aspnet/production/api/FileUploader/Save") removeUrl=@Url.Content("https://services.syncfusion.com/aspnet/production/api/FileUploader/Remove") allowedFileType=".png"></e-aiassistview-attachmentsettings>
+        <e-aiassistview-attachmentsettings saveUrl=@Url.Content("https://services.syncfusion.com/aspnet/production/api/FileUploader/Save") removeUrl=@Url.Content("https://services.syncfusion.com/aspnet/production/api/FileUploader/Remove") allowedFileTypes=".png"></e-aiassistview-attachmentsettings>
     </ejs-aiassistview>
 </div>
 

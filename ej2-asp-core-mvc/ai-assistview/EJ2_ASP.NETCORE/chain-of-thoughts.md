@@ -153,3 +153,25 @@ The template context for each stage item exposes:
 {% endtabs %}
 
 ![Thinking Item Template](images/thinking-item-template.png)
+
+## Showing tool calls
+
+[`showToolCalls`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ShowToolCalls) (default `true`) shows tool calls as cards in the response. [`executeTool`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ExecuteTool) runs a function of the [`tools`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_Tools) property inside the running response, from `promptRequest`. A tool with `permission: 'ask'` shows an approval card; the user can approve or deny the call. The [`toolApproval`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ToolApproval) event is raised for approval decisions.
+
+[`allowToolArgumentEditing`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_AllowToolArgumentEditing) (default `true`) lets users edit the arguments of a tool call before approving it.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/plans-checkpoints/tool-calls/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
+## Tool UI and result templates
+
+[`registerToolUI`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_RegisterToolUI) registers a `ToolUIConfig` with `toolName`, `template` and an optional `handler` called after the tool is rendered, with the container and arguments. [`toolResultTemplates`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_ToolResultTemplates) customizes the rendering of tool results, keyed by `connector.tool`; the template receives `part`, `message` and `result`.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/plans-checkpoints/result-templates/tagHelper %}
+{% endhighlight %}
+{% endtabs %}

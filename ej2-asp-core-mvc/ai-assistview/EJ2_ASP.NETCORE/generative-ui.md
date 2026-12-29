@@ -137,6 +137,20 @@ The following example demonstrates how to connect your AI service to generate an
 </script>
 ```
 
+## Handling generated interface actions
+
+The [`uiAction`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_UiAction) event fires when the user chooses an action of a generated card or form; `args.messageId`, `args.uiId`, `args.type`, `args.actionId` and `args.values` describe the choice, and setting `args.cancel` to `true` keeps the action from being sent to the assistant.
+
+## Custom generated interface renderers
+
+The [`uiTemplates`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.InteractiveChat.AIAssistView.html#Syncfusion_EJ2_InteractiveChat_AIAssistView_UiTemplates) property renders generated interfaces of your own types, keyed by the interface type. Buttons in the template with `data-assist-action="ui-action"` and `data-action="<id>"` answer the interface.
+
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
+{% include code-snippet/ai-assistview/human-in-the-loop/approval/tagHelper %}
+{% endhighlight %}
+{% endtabs %}
+
 ## See Also
 
 * [About response blocks](./chain-of-thoughts.md)

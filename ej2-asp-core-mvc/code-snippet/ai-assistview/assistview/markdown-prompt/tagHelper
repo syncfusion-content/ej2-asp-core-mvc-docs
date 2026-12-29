@@ -2,8 +2,8 @@
 @using System.Text.Json;
 
 @{
-   var markdownData = new[]
-    {
+    var markdownData = new[]
+     {
         new {
             prompt = "What is Markdown?",
             response = "# Markdown Guide\n\nMarkdown is a lightweight markup language:\n\n- **Headers:** Use `#`, `##`, `###`\n- **Bold:** `**text**` for bold\n- **Italic:** `*text*` for italic\n- **Code:** Triple backticks for code blocks\n- **Lists:** Use `-` for bullet points\n\nIt\'s simple and perfect for documentation.",
@@ -16,17 +16,22 @@
         }
     };
     var promptsJson = JsonSerializer.Serialize(markdownData);
-    var markdownSuggestions = new string[] { "What is Markdown?", "How do I use bold?", "Show code block example" };
+    var markdownSuggestionTexts = new[] { "What is Markdown?", "How do I use bold?", "Show code block example" };
+    var markdownSuggestions = markdownSuggestionTexts
+        .Select(suggestion => new StarterPrompt { Label = suggestion, Prompt = suggestion })
+        .ToList();
+    var markdownSuggestionsJson = JsonSerializer.Serialize(markdownSuggestionTexts);
 
 }
 
-<div class="aiassist-container" style="height: 350px; width: 650px;">
+<div class="aiassist-container" style="height: 550px; width: 650px;">
     <ejs-aiassistview id="aiAssistView" prompts="@markdownData" promptSuggestions="@markdownSuggestions" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
     var assistObj;
     var prompts = @Html.Raw(promptsJson);
+    var markdownSuggestions = @Html.Raw(markdownSuggestionsJson);
     function onCreated() {
         assistObj = this;
     }
@@ -40,7 +45,7 @@
             } else {
                 assistObj.addPromptResponse(defaultResponse);
                 assistObj.promptSuggestions = markdownSuggestions;
-            }    
+            }
         }, 2000);
     }
 </script>

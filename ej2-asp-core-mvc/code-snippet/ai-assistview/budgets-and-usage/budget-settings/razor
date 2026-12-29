@@ -1,0 +1,30 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    @Html.EJS().AIAssistView("aiAssistView").SelectedModel("deep").BudgetSettings(new AIAssistViewBudgetSettings()
+    {
+        MaxResponseTokens = 2000,
+        MaxConversationTokens = 20000,
+        MaxConversationCost = 0.5,
+        WarnAt = 0.8,
+        Currency = "$"
+    }).PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.models = [
+            { id: "deep", name: "Deep model", contextWindow: 128000, pricing: { input: 2, output: 8 } }
+        ];
+        assistObj.addEventListener("budgetExceeded", function (args) {
+            console.log(args.payload.scope + " " + args.payload.kind + ": " + args.payload.used + " / " + args.payload.limit);
+        });
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse("This is a mocked response. Connect the AI AssistView control to your AI service to get real responses.");
+        }, 1000);
+    }
+</script>
