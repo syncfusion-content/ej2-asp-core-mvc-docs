@@ -17,6 +17,8 @@ AI Coding Assistant:
 * **The SyncfusionAspNetCoreAssistant MCP Server**
   Processes advanced prompts and returns tailored code suggestions via [MCP-compatible clients](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro).
 
+The remote HTTPS connection provides `search_docs`, `get_upgrade_versions`, `get_upgrade_guide`, `get_license_key`, `start_trial`, and the `/upgrade_syncfusion` guided prompt. The local STDIO package provides `search_docs`.
+
 ## Getting Started
 
 To use the AI Coding Assistant, you need:
