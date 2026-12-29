@@ -1,0 +1,17 @@
+<div class='wrap'>
+    <h4>Choose an emoji</h4>
+    @Html.EJS().EmojiPicker("element").IconCss("e-icons custom-smile").Render()
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+
+    .e-icons.custom-smile::before {
+        content: "\1F642";
+        font-size: 22px;
+    }
+</style>

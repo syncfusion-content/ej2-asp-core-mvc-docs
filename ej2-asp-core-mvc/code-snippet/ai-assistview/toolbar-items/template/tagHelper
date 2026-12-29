@@ -12,9 +12,9 @@
         assistObj = this;
         var splitBtnObj = new ej.splitbuttons.DropDownButton({
             items: [
-                { text: 'हिंदी' },
-                { text: 'தமிழ்' },
-                { text: 'తెలుగు' }
+                { text: 'French' },
+                { text: 'Spanish' },
+                { text: 'Chinese' }
             ],
             content: 'English',
             iconCss: 'e-icons e-translate',

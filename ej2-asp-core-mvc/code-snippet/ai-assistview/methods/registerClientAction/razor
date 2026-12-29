@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <button id="registerClientActionBtn" onclick="onRegisterClientAction()">Register Client Action</button>
+    @Html.EJS().AIAssistView("aiAssistView").PromptRequest("onPromptRequest").Created("onCreated").Render()
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+    }
+    function onPromptRequest(args) {
+        setTimeout(function () {
+            assistObj.addPromptResponse('This is a local sample response.');
+        }, 1000);
+    }
+    function onRegisterClientAction() {
+        var unregister = assistObj.registerClientAction('showAlert', function (args) { alert('Action called'); }, { description: 'Shows an alert' });
+    }
+</script>
+
+<style>
+    #registerClientActionBtn {
+        margin-bottom: 10px;
+    }
+</style>

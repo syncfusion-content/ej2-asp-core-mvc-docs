@@ -1,7 +1,11 @@
 @using System.Text.Json;
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new() { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new() { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
 
     var prompts = new[]
     {

@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.InteractiveChat;
+
+<div class="aiassist-container" style="height: 350px; width: 650px;">
+    <ejs-aiassistview id="aiAssistView" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+</div>
+
+<script>
+    var assistObj;
+    function onCreated() {
+        assistObj = this;
+        assistObj.agents = [
+            { id: 'planner', name: 'Planner', description: 'Breaks the request into steps', glyph: 'PL', color: '#6750a4' },
+            { id: 'writer', name: 'Writer', description: 'Writes the answer' }
+        ];
+        assistObj.addEventListener('agentActivity', function (args) {
+            console.log(args.eventName, args.payload);
+        });
+    }
+    function onPromptRequest(args) {
+        var writer = args.responseWriter;
+        writer.setResponseAgent('planner');
+        setTimeout(function () {
+            writer.handoffTo('writer', 'The plan is ready');
+            writer.addPromptResponse('Here is the written answer based on the plan.');
+        }, 1500);
+    }
+</script>

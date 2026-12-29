@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.FormBuilder
+
+<div class="control-section">
+    @Html.EJS().FormBuilder("ai-form-builder-control").DesignToolbarSettings(
+    new DesignToolbarSettings { Orientation = ToolbarOrientation.Vertical, Position = ToolbarPosition.TopRight}).Render()
+</div>

@@ -1,0 +1,20 @@
+<div class='wrap'>
+    <h4>Choose an item</h4>
+    <ejs-emojipicker id="element">
+        <e-emojipicker-items>
+            <e-emojipicker-item value="🍕" name="Pizza" groupBy="Food & Drink"></e-emojipicker-item>
+            <e-emojipicker-item value="🍣" name="Sushi" groupBy="Food & Drink"></e-emojipicker-item>
+            <e-emojipicker-item value="🚀" name="Rocket" groupBy="Travel & Places"></e-emojipicker-item>
+            <e-emojipicker-item value="💼" name="Briefcase" groupBy="Work"></e-emojipicker-item>
+            <e-emojipicker-item value="☕" name="Coffee" groupBy="Work"></e-emojipicker-item>
+        </e-emojipicker-items>
+    </ejs-emojipicker>
+</div>
+
+<style>
+    .wrap {
+        margin: 0 auto;
+        width: 300px;
+        text-align: center;
+    }
+</style>
