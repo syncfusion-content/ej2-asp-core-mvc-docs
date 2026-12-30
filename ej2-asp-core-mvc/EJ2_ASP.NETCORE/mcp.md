@@ -17,9 +17,10 @@ These tools speed up development and reinforce best practices for Syncfusion com
 **Connection options**
 
 - **Remote HTTPS:** Connects to the hosted Syncfusion MCP Server through a Streamable HTTP endpoint.
-- **STDIO:** Runs the [Syncfusion.AspNetCore.MCP](https://www.nuget.org/packages/Syncfusion.AspNetCore.MCP) NuGet package locally through the MCP client configuration.
+- **STDIO:** Runs the platform MCP Server locally through the MCP client configuration.
 
 The remote HTTPS connection provides documentation search, package upgrade planning, upgrade guides, license management, and the guided upgrade prompt. The STDIO connection provides documentation search.
+
 
 ## Key Benefits
 
@@ -35,18 +36,14 @@ Before beginning, ensure the following prerequisites are met:
 
 - Microsoft [.NET SDK 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) or later
 - A **compatible MCP client** (VS Code, Syncfusion<sup style="font-size:70%">&reg;</sup> BoldCreate, Cursor, JetBrains, etc.)
-- An active [Syncfusion<sup style="font-size:70%">&reg;</sup> API key](https://www.syncfusion.com/account/api-key)
+- An active [Syncfusion<sup style="font-size:70%">&reg;</sup> API key](https://www.syncfusion.com/account/api-key) (required for the STDIO connection)
 - An **ASP.NET Core application** (existing or new); see [Quick Start](https://ej2.syncfusion.com/aspnetcore/documentation/getting-started/razor-pages)
 - An active Syncfusion<sup style="font-size:70%">&reg;</sup> license (any of the following):
   - [Commercial License](https://www.syncfusion.com/sales/pricing)  
   - [Free Community License](https://www.syncfusion.com/products/communitylicense)  
   - [Free Trial](https://www.syncfusion.com/account/manage-trials/start-trials)
 
-For the remote HTTPS connection, supported MCP clients provide browser-based OAuth sign-in. A Syncfusion API key is used for CI or headless agent access.
-
-For the STDIO connection, the .NET SDK and an active [Syncfusion<sup style="font-size:70%">&reg;</sup> API key](https://www.syncfusion.com/account/api-key) are required.
-
-### Getting Your API Key for STDIO
+### Getting Your API Key
 
 Generate the Syncfusion<sup style="font-size:70%">&reg;</sup> API key from the [API Key page](https://www.syncfusion.com/account/api-key) and store it in a `.txt` or `.key` file. The saved file will be referenced in the MCP configuration:
 
@@ -62,15 +59,15 @@ Generate the Syncfusion<sup style="font-size:70%">&reg;</sup> API key from the [
 
 #### Remote HTTPS connection
 
-Create a configuration file in your project folder to connect to the hosted server. The tabs below show the configuration for each supported MCP client.
+Create a configuration file in your project folder to connect to the hosted server.
 
 {% tabs %}
 {% highlight bash tabtitle="VS Code" %}
 
-// Create a `.vscode/mcp.json` file in your workspace:
+// Create a .vscode/mcp.json file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-aspnetcore-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -81,10 +78,10 @@ Create a configuration file in your project folder to connect to the hosted serv
 {% endhighlight %}
 {% highlight bash tabtitle="BoldCreate" %}
 
-// Create a `.boldcreate/mcp.json` file in your workspace:
+// Create a .boldcreate/mcp.json file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-aspnetcore-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -92,12 +89,10 @@ Create a configuration file in your project folder to connect to the hosted serv
   }
 }
 
-// After creating the file, click Start in the inline action to install the server.
-
 {% endhighlight %}
 {% highlight bash tabtitle="Cursor" %}
 
-// Create a `.cursor/mcp.json` file in your workspace:
+// Create a .cursor/mcp.json file in your project:
 
 {
   "mcpServers": {
@@ -110,8 +105,6 @@ Create a configuration file in your project folder to connect to the hosted serv
 {% endhighlight %}
 {% highlight bash tabtitle="JetBrains" %}
 
-// Open AI Assistant chat, type /, and select Add Command.
-// Click ➕ Add on the MCP settings page.
 // Choose HTTP and enter the hosted MCP Server URL:
 
 {
@@ -122,8 +115,6 @@ Create a configuration file in your project folder to connect to the hosted serv
   }
 }
 
-// Click OK, then click Apply. The server starts and shows Connected status.
-
 {% endhighlight %}
 {% endtabs %}
 
@@ -131,7 +122,7 @@ The remote server uses OAuth sign-in for supported MCP clients. The client opens
 
 #### STDIO connection
 
-Create a configuration file in your project folder to install the local server for your workspace. **Replace `YOUR_API_KEY_FILE_PATH` with the path to your API key file.** The tabs below show a working configuration for each supported MCP client.
+Create a configuration file in your project folder to install the server for your workspace. **Replace `YOUR_API_KEY_FILE_PATH` with the path to your API key file.** The tabs below show a working configuration for each supported MCP client.
 
 **For .NET 10 / .NET 11** :
 
@@ -141,7 +132,7 @@ Create a configuration file in your project folder to install the local server f
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-aspnetcore-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -158,7 +149,7 @@ Create a configuration file in your project folder to install the local server f
 {% endhighlight %}
 {% highlight bash tabtitle="BoldCreate" %}
 
-// Create a `.boldcreate/mcp.json` file in your workspace:
+// For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
   "mcpServers": {
@@ -238,7 +229,7 @@ You can install the Syncfusion ASP.NET Core MCP server as a local tool without a
 
     ````json
     {
-      "servers": {
+      "mcpServers": {
         "sf-aspnetcore-mcp": {
           "type": "stdio",
           "command": "dotnet",
@@ -261,7 +252,7 @@ The remote HTTPS connection provides the following tools and prompt:
 
 | Name | Type | Description |
 |---|---|---|
-| `search_docs` | Tool | Searches official documentation, API references, and samples for component guidance and troubleshooting. |
+| `search_docs` | Tool | Searches official ASP.NET Core documentation, API references, and samples for component guidance and troubleshooting. |
 | `get_upgrade_versions` | Tool | Detects the project's Syncfusion package versions and identifies valid upgrade targets and the steps required to reach them. |
 | `get_upgrade_guide` | Tool | Reviews features, fixes, and breaking changes between two versions, filtered for the components used in the project. |
 | `get_license_key` | Tool | Checks the signed-in user's Syncfusion license for the packages used in the project and provides a secure activation reference. |
@@ -272,7 +263,7 @@ The STDIO connection provides documentation search:
 
 | Tool | Description |
 |---|---|
-| `search_docs` | Searches official documentation, API references, samples, and troubleshooting guidance. |
+| `search_docs` | Searches official ASP.NET Core documentation, API references, samples, and troubleshooting guidance. |
 
 ## Guided Version Upgrade
 
@@ -282,9 +273,9 @@ The prompt then prepares a migration plan, including the release steps and the r
 
 **How to use it**
 
-In an MCP client that supports prompts, run `/upgrade_syncfusion` in the AI chat and describe the upgrade goal:
+In an MCP client that supports prompts, run `/upgrade_syncfusion` in the AI chat and describe your upgrade goal. For example:
 
-```text
+```
 /upgrade_syncfusion Upgrade my project to the latest Syncfusion release.
 ```
 
@@ -295,47 +286,47 @@ Copy the full prompt below into the AI chat and include your upgrade goal:
 {% promptcards %}
 {% promptcard Syncfusion Upgrade Prompt %}
 Syncfusion Upgrade
-
+ 
 Read the project's dependencies: package.json for npm, or the .csproj files for NuGet. Call get_upgrade_versions with the Syncfusion dependencies and the platform the user named or confirmed. If the platform is unclear, ask the user. Never guess.
-
+ 
 If the user named no target version, show the targets list the tool returns and ask which one to use. Never default to the latest release silently. With a chosen target, call get_upgrade_versions again with targetVersion to get the path.
-
+ 
 For each step in path.steps, call get_upgrade_guide with that step's from and to and the project's components. Do not fetch the guide for the final target directly.
-
+ 
 Always send components: the component classes the project renders, keyed by their package. The guide is filtered by this map. Without it, the guide returns every component's changes.
-
+ 
 The map is additive. If the user asks about a component the project does not use, such as Schedule, add its package and class to the map, keep the project's own components, and call get_upgrade_guide again.
-
+ 
 - If the project's Syncfusion packages declare different versions, tell the user and ask before aligning. Never align automatically.
-
+ 
 - Theme packages move with the components at the same version. After install, check the framework version against the theme's peerDependencies (npm) or the packages' TargetFramework (NuGet).
-
+ 
 - If path.crossMajor is true, upgrade one major at a time. Show the whole path, then the CHANGES REPORT for step 1, and ask for approval. After each step is installed, ask whether to continue. If yes, present the next step's CHANGES REPORT and ask for its approval. Never offer to approve the whole path at once.
-
+ 
 - A named service pack means the latest service pack in the current major.
-
+ 
 - For a feature, deprecation, bug fix or known issue, do not pick the target from the latest release. Call get_upgrade_versions for the latest main release, then call get_upgrade_guide for each path step in order. The guide does not filter by the user's description, so read each item's text and issueId to find a match. Stop at the first step with a match, and use that item's own version as the target, not the step's to.
-
+ 
 - For a bug fix, call get_upgrade_guide with the affected component's package and class in components, so the response holds that component's fixes. Weekly releases are always included, and a known bug ID is in each item's issueId.
-
+ 
 - If the user names a weekly release, use that exact version. Use the next main release or service pack only when you chose the weekly release yourself.
-
+ 
 - If no item matches the user's description, the feature may already be in the current version. Do not guess a version or call search_docs. Tell the user the feature is not in the release notes, and ask for a more specific description.
-
+ 
 - If the user only asks for the plan, stop after the CHANGES REPORT and change nothing. Do not ask for approval or whether to continue. Capture the baseline later, just before the first install.
-
+ 
 Before asking for approval, present a CHANGES REPORT with these sections:
-
+ 
 - Files to change: for each item, search the project for the identifiers in its text and details, and record file:line per item id. List each file with its item ids and versions as a markdown table.
-
+ 
 - Code changes per file: for each file and item, a markdown table row with the identifier to replace and its replacement.
-
+ 
 - Breaking API changes: every item with category breaking-changes, from structuredContent.components, as a markdown table: id, component, version and a one-sentence summary.
-
+ 
 - Affected components and packages: the unique components as a markdown table: component and its Syncfusion package. Each group in structuredContent.components carries its packages.
-
+ 
 - Step summary: one line per step: from -> to (release type), update or upgrade.
-
+ 
 Ask the user to approve the plan, even when they ask to skip approval. Capture a baseline of the build, type-check and lint results just before the first install, and stop on any failure not in the baseline. Use search_docs for wiring detail beyond the guide text.
 {% endpromptcard %}
 {% endpromptcards %}

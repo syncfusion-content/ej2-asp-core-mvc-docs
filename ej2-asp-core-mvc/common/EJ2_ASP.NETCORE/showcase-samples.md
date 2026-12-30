@@ -20,3 +20,4 @@ Syncfusion<sup style="font-size:70%">&reg;</sup> has a collection of sample appl
 | [Web Mail](https://showcase.syncfusion.com/webmail/aspnetcore/) | Outlook like user interface to manage your mailbox. | [GitHub code](https://github.com/syncfusion/ej2-showcase-aspnetcore-outlook) |
 | [Appointment Planner](https://showcase.syncfusion.com/appointment-planner/aspnetcore/#/dashboard) | Book, track, and analyze patient visits across doctors and rooms in one clinic scheduling workspace. | [GitHub code](https://github.com/syncfusion/ej2-showcase-aspnetcore-appointment-planner) |
 | [Story Estimator](https://showcase.syncfusion.com/story-estimator/aspnetcore/#/dashboard) | Estimate story points with distributed scrum teams through private votes, live reveals, and consensus. | [GitHub code](https://github.com/syncfusion/ej2-showcase-aspnetcore-story-estimator) |
+
